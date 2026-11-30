@@ -1,25 +1,54 @@
-import { wordsOf } from "./language/words";
-import { ThemeButton } from "./ui/ThemeButton";
+import { createRouter, defineRoutes, type RouterHistory } from "@solidjs/router";
+import type { JSX } from "@solidjs/web";
+import { createEffect } from "solid-js";
+import { type Language, languageOfPath } from "./language/language";
+import { Home } from "./pages/Home";
+import { Missing } from "./pages/Missing";
+import { TopBar } from "./ui/TopBar";
 import type { Appearance } from "./ui/theme";
 
-/** The site: the bar, and under it the page. */
-export function App(props: { appearance: Appearance }) {
-  const words = wordsOf("en");
+/** The site's routes (ADR 0008): each page in English at its path, and in French under `/fr`. */
+function routes() {
+  const pagesIn = (language: Language, prefix: string) => [
+    { path: prefix || "/", component: () => <Home language={language} /> },
+    { path: `${prefix}/*`, component: () => <Missing language={language} /> },
+  ];
+  return defineRoutes([...pagesIn("en", ""), ...pagesIn("fr", "/fr")]);
+}
+
+/**
+ * The site: the bar over every page, and the page the path names. `history` is for a test, which
+ * hands one in memory; the site uses the browser's.
+ */
+export function App(props: { appearance: Appearance; history?: RouterHistory }) {
+  const Router = createRouter({
+    routes: routes(),
+    ...(props.history ? { history: props.history } : {}),
+  });
   return (
-    <div class="flex h-full flex-col">
-      <header class="flex h-nav shrink-0 items-center gap-2 border-b border-line/25 bg-surface px-3">
-        <span class="text-title font-extrabold text-ink">{words.site}</span>
-        <div class="ml-auto flex items-center">
-          <ThemeButton
-            appearance={props.appearance}
-            toLight={words.bar.toLight}
-            toDark={words.bar.toDark}
-          />
-        </div>
-      </header>
-      <main class="min-h-0 flex-1 overflow-auto p-gutter">
-        <h1 class="text-title font-extrabold text-ink">{words.home.title}</h1>
-      </main>
+    <Router>
+      {(route) => (
+        <Chrome path={() => route.location.pathname} appearance={props.appearance}>
+          {route.children}
+        </Chrome>
+      )}
+    </Router>
+  );
+}
+
+/** The bar and the page under it, and what the path's language says to the document. */
+function Chrome(props: { path: () => string; appearance: Appearance; children?: JSX.Element }) {
+  const language = () => languageOfPath(props.path());
+
+  // So a screen reader reads French in French. Each page sets the tab's title itself.
+  createEffect(language, (shown) => {
+    document.documentElement.lang = shown;
+  });
+
+  return (
+    <div class="flex h-dvh flex-col overflow-hidden">
+      <TopBar path={props.path} language={language} appearance={props.appearance} />
+      <main class="min-h-0 flex-1 overflow-auto">{props.children}</main>
     </div>
   );
 }

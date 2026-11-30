@@ -49,6 +49,19 @@ and its freshness from the manifest alone: an edited circuit and a stray page ea
 - [x] The cards' first picture, `thumbnails/rgb-buttons.svg`, shared by both circuits, and the
       tests that a picture paints only with tokens and writes no words (ADR 0010)
 
+### M3: Home
+
+The home page lists the two circuits, their cards in `circuits.json`'s order, in English at `/` and
+French at `/fr`, dark or light, with Ernest and the switches in the bar. A Bun macro reads
+`circuits.json`, the circuit files and the pictures as the site is bundled, so the browser gets the
+names and the SVGs and never a circuit file.
+
+- [x] The bar: Ernest, the language and the theme (ADR 0008, ADR 0009, ADR 0017)
+- [x] The cards, in `circuits.json`'s order, with their pictures inlined (ADR 0010, ADR 0016)
+- [x] The test of every character the site writes, against Nunito (ADR 0013)
+- [x] The icons (ADR 0012)
+- [x] An address that is no page says so, with the way home
+
 ## Log
 
 - **2026-11-30, M0.** `rnest-circuits` was a circuits project with two circuits. The owner asked
@@ -67,3 +80,8 @@ and its freshness from the manifest alone: an edited circuit and a stray page ea
   than by the colour-literal rule's CSS dialect, which read the `red` in `--color-led-red` after the
   `:` of the SVG's namespace as a named colour. Biome asked the picture for a `<title>`; it is
   `aria-hidden` instead, since the card names the circuit.
+- **2026-11-30, M3.** The macro that reads the circuits ran in `bun test` and failed in the
+  bundler with `cannot coerce Exception`: a macro run by Bun's bundler has no `require`, and
+  `import.meta.require` works in both. The cards' names were cut to one line at a laptop's width,
+  and wrap to two, since the name is all a card says. Ernest is ratsnest's photo, shrunk to 128 px
+  and cropped round to his face by the stylesheet, 6 KB.

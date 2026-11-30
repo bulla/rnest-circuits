@@ -130,3 +130,10 @@ against it.
 - **Bun's bundler inlines Nunito into the stylesheet**, as a `data:` address, so the 44 KB font is
   about 58 KB of the CSS. It arrives with the styles, so nothing swaps; a smaller stylesheet would
   mean serving the font as a file of its own.
+- **A Bun macro run by the bundler has no `require`.** `scripts/site.ts`, which `src/circuits.ts`
+  imports `with { type: "macro" }`, worked under `bun test` and failed in the build and the
+  development server with only `cannot coerce Exception (JSType(0)) to Bun's AST`. It loads each
+  circuit file with `import.meta.require`, which both have. To see a macro's real error, catch it
+  and return the message as a string.
+- **Solid 2's `For` hands each item as it is**, not as an accessor, unless it is `keyed` by a
+  function or `keyed={false}`.

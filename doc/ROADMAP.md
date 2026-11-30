@@ -10,13 +10,6 @@ the owner has to make goes in **Open points**, and comes out once they sign it o
 
 ## Next
 
-### M3: Home
-
-- [ ] The bar: Ernest, the language and the theme (ADR 0008, ADR 0009, ADR 0017)
-- [ ] The cards, in `circuits.json`'s order, with their pictures inlined (ADR 0010, ADR 0016)
-- [ ] The test of every character the site writes, against Nunito (ADR 0013)
-- [ ] The icons (ADR 0012)
-
 ### M4: Circuit
 
 - [ ] A circuit's page in an iframe filling the window, the way back in the bar (ADR 0011)
@@ -32,6 +25,9 @@ the owner has to make goes in **Open points**, and comes out once they sign it o
 - **Sections on the home page**, past about thirty circuits (ADR 0016)
 - **Russian**, a third language (ADR 0008)
 - **An orientation per circuit**, if one comes to look better turned (ADR 0007)
+- **A router of the site's own**, by a record, if the bundle's weight matters: `@solidjs/router`
+  2.0.1 brings its data layer (server functions, `seroval`), and took the script from 41 KB to
+  137 KB, 49 KB gzipped, for four kinds of address
 
 ## Done
 
@@ -41,3 +37,4 @@ One line per milestone. Its checklist and the paragraph that summed it up are in
 - **M0: Design**, 2026-11-30: the site argued by interview, seventeen records
 - **M1: Frame**, 2026-11-30: Bun, Solid 2, Tailwind 4, the theme, Netlify's build
 - **M2: Pages**, 2026-11-30: `circuits.json`, `bun run pages`, eight pages tracked
+- **M3: Home**, 2026-11-30: the cards, the bar, both languages, the font's test
