@@ -1,0 +1,38 @@
+{
+  "name": "rnest-circuits",
+  "version": "0.0.0",
+  "description": "The circuits built with ratsnest, and Rnest, the site that shows them",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bulla/rnest-circuits.git"
+  },
+  "scripts": {
+    "dev": "bun scripts/dev.ts",
+    "build": "tsc --noEmit && bun scripts/build.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test --conditions browser",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "pages": "bun scripts/pages.ts"
+  },
+  "dependencies": {
+    "@solidjs/router": "2.0.1",
+    "@solidjs/web": "2.0.4",
+    "solid-js": "2.0.4"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@solidjs/compiler": "2.0.3",
+    "@types/bun": "1.4.5",
+    "@types/jsdom": "30.0.0",
+    "bun-plugin-tailwind": "0.1.2",
+    "fontkit": "3.0.0",
+    "jsdom": "31.0.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2"
+  }
+}

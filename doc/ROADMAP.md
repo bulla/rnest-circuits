@@ -10,15 +10,6 @@ the owner has to make goes in **Open points**, and comes out once they sign it o
 
 ## Next
 
-### M1: Frame
-
-- [ ] Bun, Solid 2 and its compiler's plugin, Tailwind 4, Biome and TypeScript, pinned exactly
-      (ADR 0002 to ADR 0004)
-- [ ] An app that `bun run dev` serves and `bun run build` builds, and a first test that clicks
-- [ ] `tokens.css`, cut from scratchpi's, and the test that no other file writes a colour
-- [ ] `netlify.toml` and `doc/DEPLOY.md` (ADR 0014)
-- [ ] `LICENSE` and `ATTRIBUTION.md` (ADR 0015)
-
 ### M2: Pages
 
 - [ ] `circuits.json` listing the two circuits (ADR 0005)
@@ -31,7 +22,7 @@ the owner has to make goes in **Open points**, and comes out once they sign it o
 - [ ] The bar: Ernest, the language and the theme (ADR 0008, ADR 0009, ADR 0017)
 - [ ] The cards, in `circuits.json`'s order, with pictures adapted from scratchpi's (ADR 0010,
       ADR 0016)
-- [ ] Nunito, and the test of every character the site writes (ADR 0013)
+- [ ] The test of every character the site writes, against Nunito (ADR 0013)
 - [ ] The icons (ADR 0012)
 
 ### M4: Circuit
@@ -56,3 +47,4 @@ One line per milestone. Its checklist and the paragraph that summed it up are in
 [`HISTORY.md`](HISTORY.md), under the same name.
 
 - **M0: Design**, 2026-11-30: the site argued by interview, seventeen records
+- **M1: Frame**, 2026-11-30: Bun, Solid 2, Tailwind 4, the theme, Netlify's build

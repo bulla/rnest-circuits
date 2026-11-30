@@ -67,22 +67,22 @@ What this makes easy, what it makes hard, and what it rules out.
 
 ## The records
 
-| # | Title |
-| --- | --- |
-| [0001](0001-build-the-site-at-the-root-of-the-circuits-project.md) | Build the site at the root of the circuits project |
-| [0002](0002-build-serve-and-test-the-site-with-bun-alone.md) | Build, serve and test the site with Bun alone |
-| [0003](0003-compile-solid-2-with-its-own-compiler-through-a-bun-plugin.md) | Compile Solid 2 with its own compiler, through a Bun plugin |
-| [0004](0004-style-with-tailwind-4-and-scratchpis-tokens.md) | Style with Tailwind 4 and scratchpi's tokens |
-| [0005](0005-list-the-circuits-the-site-shows-in-order-in-circuits-json.md) | List the circuits the site shows, in order, in `circuits.json` |
-| [0006](0006-track-the-pages-and-remake-only-the-stale-ones.md) | Track the pages, and remake only the stale ones |
-| [0007](0007-make-every-page-at-one-orientation-90.md) | Make every page at one orientation, 90° |
-| [0008](0008-offer-english-and-french-the-language-in-the-path.md) | Offer English and French, the language in the path |
+| #                                                                                  | Title                                                                |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [0001](0001-build-the-site-at-the-root-of-the-circuits-project.md)                 | Build the site at the root of the circuits project                   |
+| [0002](0002-build-serve-and-test-the-site-with-bun-alone.md)                       | Build, serve and test the site with Bun alone                        |
+| [0003](0003-compile-solid-2-with-its-own-compiler-through-a-bun-plugin.md)         | Compile Solid 2 with its own compiler, through a Bun plugin          |
+| [0004](0004-style-with-tailwind-4-and-scratchpis-tokens.md)                        | Style with Tailwind 4 and scratchpi's tokens                         |
+| [0005](0005-list-the-circuits-the-site-shows-in-order-in-circuits-json.md)         | List the circuits the site shows, in order, in `circuits.json`       |
+| [0006](0006-track-the-pages-and-remake-only-the-stale-ones.md)                     | Track the pages, and remake only the stale ones                      |
+| [0007](0007-make-every-page-at-one-orientation-90.md)                              | Make every page at one orientation, 90°                              |
+| [0008](0008-offer-english-and-french-the-language-in-the-path.md)                  | Offer English and French, the language in the path                   |
 | [0009](0009-let-the-reader-choose-the-theme-kept-on-the-device-dark-by-default.md) | Let the reader choose the theme, kept on the device, dark by default |
-| [0010](0010-draw-each-cards-picture-by-hand-in-scratchpis-style.md) | Draw each card's picture by hand, in scratchpi's style |
-| [0011](0011-show-a-circuits-page-in-an-iframe-that-fills-the-window.md) | Show a circuit's page in an iframe that fills the window |
-| [0012](0012-copy-phosphors-icons-rather-than-depend-on-a-package.md) | Copy Phosphor's icons rather than depend on a package |
-| [0013](0013-set-the-site-in-nunito-and-check-every-character-it-writes.md) | Set the site in Nunito, and check every character it writes |
-| [0014](0014-host-the-site-on-netlify-at-rnest-bulla-io-from-develop.md) | Host the site on Netlify, at rnest.bulla.io, from `develop` |
-| [0015](0015-license-the-repository-under-mit-with-its-exceptions-by-folder.md) | License the repository under MIT, with its exceptions by folder |
-| [0016](0016-show-a-heading-a-line-and-the-cards-on-the-home-page.md) | Show a heading, a line and the cards on the home page |
-| [0017](0017-call-the-site-rnest-with-ernest-as-its-mark.md) | Call the site Rnest, with Ernest as its mark |
+| [0010](0010-draw-each-cards-picture-by-hand-in-scratchpis-style.md)                | Draw each card's picture by hand, in scratchpi's style               |
+| [0011](0011-show-a-circuits-page-in-an-iframe-that-fills-the-window.md)            | Show a circuit's page in an iframe that fills the window             |
+| [0012](0012-copy-phosphors-icons-rather-than-depend-on-a-package.md)               | Copy Phosphor's icons rather than depend on a package                |
+| [0013](0013-set-the-site-in-nunito-and-check-every-character-it-writes.md)         | Set the site in Nunito, and check every character it writes          |
+| [0014](0014-host-the-site-on-netlify-at-rnest-bulla-io-from-develop.md)            | Host the site on Netlify, at rnest.bulla.io, from `develop`          |
+| [0015](0015-license-the-repository-under-mit-with-its-exceptions-by-folder.md)     | License the repository under MIT, with its exceptions by folder      |
+| [0016](0016-show-a-heading-a-line-and-the-cards-on-the-home-page.md)               | Show a heading, a line and the cards on the home page                |
+| [0017](0017-call-the-site-rnest-with-ernest-as-its-mark.md)                        | Call the site Rnest, with Ernest as its mark                         |

@@ -21,6 +21,21 @@ and where it is hosted. Each answer is a record.
       built by Bun 1.4.5, served by its development server, and a click passed in jsdom and in
       Chromium
 
+### M1: Frame
+
+The site builds, serves and tests with Bun alone: Solid 2 through its own compiler, Tailwind 4 with
+scratchpi's tokens cut to what the site draws, and a first test that clicks the theme's switch.
+Bun's bundler inlines Nunito into the stylesheet, so the font comes with the CSS rather than after
+it.
+
+- [x] Bun, Solid 2 and its compiler's plugin, Tailwind 4, Biome and TypeScript, pinned exactly
+      (ADR 0002 to ADR 0004)
+- [x] An app that `bun run dev` serves and `bun run build` builds, and a first test that clicks
+- [x] `tokens.css`, cut from scratchpi's, and the test that no other file writes a colour
+- [x] `netlify.toml` and `doc/DEPLOY.md` (ADR 0014)
+- [x] `LICENSE` and `ATTRIBUTION.md` (ADR 0015)
+- [x] The theme, kept on the device, and its switch (ADR 0009); Nunito loaded (ADR 0013)
+
 ## Log
 
 - **2026-11-30, M0.** `rnest-circuits` was a circuits project with two circuits. The owner asked
@@ -30,3 +45,7 @@ and where it is hosted. Each answer is a record.
   WebP cut to 600 px, and 0.6 KB gzipped for one of scratchpi's pictures. The owner proposed
   `circuits.json`, which keeps the order and what made each circuit's pages, in place of a check
   in GitHub Actions. `main` was renamed `develop` by the owner, since this session could not.
+- **2026-11-30, M1.** The trial of M0 became the frame. Bun's bundler inlined Nunito into the
+  stylesheet as a `data:` address, about 58 KB of the CSS: kept, since it arrives with the styles
+  and never swaps. A test of the token file at first split it at the dark selector named in its own
+  comment, and now looks for the block's opening brace.

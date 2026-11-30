@@ -1,0 +1,11 @@
+# Bun reads this for `bun run dev` and `bun run test` (ADR 0002). The build names the same two
+# plugins in scripts/build.ts, since `Bun.build` takes its plugins as code.
+
+[install]
+exact = true
+
+[serve.static]
+plugins = ["bun-plugin-tailwind", "./scripts/solid-plugin.ts"]
+
+[test]
+preload = ["./scripts/test-setup.ts"]

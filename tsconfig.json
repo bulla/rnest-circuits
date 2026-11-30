@@ -1,18 +1,28 @@
 {
   "compilerOptions": {
-    "strict": true,
-    "noEmit": true,
+    "target": "ESNext",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "module": "preserve",
     "moduleResolution": "bundler",
+    "types": ["bun"],
+    "resolveJsonModule": true,
+
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
     "verbatimModuleSyntax": true,
-    "types": [],
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+
     "paths": {
-      "ratsnest": [
-        "./.ratsnest/ratsnest.d.ts"
-      ]
+      "ratsnest": ["./.ratsnest/ratsnest.d.ts"]
     }
   },
-  "include": [
-    "circuits"
-  ]
+  "include": ["circuits", "src", "scripts"]
 }

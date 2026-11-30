@@ -11,10 +11,10 @@ the original repository, [bulla/ratsnest](https://github.com/bulla/ratsnest).
 
 ## The circuits
 
-| File                                                                         | Circuit                                                                                                                                          |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`rgb-buttons.ts`](circuits/rgb-buttons.ts)                                  | Three buttons in a row, with red, green and blue caps, and an RGB LED that lights in the colour of the button held. The LED is on a second board. |
-| [`rgb-buttons-second-board.ts`](circuits/rgb-buttons-second-board.ts)        | The same circuit, with the three buttons in a row on the second board.                                                                           |
+| File                                                                  | Circuit                                                                                                                                           |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`rgb-buttons.ts`](circuits/rgb-buttons.ts)                           | Three buttons in a row, with red, green and blue caps, and an RGB LED that lights in the colour of the button held. The LED is on a second board. |
+| [`rgb-buttons-second-board.ts`](circuits/rgb-buttons-second-board.ts) | The same circuit, with the three buttons in a row on the second board.                                                                            |
 
 Each is written in English, French and Russian. [`ARTIFACTS.md`](ARTIFACTS.md) lists the pages
 published so far.

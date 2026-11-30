@@ -13,12 +13,12 @@ under it French (its ADR 0091), and remembers the last one for `/`.
 
 **The site speaks English and French, and the path says which**:
 
-| Address              | What                             |
-| -------------------- | -------------------------------- |
-| `/`                  | The circuits, in English         |
-| `/fr`                | The circuits, in French          |
-| `/circuits/<file>`   | A circuit's page, in English     |
-| `/fr/circuits/<file>` | A circuit's page, in French      |
+| Address               | What                         |
+| --------------------- | ---------------------------- |
+| `/`                   | The circuits, in English     |
+| `/fr`                 | The circuits, in French      |
+| `/circuits/<file>`    | A circuit's page, in English |
+| `/fr/circuits/<file>` | A circuit's page, in French  |
 
 `<file>` is the circuit's file name without `.ts`, as in `circuits.json`. The switch goes to the same
 page in the other language. `/` is always English: nothing is remembered.

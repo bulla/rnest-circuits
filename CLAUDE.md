@@ -66,30 +66,30 @@ other exceptions in `ATTRIBUTION.md` (ADR 0015).
 
 Ask before adding anything not in this table. Every version is pinned exactly, with no caret.
 
-| Layer           | Choice                                                                                       |
-| --------------- | -------------------------------------------------------------------------------------------- |
-| Runtime         | Bun `1.4.5`, and nothing else: install, development server, build, tests (ADR 0002)          |
+| Layer           | Choice                                                                                         |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| Runtime         | Bun `1.4.5`, and nothing else: install, development server, build, tests (ADR 0002)            |
 | UI              | `solid-js` `2.0.4`, `@solidjs/web` `2.0.4`, compiled by `@solidjs/compiler` `2.0.3` (ADR 0003) |
-| Routing         | `@solidjs/router` `2.0.1`                                                                    |
-| Styling         | Tailwind `4.3.5` through `bun-plugin-tailwind` `0.1.2`, tokens in `tokens.css` (ADR 0004)    |
-| Tests           | `bun test --conditions browser`, jsdom `31.0.1`, `fontkit` `3.0.0` for the font's test       |
-| Lint and format | Biome `2.6.9`                                                                                |
-| Language        | TypeScript `7.0.2`, checked with `tsc --noEmit`                                              |
-| Pages           | ratsnest, at the version in `ratsnest.json`, run by `bun run pages` only (ADR 0006)          |
-| Hosting         | Netlify (ADR 0014)                                                                           |
+| Routing         | `@solidjs/router` `2.0.1`                                                                      |
+| Styling         | Tailwind `4.3.5` through `bun-plugin-tailwind` `0.1.2`, tokens in `tokens.css` (ADR 0004)      |
+| Tests           | `bun test --conditions browser`, jsdom `31.0.1`, `fontkit` `3.0.0` for the font's test         |
+| Lint and format | Biome `2.6.9`                                                                                  |
+| Language        | TypeScript `7.0.2`, checked with `tsc --noEmit`                                                |
+| Pages           | ratsnest, at the version in `ratsnest.json`, run by `bun run pages` only (ADR 0006)            |
+| Hosting         | Netlify (ADR 0014)                                                                             |
 
 ## Commands
 
-| Task                         | Command                                |
-| ---------------------------- | -------------------------------------- |
-| Install                      | `bun install`                          |
-| Serve while working          | `bun run dev`                          |
-| Build into `dist/`           | `bun run build`, which typechecks first |
-| Test                         | `bun run test`                         |
-| Lint                         | `bun run lint`, `bun run format` fixes |
-| Typecheck                    | `bun run typecheck`                    |
-| Make missing or stale pages  | `bun run pages`                        |
-| Check the circuits           | `rnest check`                          |
+| Task                        | Command                                 |
+| --------------------------- | --------------------------------------- |
+| Install                     | `bun install`                           |
+| Serve while working         | `bun run dev`                           |
+| Build into `dist/`          | `bun run build`, which typechecks first |
+| Test                        | `bun run test`                          |
+| Lint                        | `bun run lint`, `bun run format` fixes  |
+| Typecheck                   | `bun run typecheck`                     |
+| Make missing or stale pages | `bun run pages`                         |
+| Check the circuits          | `rnest check`                           |
 
 Say `bun run test`, never `bun test` alone: the script passes `--conditions browser`, without which
 Solid's server build is loaded and the first render fails.
@@ -123,3 +123,10 @@ against it.
   `@solidjs/compiler` move together, to versions whose `gitHead` on npm is the same commit.
 - **`pages/` is the site's.** The `circuit` skill also writes pages there when it publishes an
   Artifact; any page no entry of `circuits.json` asks for fails the tests until it is removed.
+- **Biome leaves `circuits/` and `ARTIFACTS.md` alone** (`biome.json`). ratsnest's printer writes a
+  circuit file in its own style when `rnest update` migrates it, and the `circuit` skill writes
+  `ARTIFACTS.md`; Biome reformatted both on the first `bun run format`, and the two would have undone
+  each other on every update. A circuit reformatted is also a new SHA-1, and stale pages.
+- **Bun's bundler inlines Nunito into the stylesheet**, as a `data:` address, so the 44 KB font is
+  about 58 KB of the CSS. It arrives with the styles, so nothing swaps; a smaller stylesheet would
+  mean serving the font as a file of its own.

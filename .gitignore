@@ -1,2 +1,5 @@
+node_modules/
+# What `bun run build` writes, made again on every build.
+dist/
 # What `ratsnest generate` writes, made again from the circuits.
 pages/
