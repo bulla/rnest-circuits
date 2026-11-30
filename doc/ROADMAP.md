@@ -1,0 +1,37 @@
+# Roadmap
+
+What is left to do, and what comes next. What was built, and how it went, is in
+[`HISTORY.md`](HISTORY.md); why each thing is the way it is, in [`adr/`](adr/).
+
+**How to keep it.** Work in flight goes under **Next** as a checklist. When it lands, the checklist
+moves to `HISTORY.md` under a heading of its own, a line goes into **Done** below, the Log in
+`HISTORY.md` gets an entry, and whatever it leaves open is sorted into the sections here. A judgement
+the owner has to make goes in **Open points**, and comes out once they sign it off.
+
+## Next
+
+There is nothing in flight. The site is built; what it waits on is under Open points.
+
+## Open points
+
+- **The Netlify site and the domain**: the owner's two manual steps in `doc/DEPLOY.md`.
+
+## Backlog
+
+- **Sections on the home page**, past about thirty circuits (ADR 0016)
+- **Russian**, a third language (ADR 0008)
+- **An orientation per circuit**, if one comes to look better turned (ADR 0007)
+- **A router of the site's own**, by a record, if the bundle's weight matters: `@solidjs/router`
+  2.0.1 brings its data layer (server functions, `seroval`), and took the script from 41 KB to
+  137 KB, 49 KB gzipped, for four kinds of address
+
+## Done
+
+One line per milestone. Its checklist and the paragraph that summed it up are in
+[`HISTORY.md`](HISTORY.md), under the same name.
+
+- **M0: Design**, 2026-11-30: the site argued by interview, seventeen records
+- **M1: Frame**, 2026-11-30: Bun, Solid 2, Tailwind 4, the theme, Netlify's build
+- **M2: Pages**, 2026-11-30: `circuits.json`, `bun run pages`, eight pages tracked
+- **M3: Home**, 2026-11-30: the cards, the bar, both languages, the font's test
+- **M4: Circuit**, 2026-11-30: each circuit's page in its frame, its place kept across a switch

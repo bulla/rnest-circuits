@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/*
+ * Nunito, ratsnest's own Latin file (ADR 0013), under a family name of the site's so that a
+ * Nunito installed on the reader's machine is never taken for it.
+ */
+@font-face {
+  font-family: "Rnest Nunito";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("../../fonts/nunito-latin.woff2") format("woff2");
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-app);
+    -webkit-text-size-adjust: 100%;
+  }
+}

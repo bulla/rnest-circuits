@@ -1,0 +1,88 @@
+/*
+ * The palette, cut from scratchpi's (ADR 0004). This is the only file in the site permitted a
+ * colour literal, and src/styles/tokens.test.ts fails on one anywhere else under src/ or in a
+ * picture in thumbnails/.
+ *
+ * `--color-*: initial` clears Tailwind's own palette, so `bg-sky-500` does not exist: the only
+ * colour utilities that resolve are the ones named here. The block is `@theme static` so that a
+ * token no utility class names, which only a picture reads through `var()`, is still written.
+ *
+ * Light is the scale below; dark, the default (ADR 0009), overrides what changes, under
+ * `:root[data-theme="dark"]`. The board and the lights keep their colours in both: an object
+ * does not repaint itself when the room does.
+ */
+
+@theme static {
+  --color-*: initial;
+
+  /* Surfaces: a card sits on the page. */
+  --color-surface: #ffffff;
+  --color-canvas: #f2f5fb;
+
+  /* Text, and what is said more quietly. Both clear 4.5:1 on both surfaces. */
+  --color-ink: #10182b;
+  --color-ink-muted: #3d4a63;
+
+  /* Borders, and the wires in a picture. Clears 3:1 on both surfaces. */
+  --color-line: #74839f;
+
+  /* What is chosen, and where a link goes. Clears 4.5:1 on both surfaces. */
+  --color-accent: #0b57c7;
+
+  /* The lights and the buttons' caps, in a picture. The same in both scales. */
+  --color-led-red: #c81e1e;
+  --color-led-green: #17843a;
+  --color-led-amber: #b06d00;
+  --color-led-blue: #0e6fb8;
+  --color-led-yellow: #f5c400;
+  --color-led-white: #ffffff;
+
+  /* The board's edge, its pads, a part's metal and a switch's body, in a picture. */
+  --color-board: #0a6939;
+  --color-board-pad: #958763;
+  --color-board-metal: #dbddda;
+  --color-board-chip: #323230;
+
+  --font-app: "Rnest Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+
+  /* Corners: a field, a control, a card, a pill. */
+  --radius-field: 0.625rem;
+  --radius-control: 0.875rem;
+  --radius-panel: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Type. */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.1rem;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.25rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5rem;
+  --text-title: 1.125rem;
+  --text-title--line-height: 1.6rem;
+
+  /* The bar's height, which the circuit's frame is sized from (ADR 0011), and the page's gutter. */
+  --spacing-nav: 3rem;
+  --spacing-gutter: 0.75rem;
+
+  /* Elevation, carrying its own alpha: a shadow, not a colour. */
+  --shadow-panel: 0 1px 2px rgb(11 15 23 / 0.06), 0 1px 3px rgb(11 15 23 / 0.04);
+
+  /* Motion. */
+  --ease-swift: cubic-bezier(0.2, 0, 0, 1);
+  --duration-quick: 140ms;
+}
+
+:root[data-theme="dark"] {
+  --color-surface: #161b26;
+  --color-canvas: #0b0f17;
+
+  --color-ink: #eef2f9;
+  --color-ink-muted: #b3bed1;
+  --color-line: #7b879c;
+
+  /* Lightened until it clears 4.5:1 on both dark surfaces. */
+  --color-accent: #7db1ff;
+
+  --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.35);
+}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <!-- Three buttons with red, green and blue caps, and an RGB LED lit in all three, adapted from
+       scratchpi's RGB LED tile: the board's edge along the top, the ground rail along the bottom,
+       and only tokens for colours (ADR 0010). -->
+  <rect x="0" y="0" width="160" height="16" rx="3" fill="var(--color-board)"/>
+  <g fill="none" stroke="var(--color-line)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M12 108 H148"/>
+    <path d="M26 16 V56"/>
+    <path d="M19 80 V108"/>
+    <path d="M60 16 V56"/>
+    <path d="M53 80 V108"/>
+    <path d="M94 16 V56"/>
+    <path d="M87 80 V108"/>
+    <path d="M130 16 V44"/>
+    <path d="M122 92 V108"/>
+    <path d="M138 92 V108"/>
+  </g>
+  <g data-button="red">
+    <rect x="20" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="13.25" y="56" width="25.5" height="24" rx="3" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <circle cx="26" cy="68" r="6.75" fill="var(--color-led-red)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-button="green">
+    <rect x="54" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="47.25" y="56" width="25.5" height="24" rx="3" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <circle cx="60" cy="68" r="6.75" fill="var(--color-led-green)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-button="blue">
+    <rect x="88" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="81.25" y="56" width="25.5" height="24" rx="3" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <circle cx="94" cy="68" r="6.75" fill="var(--color-led-blue)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-light="rgb">
+    <rect x="124" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <path d="M114 86 V60 a16 16 0 0 1 32 0 V86 z" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M130 64L130 52A12 12 0 0 1 140.392 70Z" fill="var(--color-led-red)"/>
+    <path d="M130 64L140.392 70A12 12 0 0 1 119.608 70Z" fill="var(--color-led-green)"/>
+    <path d="M130 64L119.608 70A12 12 0 0 1 130 52Z" fill="var(--color-led-blue)"/>
+    <rect x="112" y="86" width="36" height="6" rx="1.5" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+</svg>

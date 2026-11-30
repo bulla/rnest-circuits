@@ -1,0 +1,103 @@
+# History
+
+What the site has become, milestone by milestone, and the log of how it got there. Each milestone
+below carries the paragraph that summed it up and the items it finished; the items it left open went
+to [`ROADMAP.md`](ROADMAP.md). Why each thing is the way it is lives in [`adr/`](adr/).
+
+When a piece of work lands, its checklist moves here under a heading of its own, its open items go to
+the roadmap's Open points or Backlog, and the Log below gets an entry.
+
+## Milestones
+
+### M0: Design
+
+The site was argued by interview on 2026-11-30, one question at a time, before any code: where it
+lives, what it is built with, how its circuits are listed and their pages kept, what a card shows,
+and where it is hosted. Each answer is a record.
+
+- [x] ADR 0001 to ADR 0017
+- [x] `CLAUDE.md`, this file and the roadmap
+- [x] A trial of the toolchain before the records were written: Solid 2.0.4 and Tailwind 4.3.5
+      built by Bun 1.4.5, served by its development server, and a click passed in jsdom and in
+      Chromium
+
+### M1: Frame
+
+The site builds, serves and tests with Bun alone: Solid 2 through its own compiler, Tailwind 4 with
+scratchpi's tokens cut to what the site draws, and a first test that clicks the theme's switch.
+Bun's bundler inlines Nunito into the stylesheet, so the font comes with the CSS rather than after
+it.
+
+- [x] Bun, Solid 2 and its compiler's plugin, Tailwind 4, Biome and TypeScript, pinned exactly
+      (ADR 0002 to ADR 0004)
+- [x] An app that `bun run dev` serves and `bun run build` builds, and a first test that clicks
+- [x] `tokens.css`, cut from scratchpi's, and the test that no other file writes a colour
+- [x] `netlify.toml` and `doc/DEPLOY.md` (ADR 0014)
+- [x] `LICENSE` and `ATTRIBUTION.md` (ADR 0015)
+- [x] The theme, kept on the device, and its switch (ADR 0009); Nunito loaded (ADR 0013)
+
+### M2: Pages
+
+`circuits.json` lists the two circuits, and `bun run pages` made their eight pages in about a second,
+removing the Russian page and the 0° drawing left from publishing Artifacts. The tests hold the set
+and its freshness from the manifest alone: an edited circuit and a stray page each fail them.
+
+- [x] `circuits.json` listing the two circuits (ADR 0005)
+- [x] `bun run pages`, making only what is missing or stale (ADR 0006)
+- [x] The tests that hold the set of pages and their freshness, without ratsnest
+- [x] `pages/` tracked, the pages no entry asks for removed
+- [x] The cards' first picture, `thumbnails/rgb-buttons.svg`, shared by both circuits, and the
+      tests that a picture paints only with tokens and writes no words (ADR 0010)
+
+### M3: Home
+
+The home page lists the two circuits, their cards in `circuits.json`'s order, in English at `/` and
+French at `/fr`, dark or light, with Ernest and the switches in the bar. A Bun macro reads
+`circuits.json`, the circuit files and the pictures as the site is bundled, so the browser gets the
+names and the SVGs and never a circuit file.
+
+- [x] The bar: Ernest, the language and the theme (ADR 0008, ADR 0009, ADR 0017)
+- [x] The cards, in `circuits.json`'s order, with their pictures inlined (ADR 0010, ADR 0016)
+- [x] The test of every character the site writes, against Nunito (ADR 0013)
+- [x] The icons (ADR 0012)
+- [x] An address that is no page says so, with the way home
+
+### M4: Circuit
+
+A circuit's page is its ratsnest page in a frame filling the window under the bar, the way back to
+the circuits in the bar. Switching the theme or the language keeps the reader halfway down the page
+halfway down the next, though the French page is taller, and the circuits' pages forget the place
+once the reader leaves them.
+
+- [x] A circuit's page in an iframe filling the window, the way back in the bar (ADR 0011)
+- [x] The scroll kept across a switch of language or theme
+- [x] The README rewritten for the site and the project
+
+## Log
+
+- **2026-11-30, M0.** `rnest-circuits` was a circuits project with two circuits. The owner asked
+  for a site beside them, the one ratsnest's roadmap kept under _Later_, in Solid 2 on Bun with no
+  Node. The interview moved it from a subfolder to the root, and the cards' pictures from ratsnest's
+  drawing to drawings by hand once the weights were measured: about 200 KB an SVG, 25 to 45 KB a
+  WebP cut to 600 px, and 0.6 KB gzipped for one of scratchpi's pictures. The owner proposed
+  `circuits.json`, which keeps the order and what made each circuit's pages, in place of a check
+  in GitHub Actions. `main` was renamed `develop` by the owner, since this session could not.
+- **2026-11-30, M1.** The trial of M0 became the frame. Bun's bundler inlined Nunito into the
+  stylesheet as a `data:` address, about 58 KB of the CSS: kept, since it arrives with the styles
+  and never swaps. A test of the token file at first split it at the dark selector named in its own
+  comment, and now looks for the block's opening brace.
+- **2026-11-30, M2.** The pages already in `pages/` from publishing were remade, since nothing had
+  recorded what made them, and came out as they were. A picture is checked by its attributes rather
+  than by the colour-literal rule's CSS dialect, which read the `red` in `--color-led-red` after the
+  `:` of the SVG's namespace as a named colour. Biome asked the picture for a `<title>`; it is
+  `aria-hidden` instead, since the card names the circuit.
+- **2026-11-30, M3.** The macro that reads the circuits ran in `bun test` and failed in the
+  bundler with `cannot coerce Exception`: a macro run by Bun's bundler has no `require`, and
+  `import.meta.require` works in both. The cards' names were cut to one line at a laptop's width,
+  and wrap to two, since the name is all a card says. Ernest is ratsnest's photo, shrunk to 128 px
+  and cropped round to his face by the stylesheet, 6 KB.
+- **2026-11-30, M4.** The place in a page is written as the reader scrolls, not read on the way
+  out, since a language switch is a new route and its frame is gone first. In Chromium, halfway
+  down the English page (1412 of 3535 px) came out halfway down the taller French one (1533 of
+  3777). A test of the theme's switch failed while the site worked: the test had written
+  `appearance={createTheme()}`, a getter, and made a theme for each reader of the prop.

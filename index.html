@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rnest</title>
+    <meta name="description" content="Circuits to build on a breadboard with a Raspberry Pi Pico 2 W, step by step." />
+    <!-- The theme the reader chose is set before the page draws, so a light page never first
+         paints dark (ADR 0009). The app reads the same key once it runs. -->
+    <script>
+      try {
+        if (localStorage.getItem("rnest-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="./src/styles/index.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

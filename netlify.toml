@@ -1,0 +1,46 @@
+# Netlify's build for Rnest (ADR 0014), kept here so that a change to how the site ships is
+# reviewed like any other change. What cannot live here, the site's production branch, the
+# domain and its Cloudflare record, is in doc/DEPLOY.md.
+
+[build]
+  command = "bun run build"
+  publish = "dist"
+
+# Netlify reads this rather than `packageManager` in package.json, so the version is said twice.
+# scripts/repository.test.ts fails when the two differ.
+[build.environment]
+  BUN_VERSION = "1.4.5"
+
+# Every bundled asset is named by its hash, so it can be kept for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The site answers on its own name and on the one Netlify gives it. One origin keeps the reader's
+# theme in one place and one address in search results. The host is matched exactly, so deploy
+# previews keep working. This must stay the first rule: Netlify takes the first that matches.
+[[redirects]]
+  from = "https://rnest.netlify.app/*"
+  to = "https://rnest.bulla.io/:splat"
+  status = 301
+  force = true
+
+# A missing asset or page is a 404, not the app's HTML with a 200: a stale index.html asking for
+# a bundle that is gone fails cleanly, and a page that is gone shows as gone in its frame.
+[[redirects]]
+  from = "/assets/*"
+  to = "/assets/:splat"
+  status = 404
+
+[[redirects]]
+  from = "/pages/*"
+  to = "/pages/:splat"
+  status = 404
+
+# Every other path is the app, which knows its routes (ADR 0008). Files that exist are served
+# before any rule is read.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
