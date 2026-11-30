@@ -10,11 +10,7 @@ the owner has to make goes in **Open points**, and comes out once they sign it o
 
 ## Next
 
-### M4: Circuit
-
-- [ ] A circuit's page in an iframe filling the window, the way back in the bar (ADR 0011)
-- [ ] The scroll kept across a switch of language or theme
-- [ ] The README rewritten for the site and the project
+There is nothing in flight. The site is built; what it waits on is under Open points.
 
 ## Open points
 
@@ -38,3 +34,4 @@ One line per milestone. Its checklist and the paragraph that summed it up are in
 - **M1: Frame**, 2026-11-30: Bun, Solid 2, Tailwind 4, the theme, Netlify's build
 - **M2: Pages**, 2026-11-30: `circuits.json`, `bun run pages`, eight pages tracked
 - **M3: Home**, 2026-11-30: the cards, the bar, both languages, the font's test
+- **M4: Circuit**, 2026-11-30: each circuit's page in its frame, its place kept across a switch

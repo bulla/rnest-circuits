@@ -11,8 +11,10 @@ the `circuit` skill) with a Solid 2 site built by Bun at its root.
 
 ## Status
 
-The design is settled, in records argued by interview on 2026-11-30 (M0). The frame, the pages, the
-home page and the circuit page are M1 to M4, in [`doc/ROADMAP.md`](doc/ROADMAP.md).
+The design is settled, in records argued by interview on 2026-11-30 (M0), and built on the same day:
+the frame (M1), `circuits.json` and the tracked pages (M2), the home page (M3) and the circuit page
+(M4). It is not deployed yet: the Netlify site and the domain are the owner's steps in
+[`doc/DEPLOY.md`](doc/DEPLOY.md). What is left is in [`doc/ROADMAP.md`](doc/ROADMAP.md).
 
 This section is a summary and stays one. A piece of work's story goes in the Log in
 [`doc/HISTORY.md`](doc/HISTORY.md), its open items in the roadmap, and its reasons in a record.
@@ -94,6 +96,45 @@ Ask before adding anything not in this table. Every version is pinned exactly, w
 Say `bun run test`, never `bun test` alone: the script passes `--conditions browser`, without which
 Solid's server build is loaded and the first render fails.
 
+## Layout
+
+```
+.
+├── circuits/            The owner's circuits, ratsnest's format: `rnest check` and the `circuit`
+│                        skill's, and Biome's to leave alone
+├── circuits.json        The circuits the site shows, in order, their pictures, and what made their
+│                        pages (ADR 0005)
+├── pages/               Each listed circuit's four pages, made by `bun run pages` only, tracked
+│                        (ADR 0006), CC BY-SA 4.0
+├── thumbnails/          The cards' pictures, drawn by hand in scratchpi's style, tokens only
+│                        (ADR 0010)
+├── fonts/               ratsnest's Nunito, and its licence (ADR 0013)
+├── index.html           The one page Bun builds, which sets the theme before it draws (ADR 0009)
+├── scripts/             The repository's own tools, and their tests
+│   ├── solid-plugin.ts    Solid's compiler as a Bun plugin (ADR 0003)
+│   ├── dev.ts, build.ts   The development server and the build (ADR 0002)
+│   ├── test-setup.ts      The compiler and a jsdom window, before every test
+│   ├── manifest.ts        `circuits.json` read, each circuit's SHA-1, its pages and their freshness
+│   ├── pages.ts           `bun run pages`: the missing and stale pages made, the rest removed
+│   └── site.ts            The macro the site is bundled with: names and pictures, no circuit file
+├── src/
+│   ├── App.tsx            The routes, in English and under `/fr`, and the bar over every page
+│   ├── circuits.ts        The circuits, as the macro hands them to the browser
+│   ├── language/          The two languages, their paths and their words (ADR 0008), and the
+│   │                      font's test (ADR 0013)
+│   ├── pages/             The home page, a circuit's page and its frame, the place kept across a
+│   │                      switch (ADR 0011), and an address that is no page
+│   ├── styles/            `tokens.css`, the only file with a colour, and its tests (ADR 0004)
+│   └── ui/                The bar, Ernest, the theme and its switch, the icons (ADR 0012)
+├── .ratsnest/           ratsnest's `Circuit` type, written by `rnest init` and `rnest update`
+├── .claude/skills/      The `circuit` skill, ratsnest's, replaced by `rnest update`
+├── ratsnest.json        The ratsnest the project expects
+├── ARTIFACTS.md         The pages published as Artifacts, written by the `circuit` skill
+├── netlify.toml         Netlify's build (ADR 0014), and doc/DEPLOY.md for what it cannot hold
+├── doc/                 The roadmap, the history, the deploy's runbook, and the records
+└── LICENSE, ATTRIBUTION.md  MIT, and the exceptions by folder (ADR 0015)
+```
+
 ## Conventions
 
 - `develop` is the default and only long-lived branch. Branch all work off `develop`, and open pull
@@ -137,3 +178,10 @@ against it.
   and return the message as a string.
 - **Solid 2's `For` hands each item as it is**, not as an accessor, unless it is `keyed` by a
   function or `keyed={false}`.
+- **A prop written `appearance={createTheme()}` is a getter**, so every read of it calls
+  `createTheme()` again. A test that mounted the app that way gave the bar one theme and the
+  circuit's frame another, and the frame never followed the switch. Make the object first, then
+  hand it in, as `src/App.test.tsx` does.
+- **A circuit's page keeps its place as a share of its height**, in `src/pages/place.ts`, written as
+  the reader scrolls rather than read on the way out: a language switch is another route, and the
+  frame it leaves is gone before anything could ask it.

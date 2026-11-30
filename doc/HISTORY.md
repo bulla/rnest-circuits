@@ -62,6 +62,17 @@ names and the SVGs and never a circuit file.
 - [x] The icons (ADR 0012)
 - [x] An address that is no page says so, with the way home
 
+### M4: Circuit
+
+A circuit's page is its ratsnest page in a frame filling the window under the bar, the way back to
+the circuits in the bar. Switching the theme or the language keeps the reader halfway down the page
+halfway down the next, though the French page is taller, and the circuits' pages forget the place
+once the reader leaves them.
+
+- [x] A circuit's page in an iframe filling the window, the way back in the bar (ADR 0011)
+- [x] The scroll kept across a switch of language or theme
+- [x] The README rewritten for the site and the project
+
 ## Log
 
 - **2026-11-30, M0.** `rnest-circuits` was a circuits project with two circuits. The owner asked
@@ -85,3 +96,8 @@ names and the SVGs and never a circuit file.
   `import.meta.require` works in both. The cards' names were cut to one line at a laptop's width,
   and wrap to two, since the name is all a card says. Ernest is ratsnest's photo, shrunk to 128 px
   and cropped round to his face by the stylesheet, 6 KB.
+- **2026-11-30, M4.** The place in a page is written as the reader scrolls, not read on the way
+  out, since a language switch is a new route and its frame is gone first. In Chromium, halfway
+  down the English page (1412 of 3535 px) came out halfway down the taller French one (1533 of
+  3777). A test of the theme's switch failed while the site worked: the test had written
+  `appearance={createTheme()}`, a getter, and made a theme for each reader of the prop.

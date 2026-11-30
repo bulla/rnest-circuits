@@ -21,7 +21,10 @@ afterEach(() => {
 function open(path: string): HTMLElement {
   const root = document.createElement("div");
   document.body.append(root);
-  dispose = render(() => <App appearance={createTheme()} history={memoryHistory(path)} />, root);
+  // Made once, outside the JSX: a prop written `appearance={createTheme()}` is a getter, and
+  // every read of it would make another theme.
+  const appearance = createTheme();
+  dispose = render(() => <App appearance={appearance} history={memoryHistory(path)} />, root);
   flush();
   return root;
 }
@@ -104,5 +107,51 @@ describe("an address that is no page", () => {
     const root = open("/fr/nowhere");
     expect(root.textContent).toContain(WORDS.fr.missing.title);
     expect(hrefs(root, "main a")).toEqual(["/fr"]);
+  });
+});
+
+describe("a circuit's page (ADR 0011)", () => {
+  const first = SITE.circuits[0];
+  if (!first) throw new Error("circuits.json lists no circuit");
+  const page = (root: HTMLElement) => root.querySelector("iframe")?.getAttribute("src");
+
+  it("frames its page, in the path's language and the reader's theme, at the site's orientation", () => {
+    expect(page(open(`/circuits/${first.circuit}`))).toBe(
+      `/pages/${first.circuit}.${SITE.orientation}.dark.en.html`,
+    );
+    dispose?.();
+    localStorage.setItem("rnest-theme", "light");
+    expect(page(open(`/fr/circuits/${first.circuit}`))).toBe(
+      `/pages/${first.circuit}.${SITE.orientation}.light.fr.html`,
+    );
+  });
+
+  it("names the frame and the tab after the circuit", () => {
+    const root = open(`/fr/circuits/${first.circuit}`);
+    expect(root.querySelector("iframe")?.getAttribute("title")).toContain(first.name.fr);
+    expect(document.title).toBe(`${first.name.fr} · Rnest`);
+  });
+
+  it("loads the other theme's page when the theme switches", () => {
+    const root = open(`/circuits/${first.circuit}`);
+    root.querySelector<HTMLButtonElement>("header button")?.click();
+    flush();
+    expect(page(root)).toBe(`/pages/${first.circuit}.${SITE.orientation}.light.en.html`);
+  });
+
+  it("has the way back to the circuits in the bar, in its language", () => {
+    expect(hrefs(open(`/fr/circuits/${first.circuit}`), "[data-back]")).toEqual(["/fr"]);
+  });
+
+  it("offers itself in the other language", () => {
+    expect(hrefs(open(`/circuits/${first.circuit}`), "[data-language]")).toEqual([
+      `/fr/circuits/${first.circuit}`,
+    ]);
+  });
+
+  it("is no page for a circuit circuits.json does not list", () => {
+    const root = open("/circuits/no-such-circuit");
+    expect(root.querySelector("iframe")).toBeNull();
+    expect(root.textContent).toContain(WORDS.en.missing.title);
   });
 });
