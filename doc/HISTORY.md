@@ -36,6 +36,19 @@ it.
 - [x] `LICENSE` and `ATTRIBUTION.md` (ADR 0015)
 - [x] The theme, kept on the device, and its switch (ADR 0009); Nunito loaded (ADR 0013)
 
+### M2: Pages
+
+`circuits.json` lists the two circuits, and `bun run pages` made their eight pages in about a second,
+removing the Russian page and the 0° drawing left from publishing Artifacts. The tests hold the set
+and its freshness from the manifest alone: an edited circuit and a stray page each fail them.
+
+- [x] `circuits.json` listing the two circuits (ADR 0005)
+- [x] `bun run pages`, making only what is missing or stale (ADR 0006)
+- [x] The tests that hold the set of pages and their freshness, without ratsnest
+- [x] `pages/` tracked, the pages no entry asks for removed
+- [x] The cards' first picture, `thumbnails/rgb-buttons.svg`, shared by both circuits, and the
+      tests that a picture paints only with tokens and writes no words (ADR 0010)
+
 ## Log
 
 - **2026-11-30, M0.** `rnest-circuits` was a circuits project with two circuits. The owner asked
@@ -49,3 +62,8 @@ it.
   stylesheet as a `data:` address, about 58 KB of the CSS: kept, since it arrives with the styles
   and never swaps. A test of the token file at first split it at the dark selector named in its own
   comment, and now looks for the block's opening brace.
+- **2026-11-30, M2.** The pages already in `pages/` from publishing were remade, since nothing had
+  recorded what made them, and came out as they were. A picture is checked by its attributes rather
+  than by the colour-literal rule's CSS dialect, which read the `red` in `--color-led-red` after the
+  `:` of the SVG's namespace as a named colour. Biome asked the picture for a `<title>`; it is
+  `aria-hidden` instead, since the card names the circuit.

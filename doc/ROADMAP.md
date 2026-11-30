@@ -10,18 +10,10 @@ the owner has to make goes in **Open points**, and comes out once they sign it o
 
 ## Next
 
-### M2: Pages
-
-- [ ] `circuits.json` listing the two circuits (ADR 0005)
-- [ ] `bun run pages`, making only what is missing or stale (ADR 0006)
-- [ ] The tests that hold the set of pages and their freshness, without ratsnest
-- [ ] `pages/` tracked, the pages no entry asks for removed
-
 ### M3: Home
 
 - [ ] The bar: Ernest, the language and the theme (ADR 0008, ADR 0009, ADR 0017)
-- [ ] The cards, in `circuits.json`'s order, with pictures adapted from scratchpi's (ADR 0010,
-      ADR 0016)
+- [ ] The cards, in `circuits.json`'s order, with their pictures inlined (ADR 0010, ADR 0016)
 - [ ] The test of every character the site writes, against Nunito (ADR 0013)
 - [ ] The icons (ADR 0012)
 
@@ -48,3 +40,4 @@ One line per milestone. Its checklist and the paragraph that summed it up are in
 
 - **M0: Design**, 2026-11-30: the site argued by interview, seventeen records
 - **M1: Frame**, 2026-11-30: Bun, Solid 2, Tailwind 4, the theme, Netlify's build
+- **M2: Pages**, 2026-11-30: `circuits.json`, `bun run pages`, eight pages tracked

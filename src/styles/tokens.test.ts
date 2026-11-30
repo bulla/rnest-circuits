@@ -48,11 +48,39 @@ describe("the colour literal rule (ADR 0004)", () => {
     const offending = files
       .filter((file) => file !== TOKENS && !file.endsWith("colour-literals.ts"))
       .flatMap((file) =>
-        findColourLiterals(readFileSync(file, "utf8"), file.endsWith(".ts") ? "code" : "css").map(
+        findColourLiterals(readFileSync(file, "utf8"), file.endsWith(".css") ? "css" : "code").map(
           (literal) => `${relative(ROOT, file)}:${literal.line} ${literal.text}`,
         ),
       );
     expect(offending).toEqual([]);
+  });
+});
+
+describe("a card's picture (ADR 0010)", () => {
+  const pictures = filesUnder(join(ROOT, "thumbnails"));
+
+  it("paints only with tokens, so the theme colours it", () => {
+    expect(pictures.length).toBeGreaterThan(0);
+    for (const file of pictures) {
+      const svg = readFileSync(file, "utf8");
+      for (const match of svg.matchAll(/\b(fill|stroke|color|stop-color)="([^"]*)"/g)) {
+        expect(`${relative(ROOT, file)} ${match[1]}="${match[2]}"`).toMatch(
+          /="(none|currentColor|var\(--color-[a-z0-9-]+\))"$/,
+        );
+      }
+    }
+  });
+
+  it("names only tokens tokens.css has", () => {
+    for (const file of pictures) {
+      for (const match of readFileSync(file, "utf8").matchAll(/var\(--color-([a-z0-9-]+)\)/g)) {
+        expect(LIGHT.has(match[1] ?? "")).toBe(true);
+      }
+    }
+  });
+
+  it("writes no words, so it is the same in every language", () => {
+    for (const file of pictures) expect(readFileSync(file, "utf8")).not.toMatch(/<text\b/);
   });
 });
 
