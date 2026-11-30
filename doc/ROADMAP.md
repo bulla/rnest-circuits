@@ -14,7 +14,9 @@ There is nothing in flight. The site is built; what it waits on is under Open po
 
 ## Open points
 
-- **The Netlify site and the domain**: the owner's two manual steps in `doc/DEPLOY.md`.
+- **The domain**: the Netlify site exists, as `rnest-circuits` (ADR 0018); `rnest.bulla.io` in
+  Netlify's dashboard, its record in Cloudflare and the certificate are the owner's steps in
+  `doc/DEPLOY.md`.
 
 ## Backlog
 
