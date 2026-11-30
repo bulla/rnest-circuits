@@ -1,0 +1,125 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+# rnest-circuits
+
+The owner's circuits for [ratsnest](https://github.com/bulla/ratsnest), and **Rnest**, the site that
+shows them at `rnest.bulla.io`: a card for each circuit, and each circuit's wiring page, in English or
+French, dark or light. It is a ratsnest circuits project (`ratsnest.json`, `circuits/`, `.ratsnest/`,
+the `circuit` skill) with a Solid 2 site built by Bun at its root.
+
+## Status
+
+The design is settled, in records argued by interview on 2026-11-30 (M0). The frame, the pages, the
+home page and the circuit page are M1 to M4, in [`doc/ROADMAP.md`](doc/ROADMAP.md).
+
+This section is a summary and stays one. A piece of work's story goes in the Log in
+[`doc/HISTORY.md`](doc/HISTORY.md), its open items in the roadmap, and its reasons in a record.
+
+## Design
+
+Design is settled before code, one decision at a time, and each decision becomes a record in
+[`doc/adr/`](doc/adr/). This section states the root decisions, with the records that argue them.
+
+**The site is at the root of a circuits project, and reads its circuits where they are** (ADR 0001).
+ratsnest's commands and skill work here as in any circuits project, and touch none of the site's
+files.
+
+**`circuits.json` says which circuits the site shows, in what order, and what made their pages**
+(ADR 0005). The owner writes each entry's `circuit` (a file in `circuits/`, without `.ts`) and
+`thumbnail`; `bun run pages` writes its `generated`, the circuit file's SHA-1 and the ratsnest
+version. A circuit not listed is a draft.
+
+**The pages are tracked in `pages/`, and only stale ones are made again** (ADR 0006): four per
+circuit, `dark` and `light`, `en` and `fr`, all at 90° (ADR 0007). `bun run pages` makes them with
+the installed `rnest`, which must be `ratsnest.json`'s version. `bun run test` fails when a page is
+missing or extra, or when a circuit file's SHA-1 or `ratsnest.json` no longer matches `generated`.
+**After changing a circuit or running `rnest update`, run `bun run pages`.** Netlify never runs
+ratsnest.
+
+**English and French, the language in the path; the theme on the device, dark first** (ADR 0008,
+ADR 0009). `/` and `/circuits/<file>` are English, `/fr` and `/fr/circuits/<file>` French. Every word
+is in a typed table per language in `src/language/`. The theme is `rnest-theme` in `localStorage`,
+set on `<html data-theme>`.
+
+**The home page is a heading, a line and the cards** (ADR 0016): each a picture drawn by hand in
+scratchpi's style (ADR 0010), inlined so the theme colours it, and the circuit's name. No tooltip.
+**A circuit's page is its ratsnest page in an iframe filling the window under the bar**, its scroll
+kept across a switch (ADR 0011).
+
+**Bun does everything, with no Node** (ADR 0002): the development server, the build and the tests.
+Solid 2 is compiled by its own compiler through `solid-plugin.ts` (ADR 0003), and styled with
+Tailwind 4 and scratchpi's tokens (ADR 0004). Icons are Phosphor's paths, copied (ADR 0012); the
+font is ratsnest's Nunito, every character the site writes checked against it (ADR 0013).
+
+**Netlify, `rnest.bulla.io`, from `develop`** (ADR 0014). MIT, with `pages/` CC BY-SA 4.0 and the
+other exceptions in `ATTRIBUTION.md` (ADR 0015).
+
+**Start here:**
+
+- [`doc/ROADMAP.md`](doc/ROADMAP.md): what is next, and everything still open.
+- [`doc/HISTORY.md`](doc/HISTORY.md): every milestone's checklist and the Log.
+- [`doc/adr/`](doc/adr/): why the site is what it is, one decision per record.
+
+## Stack
+
+Ask before adding anything not in this table. Every version is pinned exactly, with no caret.
+
+| Layer           | Choice                                                                                       |
+| --------------- | -------------------------------------------------------------------------------------------- |
+| Runtime         | Bun `1.4.5`, and nothing else: install, development server, build, tests (ADR 0002)          |
+| UI              | `solid-js` `2.0.4`, `@solidjs/web` `2.0.4`, compiled by `@solidjs/compiler` `2.0.3` (ADR 0003) |
+| Routing         | `@solidjs/router` `2.0.1`                                                                    |
+| Styling         | Tailwind `4.3.5` through `bun-plugin-tailwind` `0.1.2`, tokens in `tokens.css` (ADR 0004)    |
+| Tests           | `bun test --conditions browser`, jsdom `31.0.1`, `fontkit` `3.0.0` for the font's test       |
+| Lint and format | Biome `2.6.9`                                                                                |
+| Language        | TypeScript `7.0.2`, checked with `tsc --noEmit`                                              |
+| Pages           | ratsnest, at the version in `ratsnest.json`, run by `bun run pages` only (ADR 0006)          |
+| Hosting         | Netlify (ADR 0014)                                                                           |
+
+## Commands
+
+| Task                         | Command                                |
+| ---------------------------- | -------------------------------------- |
+| Install                      | `bun install`                          |
+| Serve while working          | `bun run dev`                          |
+| Build into `dist/`           | `bun run build`, which typechecks first |
+| Test                         | `bun run test`                         |
+| Lint                         | `bun run lint`, `bun run format` fixes |
+| Typecheck                    | `bun run typecheck`                    |
+| Make missing or stale pages  | `bun run pages`                        |
+| Check the circuits           | `rnest check`                          |
+
+Say `bun run test`, never `bun test` alone: the script passes `--conditions browser`, without which
+Solid's server build is loaded and the first render fails.
+
+## Conventions
+
+- `develop` is the default and only long-lived branch. Branch all work off `develop`, and open pull
+  requests against `develop`. Never commit directly to it.
+- Keep commits scoped to one logical change with an imperative subject line.
+- Any PR that completes roadmap work updates `doc/ROADMAP.md` in the same PR: its checklist moves to
+  `doc/HISTORY.md`, with a line in the roadmap's **Done** and an entry in the Log.
+- `tokens.css` is the only file that writes a colour, and a test says so (ADR 0004).
+- A circuit file only declares, and says nothing about how the site shows it (ratsnest's ADR 0006).
+  Its order, its picture and its pages' freshness are in `circuits.json`.
+
+## Decisions
+
+**Every architectural decision is a record in [`doc/adr/`](doc/adr/), one per decision.**
+[`doc/adr/README.md`](doc/adr/README.md) has the practice and the index. Write the record when the
+decision is made; one decision per record; never rewrite one in place, but supersede or amend it;
+record the rejected options; say what it costs; number sequentially. A change that wants to
+contradict a record stops and becomes its own record first.
+
+## Notes for Claude
+
+A trap goes here once someone has fallen into it: what happened, why, and where the code now guards
+against it.
+
+- **A Solid compiler from another commit than its runtime attaches no event handler**, and renders
+  correct markup with no error (scratchpi's notes). `solid-js`, `@solidjs/web` and
+  `@solidjs/compiler` move together, to versions whose `gitHead` on npm is the same commit.
+- **`pages/` is the site's.** The `circuit` skill also writes pages there when it publishes an
+  Artifact; any page no entry of `circuits.json` asks for fails the tests until it is removed.
