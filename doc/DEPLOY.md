@@ -10,7 +10,8 @@ The target is **`rnest.bulla.io`**, a subdomain. The apex `bulla.io` is never po
 
 ## Where this stands
 
-**Not deployed yet.** The build is in `netlify.toml`; sections 1 to 4 are the owner's to do.
+**The Netlify site exists**, as `rnest-circuits` (ADR 0018), building from `develop`. Sections 2
+to 4, the domain and its certificate, are the owner's to do.
 
 ## The shape of it
 
@@ -33,8 +34,9 @@ Netlify reads `netlify.toml`, so the build command (`bun run build`) and the fol
 (`dist`) need no typing, and `BUN_VERSION` gives it the Bun the repository pins. Two settings it
 cannot read from the file:
 
-- **Site name → `rnest`**, so that its own address is `rnest.netlify.app`, which `netlify.toml`
-  redirects. Another name means changing that rule to match.
+- **Site name → `rnest-circuits`** (ADR 0018: `rnest` was taken), so that its own address is
+  `rnest-circuits.netlify.app`, which `netlify.toml` redirects. Another name means changing that rule
+  to match.
 - **Production branch → `develop`**, the only long-lived branch.
 - **Deploy previews → enabled**, for pull requests.
 
@@ -42,13 +44,13 @@ cannot read from the file:
 
 Site → **Domain management** → **Add a domain** → `rnest.bulla.io`. Netlify sees that `bulla.io` is
 not on Netlify DNS and offers to configure the record elsewhere: take that option. It shows
-`rnest.netlify.app` as the target.
+`rnest-circuits.netlify.app` as the target.
 
 - **A verification TXT record** may be asked for, since `bulla.io` is already used by other Netlify
   sites of the owner's. Add it in Cloudflare, DNS only, as Netlify says, and delete it once the
   domain shows as verified.
 - **Set `rnest.bulla.io` as primary** once it resolves. Netlify only adds a `rel="canonical"` header
-  to the other name; the redirect from `rnest.netlify.app` is the rule in `netlify.toml`.
+  to the other name; the redirect from `rnest-circuits.netlify.app` is the rule in `netlify.toml`.
 
 ## 3. Cloudflare: point at it
 
@@ -59,7 +61,7 @@ first, and edit it rather than add a second. Add:
 | ------------ | ------------------------------------------------ |
 | Type         | `CNAME`                                          |
 | Name         | `rnest`                                          |
-| Target       | `rnest.netlify.app`                              |
+| Target       | `rnest-circuits.netlify.app`                     |
 | Proxy status | **DNS only**, the grey cloud, not the orange one |
 | TTL          | Auto                                             |
 
@@ -84,9 +86,9 @@ curl -sSI https://rnest.bulla.io/ | grep -i '^server:'
 ```
 
 ```sh
-curl -sSI https://rnest.netlify.app/ | head -3
+curl -sSI https://rnest-circuits.netlify.app/ | head -3
 ```
 
-The first names `rnest.netlify.app` and then Netlify's addresses, the second says `server: Netlify`,
+The first names `rnest-circuits.netlify.app` and then Netlify's addresses, the second says `server: Netlify`,
 and the third is a `301` to `rnest.bulla.io`. Then open `https://rnest.bulla.io/fr/circuits/rgb-buttons`
 directly: the circuit in French, in its frame, which says the app's fallback and the pages both work.

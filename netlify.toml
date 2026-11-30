@@ -21,7 +21,7 @@
 # theme in one place and one address in search results. The host is matched exactly, so deploy
 # previews keep working. This must stay the first rule: Netlify takes the first that matches.
 [[redirects]]
-  from = "https://rnest.netlify.app/*"
+  from = "https://rnest-circuits.netlify.app/*"
   to = "https://rnest.bulla.io/:splat"
   status = 301
   force = true

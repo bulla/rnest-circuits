@@ -101,3 +101,5 @@ once the reader leaves them.
   down the English page (1412 of 3535 px) came out halfway down the taller French one (1533 of
   3777). A test of the theme's switch failed while the site worked: the test had written
   `appearance={createTheme()}`, a getter, and made a theme for each reader of the prop.
+- **2026-11-30, after M4.** The owner created the Netlify site, as `rnest-circuits`, since `rnest`
+  was taken. ADR 0018 amends ADR 0014's name, and the redirect and the runbook follow it.

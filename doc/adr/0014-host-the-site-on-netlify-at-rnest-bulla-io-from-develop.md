@@ -1,6 +1,6 @@
 # ADR 0014: Host the site on Netlify, at rnest.bulla.io, from `develop`
 
-**Status:** Accepted · 2026-11-30
+**Status:** Accepted · 2026-11-30 · Amended by ADR-0018 (the Netlify site is named `rnest-circuits`)
 
 ## Context
 

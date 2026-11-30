@@ -86,3 +86,4 @@ What this makes easy, what it makes hard, and what it rules out.
 | [0015](0015-license-the-repository-under-mit-with-its-exceptions-by-folder.md)     | License the repository under MIT, with its exceptions by folder      |
 | [0016](0016-show-a-heading-a-line-and-the-cards-on-the-home-page.md)               | Show a heading, a line and the cards on the home page                |
 | [0017](0017-call-the-site-rnest-with-ernest-as-its-mark.md)                        | Call the site Rnest, with Ernest as its mark                         |
+| [0018](0018-name-the-netlify-site-rnest-circuits.md)                               | Name the Netlify site `rnest-circuits`                               |
