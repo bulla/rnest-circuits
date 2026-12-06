@@ -66,7 +66,7 @@ export function LanguageMenu(props: { path: () => string; language: () => Langua
         onClick={() => setOpen(!open())}
         class="flex h-9 shrink-0 items-center gap-1 rounded-control px-2 text-ink-muted transition-colors duration-(--duration-quick) ease-(--ease-swift) hover:bg-canvas hover:text-ink aria-expanded:bg-canvas aria-expanded:text-ink"
       >
-        <Flag language={props.language()} class="text-[1.125rem]" />
+        <Flag language={props.language()} class="text-[0.6875rem]" />
         <Icon
           name="caret"
           class={`size-3 shrink-0 transition-transform duration-(--duration-quick) ease-(--ease-swift) ${open() ? "rotate-180" : ""}`}
