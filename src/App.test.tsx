@@ -4,7 +4,8 @@ import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 import { App } from "./App";
 import { SITE } from "./circuits";
-import { WORDS } from "./language/words";
+import { CREDIT_IDS, type CreditId, WORDS } from "./language/words";
+import { CREDIT_LINKS } from "./pages/About";
 import { createTheme } from "./ui/theme";
 
 let dispose: (() => void) | undefined;
@@ -151,6 +152,46 @@ describe("the bar", () => {
     root.querySelector<HTMLButtonElement>("[data-theme-switch]")?.click();
     flush();
     expect(document.documentElement.dataset.theme).toBe("light");
+  });
+});
+
+describe("the About page (ADR 0022)", () => {
+  it("is in the bar on every page, marked on its own", () => {
+    const home = open("/fr");
+    expect(hrefs(home, "[data-about]")).toEqual(["/fr/about"]);
+    expect(home.querySelector("[data-about]")?.hasAttribute("aria-current")).toBe(false);
+    dispose?.();
+    const about = open("/about");
+    expect(about.querySelector("[data-about]")?.getAttribute("aria-current")).toBe("page");
+    expect(about.querySelector("[data-circuits]")?.hasAttribute("aria-current")).toBe(false);
+  });
+
+  it("starts with Ernest and his story, in the path's language", () => {
+    const root = open("/fr/about");
+    const picture = root.querySelector("main img");
+    expect(picture?.getAttribute("alt")).toBe(WORDS.fr.about.picture);
+    expect(root.querySelector("[data-story]")?.textContent).toBe(WORDS.fr.about.story);
+    expect(document.title).toBe(`${WORDS.fr.about.title} · Rnest`);
+    const order = [...root.querySelectorAll("main img, main [data-story], main [data-credits]")];
+    expect(order.map((element) => element.tagName.toLowerCase())).toEqual(["img", "p", "section"]);
+  });
+
+  it("credits each thing it owes, the Pico's drawing first, each with its source", () => {
+    const root = open("/about");
+    const credits = [...root.querySelectorAll("[data-credit]")];
+    expect(credits.map((credit) => credit.getAttribute("data-credit"))).toEqual([...CREDIT_IDS]);
+    for (const credit of credits) {
+      const id = credit.getAttribute("data-credit") as CreditId;
+      expect(credit.textContent).toContain(WORDS.en.about.credits[id].text);
+      expect(hrefs(credit as HTMLElement, "a")[0]).toBe(CREDIT_LINKS[id].source);
+    }
+    expect(root.querySelector("[data-credit=drawing]")?.textContent).toContain("CC BY-SA 4.0");
+    expect(root.querySelector("[data-credit=ernest]")?.textContent).toContain("Maaique");
+    expect(root.querySelector("[data-trademarks]")?.textContent).toBe(WORDS.en.about.trademarks);
+  });
+
+  it("is offered in each language at the same path", () => {
+    expect(hrefs(open("/about"), "[data-language]")).toEqual(["/fr/about", "/about"]);
   });
 });
 

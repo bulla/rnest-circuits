@@ -25,6 +25,18 @@ export const ICONS = {
     viewBox: PHOSPHOR_VIEW_BOX,
     source: "ph:circuitry-fill",
   },
+  /** The About page, the bar's link to it (ADR 0022). */
+  about: {
+    body: '<path fill="currentColor" d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112a16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40a8,8,0,0,1,0,16Z"/>',
+    viewBox: PHOSPHOR_VIEW_BOX,
+    source: "ph:info-fill",
+  },
+  /** A link that leaves the site, in the About page's credits (ADR 0022). */
+  external: {
+    body: '<path fill="currentColor" d="M192,136v72a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V80A16,16,0,0,1,48,64h72a8,8,0,0,1,0,16H48V208H176V136a8,8,0,0,1,16,0Zm32-96a8,8,0,0,0-8-8H152a8,8,0,0,0-5.66,13.66L172.69,72l-42.35,42.34a8,8,0,0,0,11.32,11.32L184,83.31l26.34,26.35A8,8,0,0,0,224,104Z"/>',
+    viewBox: PHOSPHOR_VIEW_BOX,
+    source: "ph:arrow-square-out-fill",
+  },
   /** The language menu's caret, beside the flag (ADR 0020). */
   caret: {
     body: '<path fill="currentColor" d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,48,88H208a8,8,0,0,1,5.66,13.66Z"/>',

@@ -90,3 +90,4 @@ What this makes easy, what it makes hard, and what it rules out.
 | [0019](0019-keep-the-circuits-link-in-the-bar-on-every-page.md)                    | Keep the Circuits link in the bar on every page                      |
 | [0020](0020-choose-the-language-from-a-menu-each-marked-by-its-flag.md)            | Choose the language from a menu, each marked by its flag             |
 | [0021](0021-show-the-theme-in-force-on-its-switch.md)                              | Show the theme in force on its switch                                |
+| [0022](0022-add-an-about-page-with-ernests-story-and-the-credits.md)               | Add an About page, with Ernest's story and the credits               |
