@@ -54,7 +54,6 @@ export interface Words {
     picture: string;
     story: string;
     creditsTitle: string;
-    creditsLead: string;
     credits: Record<CreditId, CreditWords>;
     /** The two links each credit can have. */
     source: string;
@@ -92,7 +91,6 @@ const en: Words = {
     story:
       "Having rewired just about every cable in his home, Ernest still has some juice to spare. While his neighbours rebuild their once-working power grid, Ernest definitely needs a side project... Help him focus on new challenges, and give him great, slick schematics for his next circuitry adventure.",
     creditsTitle: "Credits",
-    creditsLead: "What the site and its wiring pages are made with, and whom to thank for it.",
     credits: {
       drawing: {
         title: "The drawing of the Pico and the breadboard",
@@ -155,7 +153,6 @@ const fr: Words = {
     story:
       "Après avoir recâblé à peu près tous les fils de sa maison, Ernest a encore de l’énergie à revendre. Pendant que ses voisins reconstruisent leur réseau électrique, qui marchait si bien autrefois, Ernest a vraiment besoin d’un nouveau défi... Aidez-le à se lancer, en lui fournissant un beau schéma de circuit, bien net, pour sa prochaine aventure.",
     creditsTitle: "Crédits",
-    creditsLead: "Ce avec quoi le site et ses pages de câblage sont faits, et qui en remercier.",
     credits: {
       drawing: {
         title: "Le dessin du Pico et de la plaque d’essai",

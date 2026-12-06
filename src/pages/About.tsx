@@ -80,12 +80,9 @@ export function About(props: { language: Language }) {
         data-credits=""
         class="flex flex-col gap-4 rounded-panel border border-line/40 bg-surface p-4 shadow-panel sm:p-5"
       >
-        <header class="flex flex-col gap-1">
-          <h2 id="credits" class="text-title font-extrabold tracking-tight text-ink">
-            {words().creditsTitle}
-          </h2>
-          <p class="text-label text-ink-muted">{words().creditsLead}</p>
-        </header>
+        <h2 id="credits" class="text-title font-extrabold tracking-tight text-ink">
+          {words().creditsTitle}
+        </h2>
 
         <ul class="grid gap-3 sm:grid-cols-2">
           <For each={CREDIT_IDS}>
