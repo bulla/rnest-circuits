@@ -177,8 +177,250 @@ export interface RingPart {
   readonly dataOut: Hole;
 }
 
+/**
+ * An electrolytic capacitor, standing up, its legs side by side in one row (ADR 0043). Its value is in
+ * microfarads, `470` for 470 µF, and printed on its can. Its + leg is the longer one, and its − leg is
+ * under the pale stripe down its side: it goes in one way round only.
+ */
+export interface ElectrolyticPart {
+  readonly kind: "electrolytic";
+  readonly microfarads: number;
+  readonly plus: Hole;
+  readonly minus: Hole;
+}
+
+/**
+ * A transistor ratsnest knows, by its model (ADR 0039): `2N3904`, an NPN transistor, and `2N3906`, a
+ * PNP one, whose legs are both emitter, base and collector, left to right, with the flat face towards
+ * you.
+ */
+export type TransistorModel = "2N3904" | "2N3906";
+
+/**
+ * A transistor in a TO-92 case, standing up, its three legs side by side in one row (ADR 0044): the
+ * emitter, the base and the collector, left to right, so that its flat face is towards row j.
+ */
+export interface TransistorPart {
+  readonly kind: "transistor";
+  readonly model: TransistorModel;
+  readonly emitter: Hole;
+  readonly base: Hole;
+  readonly collector: Hole;
+}
+
+/**
+ * A diode ratsnest knows, by its model (ADR 0039, ADR 0049): `1N4148`, a small signal diode in an
+ * orange glass case, or `1N4001` or `1N4007`, rectifiers in a black case. Any of them does on a
+ * light's way.
+ */
+export type DiodeModel = "1N4148" | "1N4001" | "1N4007";
+
+/**
+ * A diode, lying flat as a resistor does, its legs three holes apart or more (ADR 0049). It lets
+ * current through one way only, from its anode to its cathode, the end its band is at.
+ */
+export interface DiodePart {
+  readonly kind: "diode";
+  readonly model: DiodeModel;
+  readonly anode: Hole;
+  readonly cathode: Hole;
+}
+
+/**
+ * A ceramic capacitor, a small disc standing on its two legs, one hole apart in one row (ADR 0051).
+ * Its value is in nanofarads, `100` for 100 nF, which the drawing's disc prints, and the page gives the
+ * code a real one is marked with, `104`. It goes in either way round, as a resistor does.
+ */
+export interface CeramicPart {
+  readonly kind: "ceramic";
+  readonly nanofarads: number;
+  readonly from: Hole;
+  readonly to: Hole;
+}
+
+/**
+ * An SPDT slide switch, standing on its three legs side by side in one row, left to right
+ * (ADR 0052). Its slide joins its middle leg to its left leg or to its right one, whichever way it is
+ * pushed, and stays there when let go.
+ */
+export interface SlideSwitchPart {
+  readonly kind: "slideSwitch";
+  readonly left: Hole;
+  readonly middle: Hole;
+  readonly right: Hole;
+}
+
+/**
+ * A slide potentiometer, lying across both breadboards, as its legs are too far apart for one
+ * (ADR 0053). Its value is in ohms, `10000` for 10 kΩ. Its wiper and the end beside it are two holes
+ * apart in one row, and its other end is in line with that end, 17 rows further along it, 43.18 mm,
+ * on the other board: `a6` and `2:e6`.
+ */
+export interface SlidePotentiometerPart {
+  readonly kind: "slidePotentiometer";
+  readonly ohms: number;
+  readonly wiper: Hole;
+  readonly end: Hole;
+  readonly otherEnd: Hole;
+}
+
+/**
+ * A DIP switch across the channel, its legs in rows e and f (ADR 0054): `switches` of them, from 2
+ * to 8, side by side, switch 1 in `column` and the rest to its right, its ON side towards row a.
+ * Each switch joins its two legs while it is on.
+ */
+export interface DipSwitchPart {
+  readonly kind: "dipSwitch";
+  readonly switches: number;
+  readonly column: number;
+  /** `2` puts it on the second breadboard, snapped onto the first one's top edge. */
+  readonly board?: 2;
+}
+
+/**
+ * An LED bar graph across the channel, its legs in rows e and f (ADR 0058): `segments` of them, from
+ * 2 to 10, side by side, segment 1 in `column` and the rest to its right, each an LED of `colour` with
+ * its anode in row f and its cathode in row e.
+ */
+export interface BarGraphPart {
+  readonly kind: "barGraph";
+  readonly segments: number;
+  readonly colour: LedColour;
+  readonly column: number;
+  /** `2` puts it on the second breadboard, snapped onto the first one's top edge. */
+  readonly board?: 2;
+}
+
+/**
+ * A bussed resistor array, standing in one row (ADR 0059): `resistors` of `ohms` each, from 2 to 10,
+ * each between a leg of its own and one common leg, marked with a dot, in `common`. The resistors'
+ * legs follow it to its right, a hole apart. Its value is in ohms, two figures and zeros, `330`.
+ */
+export interface ResistorArrayPart {
+  readonly kind: "resistorArray";
+  readonly ohms: number;
+  readonly resistors: number;
+  readonly common: Hole;
+}
+
+/**
+ * A PIR motion sensor module (ADR 0055), lying beside the board, dome up, and joined to it by three
+ * female-to-male jumpers pushed onto its pins, which its board names VCC, OUT and GND: these are the
+ * holes their other ends go in, all on one side of the channel, past which the drawing lays it
+ * (ADR 0056). It takes 5 V from VBUS, and its OUT goes on one GPIO of its own, which reads high
+ * while it sees movement.
+ */
+export interface PirPart {
+  readonly kind: "pir";
+  /**
+   * What the page calls it, `motion sensor`, as every part outside the board has a name of its own
+   * (ADR 0057): its label past the board's end, its step's sentence and its parts list's line.
+   */
+  readonly name: Text;
+  /** Where the jumper on its VCC pin goes: VBUS, for its 5 V. */
+  readonly power: Hole;
+  /** Where the jumper on its OUT pin goes: the pin that reads it. */
+  readonly output: Hole;
+  /** Where the jumper on its GND pin goes: ground. */
+  readonly ground: Hole;
+}
+
+/**
+ * A 16×2 character LCD with an I2C backpack (ADR 0060), lying beside the board, screen up, and joined
+ * to it by four female-to-male jumpers pushed onto its backpack's pins, which it names GND, VCC, SDA
+ * and SCL: these are the holes their other ends go in, all on one side of the channel, past which the
+ * drawing lays it along the board (ADR 0061). It takes 5 V from VBUS, and its SDA and SCL go each on
+ * a GPIO of their own, one of the Pico's I2C pairs.
+ */
+export interface LcdPart {
+  readonly kind: "lcd";
+  /**
+   * What the page calls it, `LCD`, as every part outside the board has a name of its own (ADR 0057):
+   * its label past the board's end, its step's sentence and its parts list's line.
+   */
+  readonly name: Text;
+  /** Where the jumper on its VCC pin goes: VBUS, for its 5 V. */
+  readonly power: Hole;
+  /** Where the jumper on its GND pin goes: ground. */
+  readonly ground: Hole;
+  /** Where the jumper on its SDA pin goes: an I2C bus's SDA pin, GP14 on I2C1 for one. */
+  readonly data: Hole;
+  /** Where the jumper on its SCL pin goes: the same bus's SCL pin, GP15 on I2C1 for one. */
+  readonly clock: Hole;
+}
+
+/**
+ * A temperature and humidity sensor ratsnest knows, by its model (ADR 0039, ADR 0063): `DHT20`, also
+ * sold as an AHT20, whose legs are VDD, SDA, GND and SCL, left to right, with its grille towards you.
+ */
+export type TemperatureSensorModel = "DHT20";
+
+/**
+ * A temperature and humidity sensor, standing up, its four legs side by side in one row (ADR 0063):
+ * VDD, SDA, GND and SCL, left to right, so that its grille is towards row j. It takes 3.3 V from
+ * 3V3(OUT), and its SDA and SCL go each on a GPIO of their own, one of the Pico's I2C pairs.
+ */
+export interface TemperatureSensorPart {
+  readonly kind: "temperatureSensor";
+  readonly model: TemperatureSensorModel;
+  /** Its VDD leg: 3V3(OUT). */
+  readonly power: Hole;
+  /** Its SDA leg: an I2C bus's SDA pin, GP14 on I2C1 for one. */
+  readonly data: Hole;
+  /** Its GND leg: ground. */
+  readonly ground: Hole;
+  /** Its SCL leg: the same bus's SCL pin, GP15 on I2C1 for one. */
+  readonly clock: Hole;
+}
+
+/**
+ * A light-dependent resistor, a small disc standing on its two legs, one hole apart in one row
+ * (ADR 0064). Its resistance falls as light falls on it. It goes in either way round, and has no
+ * model or value: one leg goes on 3V3(OUT) and the other on an analogue pin, with a resistor from that
+ * pin to ground.
+ */
+export interface LightDependentResistorPart {
+  readonly kind: "lightDependentResistor";
+  readonly from: Hole;
+  readonly to: Hole;
+}
+
+/**
+ * A phototransistor, in a clear case like a light's, standing on its two legs, one hole apart in one
+ * row (ADR 0065). Light on it lets current through from its collector, the longer leg, to its
+ * emitter, the shorter one, on the side of the flat on its rim.
+ */
+export interface PhototransistorPart {
+  readonly kind: "phototransistor";
+  /** Its longer leg: 3V3(OUT). */
+  readonly collector: Hole;
+  /** Its shorter leg: an analogue pin, GP26, GP27 or GP28, with a resistor to ground. */
+  readonly emitter: Hole;
+}
+
 /** Anything plugged into the breadboard. */
-export type Part = Wire | Resistor | LedPart | ButtonPart | BuzzerPart | RgbLedPart | RingPart;
+export type Part =
+  | Wire
+  | Resistor
+  | LedPart
+  | ButtonPart
+  | BuzzerPart
+  | RgbLedPart
+  | RingPart
+  | ElectrolyticPart
+  | TransistorPart
+  | DiodePart
+  | CeramicPart
+  | SlideSwitchPart
+  | SlidePotentiometerPart
+  | DipSwitchPart
+  | BarGraphPart
+  | ResistorArrayPart
+  | PirPart
+  | LcdPart
+  | TemperatureSensorPart
+  | LightDependentResistorPart
+  | PhototransistorPart;
 
 /**
  * One step of building the circuit: a title, perhaps a note, and the parts it places. Neither the
@@ -280,6 +522,25 @@ export interface PicoCircuit extends CircuitBase {
   readonly buzzers?: readonly Buzzer[];
   /** A MicroPython script for Thonny that exercises every part, in each language's own names. */
   readonly script: Text;
+  /**
+   * The libraries its script imports that MicroPython does not carry (ADR 0062), which the page
+   * says to save on the Pico before running it, linking each of their files.
+   */
+  readonly libraries?: readonly Library[];
+}
+
+/**
+ * A library a script needs that the Pico does not carry (ADR 0062): its name, the address of its
+ * page, and the address of each file the reader saves on the Pico, which is saved under the last part
+ * of its address, `lcd_api.py`. None of them is a text: they are the same in every language.
+ */
+export interface Library {
+  /** Its name, as its author writes it: `RPI-PICO-I2C-LCD`. */
+  readonly name: string;
+  /** Its page, `https://…`. */
+  readonly url: string;
+  /** Each of its files' raw text, `https://…/lcd_api.py`, one `.py` or `.mpy` file each. */
+  readonly files: readonly string[];
 }
 
 /**

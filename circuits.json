@@ -6,7 +6,7 @@
       "thumbnail": "thumbnails/rgb-buttons.svg",
       "generated": {
         "sha1": "ad59c0f5670a352a9ef2fabb4215b954bcc19acd",
-        "ratsnest": "0.2.0"
+        "ratsnest": "0.2.1"
       }
     },
     {
@@ -14,7 +14,7 @@
       "thumbnail": "thumbnails/rgb-buttons.svg",
       "generated": {
         "sha1": "e4173e1689b72790b3ec6c5f1a1a3e31a09ad3a7",
-        "ratsnest": "0.2.0"
+        "ratsnest": "0.2.1"
       }
     }
   ]

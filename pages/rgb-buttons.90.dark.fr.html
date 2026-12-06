@@ -95,6 +95,9 @@
   --color-wire-ground: #262624;
   --color-wire-power: #cf2a24;
   --color-wire-signal: #e8b31c;
+  /* The jumper on an LCD's SDA pin, blue beside its SCL's yellow, as the reader's kit has them
+     (ADR 0061): only a part beside the board draws it. */
+  --color-wire-data: #2a6fd6;
   /* A supply in the Pico's place, drawn as a pouch cell (ADR 0032): silver foil, a sealed edge
      lighter than its body, yellow tape over the end its tabs are on, and its voltage printed dark
      on it. Its edge is dark enough to stand at 3:1 on either scale's surfaces, so that it reads on
@@ -104,6 +107,77 @@
   --color-cell-edge: #6b7078;
   --color-cell-ink: #1d1f23;
   --color-cell-tape: #f2c511;
+  /* An electrolytic capacitor (ADR 0043): a navy sleeve over its can, a pale stripe down the side
+     its − leg is on, its value printed white on the sleeve and its minus signs navy on the stripe.
+     Its top is aluminium, the board's own metal. Both prints are read, so each clears 4.5:1 on what
+     it is printed on. */
+  --color-capacitor: #1f3d78;
+  --color-capacitor-stripe: #c9d4e8;
+  --color-capacitor-ink: #ffffff;
+  --color-capacitor-stripe-ink: #1f3d78;
+  /* A transistor's black TO-92 case (ADR 0044), and its type, model and legs' letters printed white
+     on its flat face, at 4.5:1 at least. */
+  --color-transistor: #2a2b2f;
+  --color-transistor-ink: #ffffff;
+  /* A diode's case and the band at its cathode (ADR 0049): a signal diode's orange glass with a black
+     band, and a rectifier's black case with a grey one. The band says which way round it goes, so it
+     clears 3:1 on its case, as a part of a drawing that carries meaning must. */
+  --color-diode-glass: #e8823a;
+  --color-diode-glass-band: #1d1d1b;
+  --color-diode-black: #26272b;
+  --color-diode-black-band: #c4c6c8;
+  /* A ceramic capacitor's mustard disc (ADR 0051), and the value printed on it, which is read, so it
+     clears 4.5:1. */
+  --color-ceramic: #d9a23a;
+  --color-ceramic-ink: #3b2a12;
+  /* An SPDT slide switch (ADR 0052): its metal shell, its black base, and the slide on top, whose
+     place along it says which way it is set, so it clears 3:1 on the shell. */
+  --color-slide-switch: #b8bcc1;
+  --color-slide-switch-base: #2a2b2f;
+  --color-slide-switch-slide: #1d1e21;
+  /* A slide potentiometer (ADR 0053): its dark metal body, the slot along it, the pale cap on its
+     knob, which says where it is set, so it clears 3:1 on the body, and its value printed
+     on the body, which is read, so it clears 4.5:1. */
+  --color-slide-potentiometer: #3a3d43;
+  --color-slide-potentiometer-slot: #121315;
+  --color-slide-potentiometer-knob: #c9cbc6;
+  --color-slide-potentiometer-ink: #e9eae6;
+  /* A DIP switch (ADR 0054): its blue body, the dark windows its white slides sit in, which says
+     whether each is on, so a slide clears 3:1 on its window, and its ON and numbers printed on the
+     body, which are read, so they clear 4.5:1. */
+  --color-dip-switch: #2b5aa6;
+  --color-dip-switch-window: #16181c;
+  --color-dip-switch-slide: #f1f1ec;
+  --color-dip-switch-ink: #ffffff;
+  /* An LED bar graph (ADR 0058): its dark body, and its segments' windows while they are dark, which
+     a segment's own colour, drawn over at 0.3 and lit whole in the test step, sits on. The body is not
+     read, so it is set apart from the board by its outline alone. */
+  --color-bar-graph: #2a2b2e;
+  --color-bar-graph-window: #4a4b4f;
+  /* A resistor array (ADR 0059): its yellow body, set apart from the bar graph's dark one, and its
+     code and dot printed on it, which are read, so they clear 4.5:1. */
+  --color-resistor-array: #e3b22c;
+  --color-resistor-array-ink: #1d1a12;
+  /* A character LCD (ADR 0060): the black frame round its screen, the screen's blue with its
+     backlight off, and lit in the test step, and its character cells, a little lighter. None of it
+     is read, so it holds no ratio. */
+  --color-lcd-bezel: #18191b;
+  --color-lcd-screen: #1c2f7a;
+  --color-lcd-screen-lit: #2f55e0;
+  --color-lcd-cell: #3a52b8;
+  /* A DHT20 temperature and humidity sensor (ADR 0063): its black case, the grille's dark slots,
+     which are not read, and its model and legs' names printed white, which are, so they clear
+     4.5:1 on the case. */
+  --color-temperature-sensor: #2a2b2f;
+  --color-temperature-sensor-grille: #0f1012;
+  --color-temperature-sensor-ink: #ffffff;
+  /* A light-dependent resistor (ADR 0064): its pale face and the red-brown track across it, and a
+     phototransistor (ADR 0065): its clear case and the dark chip inside it. None of it is read, so
+     it holds no ratio. */
+  --color-light-dependent-resistor: #efe3c6;
+  --color-light-dependent-resistor-track: #a4402a;
+  --color-phototransistor: #dfe9ef;
+  --color-phototransistor-chip: #1f2328;
   /* A carbon resistor's body, and the resistor colour code. Band N is digit N, black 0 to white
      9, and gold is the 5% tolerance band. A code, not a palette: a reader reads the value off the
      part by these. */
@@ -235,12 +309,15 @@
 }
 
 .breadboard-drawing.testing [data-kind="led"] .glow,
-.breadboard-drawing.testing [data-kind="rgbLed"] .glow {
+.breadboard-drawing.testing [data-kind="rgbLed"] .glow,
+.breadboard-drawing.testing [data-kind="barGraph"] .glow,
+.breadboard-drawing.testing [data-kind="lcd"] .glow {
   opacity: 1;
 }
 
 .breadboard-drawing.testing [data-kind="led"] .lit,
-.breadboard-drawing.testing [data-kind="rgbLed"] .lit {
+.breadboard-drawing.testing [data-kind="rgbLed"] .lit,
+.breadboard-drawing.testing [data-kind="barGraph"] .lit {
   opacity: 0.4;
 }
 
@@ -643,6 +720,20 @@ pre code {
   background: none;
   font-size: inherit;
   white-space: pre;
+}
+
+/* A library the script needs, above it (ADR 0062): its name and each of its files linked, a file's
+   name in the code's own type, as it is saved on the Pico. */
+.library {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+}
+
+.library .file {
+  font-family: var(--font-code);
+  font-size: 0.88em;
+  white-space: nowrap;
 }
 
 .notes {
