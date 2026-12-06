@@ -20,7 +20,9 @@ There is nothing in flight. The site is built; what it waits on is under Open po
 
 ## Backlog
 
-- **Sections on the home page**, past about thirty circuits (ADR 0016)
+- **Sections on the home page**, past about thirty circuits (ADR 0016): there are twenty-five
+- **ratsnest's examples kept in step**: the twenty-three in `circuits/` are copies, as 0.2.1 has
+  them, and a change to one in ratsnest, or a new one, reaches the site only when copied again
 - **Russian**, a third language (ADR 0008)
 - **An orientation per circuit**, if one comes to look better turned (ADR 0007)
 - **A router of the site's own**, by a record, if the bundle's weight matters: `@solidjs/router`
@@ -41,3 +43,5 @@ One line per milestone. Its checklist and the paragraph that summed it up are in
   theme shown in force
 - **M6: About**, 2026-12-06: Ernest and his story, the credits, the Pico's drawing first, and its
   link in the bar
+- **M7: Examples**, 2026-12-06: ratsnest's twenty-three examples as circuits, scratchpi's seven among
+  them, each with its picture, on ratsnest 0.2.1

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <!-- A ceramic capacitor that one pin charges through a resistor while another reads it. Only tokens (ADR 0010). -->
+  <rect x="0" y="0" width="160" height="16" rx="3" fill="var(--color-board)"/>
+  <g fill="none" stroke="var(--color-line)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M12 108 H148"/>
+    <path d="M40 16 V30"/>
+    <path d="M40 48 V64 H120 V16"/>
+    <path d="M80 64 V72"/>
+    <path d="M74 93 V108"/>
+    <path d="M86 93 V108"/>
+  </g>
+  <g data-pin>
+    <rect x="34" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="114" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-resistor="">
+    <rect x="32" y="30" width="16" height="18" rx="4" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <g stroke="var(--color-line)" stroke-width="1.5">
+      <path d="M32 35 h16"/>
+      <path d="M32 39 h16"/>
+      <path d="M32 43 h16"/>
+    </g>
+  </g>
+  <g data-capacitor="ceramic">
+    <circle cx="80" cy="82" r="13" fill="var(--color-led-amber)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+</svg>

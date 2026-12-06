@@ -13,9 +13,10 @@ the `circuit` skill) with a Solid 2 site built by Bun at its root.
 
 The design is settled, in records argued by interview on 2026-11-30 (M0), and built on the same day:
 the frame (M1), `circuits.json` and the tracked pages (M2), the home page (M3) and the circuit page
-(M4); the bar was reworked, and the About page added, on 2026-12-06 (M5, M6). It is not deployed
-yet: the Netlify site and the domain are the owner's steps in [`doc/DEPLOY.md`](doc/DEPLOY.md). What
-is left is in [`doc/ROADMAP.md`](doc/ROADMAP.md).
+(M4); the bar was reworked, and the About page added, on 2026-12-06 (M5, M6), and ratsnest's
+twenty-three examples, scratchpi's seven among them, became circuits here on ratsnest 0.2.1 (M7). It
+is not deployed yet: the Netlify site and the domain are the owner's steps in
+[`doc/DEPLOY.md`](doc/DEPLOY.md). What is left is in [`doc/ROADMAP.md`](doc/ROADMAP.md).
 
 This section is a summary and stays one. A piece of work's story goes in the Log in
 [`doc/HISTORY.md`](doc/HISTORY.md), its open items in the roadmap, and its reasons in a record.

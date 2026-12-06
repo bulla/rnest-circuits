@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <!-- A red LED switched on the high side by a PNP transistor between 3V3 and the light, its base fed from a pin through a resistor. Only tokens (ADR 0010). -->
+  <rect x="0" y="0" width="160" height="16" rx="3" fill="var(--color-board)"/>
+  <g fill="none" stroke="var(--color-line)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M12 108 H148"/>
+    <path d="M46 16 V33 H75"/>
+    <path d="M93 33 H101"/>
+    <path d="M112 16 V26"/>
+    <path d="M112 40 V48"/>
+    <path d="M112 66 V70"/>
+    <path d="M106 98 V108"/>
+    <path d="M118 98 V108"/>
+  </g>
+  <g data-pin>
+    <rect x="40" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="106" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-resistor="">
+    <rect x="75" y="25" width="18" height="16" rx="4" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <g stroke="var(--color-line)" stroke-width="1.5">
+      <path d="M80 25 v16"/>
+      <path d="M84 25 v16"/>
+      <path d="M88 25 v16"/>
+    </g>
+  </g>
+  <g data-transistor="">
+    <path d="M101 37 a11 11 0 0 1 22 0 v3 h-22 z" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M105 36 h14" stroke="var(--color-board-metal)" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g data-resistor="">
+    <rect x="104" y="48" width="16" height="18" rx="4" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <g stroke="var(--color-line)" stroke-width="1.5">
+      <path d="M104 53 h16"/>
+      <path d="M104 57 h16"/>
+      <path d="M104 61 h16"/>
+    </g>
+  </g>
+  <g data-light="red">
+    <path d="M101 92 V81 a11 11 0 0 1 22 0 v11 z" fill="var(--color-led-red)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="99" y="92" width="26" height="6" rx="1.5" fill="var(--color-led-red)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+</svg>

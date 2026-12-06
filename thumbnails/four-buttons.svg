@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <!-- Four push buttons in a cross: scratchpi's tile for the circuit, as scratchpi draws it. Only tokens (ADR 0010). -->
+  <rect x="0" y="0" width="160" height="16" rx="3" fill="var(--color-board)"/>
+  <path d="M12 108 H148" fill="none" stroke="var(--color-line)" stroke-width="2.5" stroke-linecap="round"/>
+  <g fill="none" stroke="var(--color-line)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M80 16 V20.8"/>
+    <path d="M44 16 V48.8"/>
+    <path d="M116 16 V48.8"/>
+    <path d="M62 16 V88 H68.1"/>
+    <path d="M38 71.2 V108"/>
+    <path d="M122 71.2 V108"/>
+    <path d="M80 99.2 V108"/>
+    <path d="M91.9 32 H98 V108"/>
+  </g>
+  <rect y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5" x="56"/>
+  <g data-button="up">
+    <rect y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5" x="74"/>
+    <rect rx="3" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5" y="20.8" width="23.8" height="22.4" x="68.1"/>
+    <circle stroke="var(--color-line)" stroke-width="1.5" cy="32" r="6.3" cx="80" fill="var(--color-led-blue)" data-cap="blue"/>
+  </g>
+  <g data-button="left">
+    <rect y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5" x="38"/>
+    <rect rx="3" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5" y="48.8" width="23.8" height="22.4" x="32.1"/>
+    <circle stroke="var(--color-line)" stroke-width="1.5" cy="60" r="6.3" cx="44" fill="var(--color-led-green)" data-cap="green"/>
+  </g>
+  <g data-button="right">
+    <rect y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5" x="110"/>
+    <rect rx="3" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5" y="48.8" width="23.8" height="22.4" x="104.1"/>
+    <circle stroke="var(--color-line)" stroke-width="1.5" cy="60" r="6.3" cx="116" fill="var(--color-led-red)" data-cap="red"/>
+  </g>
+  <g data-button="down">
+    <rect rx="3" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5" y="76.8" width="23.8" height="22.4" x="68.1"/>
+    <circle stroke="var(--color-line)" stroke-width="1.5" cy="88" r="6.3" cx="80" fill="var(--color-led-yellow)" data-cap="yellow"/>
+  </g>
+</svg>

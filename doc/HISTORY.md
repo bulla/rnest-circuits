@@ -94,6 +94,20 @@ pictures, each with its source and licence linked, and Raspberry Pi's trademarks
 - [x] The page, and its link in the bar, icons alone on a phone (ADR 0022)
 - [x] The credits, in both languages, and `ATTRIBUTION.md` crediting Ernest's photo to Maaique
 
+### M7: Examples
+
+Every one of ratsnest's examples, copied into `circuits/` and listed in `circuits.json` after the
+owner's two: scratchpi's seven, in scratchpi's order, then ratsnest's own, in the order their parts
+were added. scratchpi has no circuit that ratsnest's examples lack. Fifteen of them use parts that
+ratsnest 0.2.0 refused, so ratsnest released 0.2.1 first and the project moved to it.
+
+- [x] ratsnest 0.2.1, with every part from its M13 to M25, and `rnest update` to it
+- [x] The twenty-three circuit files, each opening with a line that says where it was copied from
+- [x] A picture for each: scratchpi's seven tiles as scratchpi draws them, and sixteen drawn in their
+      style, a holder of AA cells in the board's place for a circuit with no Pico
+- [x] Two lamp tokens from scratchpi's palette, purple and orange, for the light ring's picture
+- [x] Their pages, a hundred in all with the owner's, made by `bun run pages`
+
 ## Log
 
 - **2026-11-30, M0.** `rnest-circuits` was a circuits project with two circuits. The owner asked
@@ -134,3 +148,10 @@ pictures, each with its source and licence linked, and Raspberry Pi's trademarks
   amends it. Writing the credits found `ATTRIBUTION.md` calling Ernest the owner's own work, where
   ratsnest's credits him to Maaique's photo of Baby, and it now says so. At 360 px the bar cannot
   hold both links' words, cut to "Cir…" and "À pr…", so below 640 px they show their icons alone.
+- **2026-12-06, M7.** The owner asked for every circuit of ratsnest's and scratchpi's. scratchpi's
+  seven were already ratsnest's first examples, unchanged since. ratsnest's own needed 0.2.1, which
+  the release rule computed rather than the 0.3.0 expected: every new part is an addition to format
+  2, which raises the last number while versions are 0.y.z. scratchpi's tiles were taken from
+  scratchpi's running app, as its Solid components draw them. The home page's test looked for the
+  board's green in every picture, which a circuit on batteries has no reason to draw, and now looks
+  for any of the board's tokens.

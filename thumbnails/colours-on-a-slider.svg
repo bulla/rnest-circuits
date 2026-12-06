@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <!-- A slide potentiometer read on an analogue pin, and two addressable RGB LEDs that change colour as its knob slides. Only tokens (ADR 0010). -->
+  <rect x="0" y="0" width="160" height="16" rx="3" fill="var(--color-board)"/>
+  <g fill="none" stroke="var(--color-line)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M12 108 H148"/>
+    <path d="M22 16 V72"/>
+    <path d="M52 16 V60"/>
+    <path d="M88 82 V108"/>
+    <path d="M112 16 V24"/>
+    <path d="M106 58 V108"/>
+    <path d="M118 58 V64 H138 V24"/>
+    <path d="M132 58 V108"/>
+    <path d="M144 58 V108"/>
+  </g>
+  <g data-pin>
+    <rect x="16" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="46" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="106" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-potentiometer="slide">
+    <rect x="12" y="72" width="84" height="12" rx="2" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <path d="M20 78 H88" stroke="var(--color-board-metal)" stroke-width="2" stroke-linecap="round"/>
+    <rect x="44" y="62" width="16" height="32" rx="3" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-light="rgb-1">
+    <path d="M100.8 53.4 V35.2 a11.2 11.2 0 0 1 22.4 0 V53.4 z" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M112 38L112 29.6A8.4 8.4 0 0 1 119.27 42.2Z" fill="var(--color-led-red)"/>
+    <path d="M112 38L119.27 42.2A8.4 8.4 0 0 1 104.73 42.2Z" fill="var(--color-led-green)"/>
+    <path d="M112 38L104.73 42.2A8.4 8.4 0 0 1 112 29.6Z" fill="var(--color-led-blue)"/>
+    <rect x="99.4" y="53.4" width="25.2" height="4.2" rx="1.5" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-light="rgb-2">
+    <path d="M126.8 53.4 V35.2 a11.2 11.2 0 0 1 22.4 0 V53.4 z" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M138 38L138 29.6A8.4 8.4 0 0 1 145.27 42.2Z" fill="var(--color-led-red)"/>
+    <path d="M138 38L145.27 42.2A8.4 8.4 0 0 1 130.73 42.2Z" fill="var(--color-led-green)"/>
+    <path d="M138 38L130.73 42.2A8.4 8.4 0 0 1 138 29.6Z" fill="var(--color-led-blue)"/>
+    <rect x="125.4" y="53.4" width="25.2" height="4.2" rx="1.5" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+</svg>

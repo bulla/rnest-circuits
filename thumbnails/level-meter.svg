@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <!-- A five-segment LED bar graph lit from five pins, taken to ground through a resistor array with one common leg. Only tokens (ADR 0010). -->
+  <rect x="0" y="0" width="160" height="16" rx="3" fill="var(--color-board)"/>
+  <g fill="none" stroke="var(--color-line)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M12 108 H148"/>
+    <path d="M48 16 V34"/>
+    <path d="M48 62 V74"/>
+    <path d="M64 16 V34"/>
+    <path d="M64 62 V74"/>
+    <path d="M80 16 V34"/>
+    <path d="M80 62 V74"/>
+    <path d="M96 16 V34"/>
+    <path d="M96 62 V74"/>
+    <path d="M112 16 V34"/>
+    <path d="M112 62 V74"/>
+    <path d="M34 86 V108"/>
+  </g>
+  <g data-pin>
+    <rect x="42" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="58" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="74" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="90" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="106" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-light="bar-graph">
+    <rect x="38" y="34" width="84" height="28" rx="2" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="43" y="38" width="10" height="20" rx="1" fill="var(--color-led-red)"/>
+    <rect x="59" y="38" width="10" height="20" rx="1" fill="var(--color-led-red)"/>
+    <rect x="75" y="38" width="10" height="20" rx="1" fill="var(--color-led-red)"/>
+    <rect x="91" y="38" width="10" height="20" rx="1" fill="var(--color-board-pad)"/>
+    <rect x="107" y="38" width="10" height="20" rx="1" fill="var(--color-board-pad)"/>
+  </g>
+  <g data-resistor="array">
+    <rect x="26" y="74" width="96" height="12" rx="3" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <circle cx="34" cy="80" r="2.5" fill="var(--color-board-chip)"/>
+  </g>
+</svg>

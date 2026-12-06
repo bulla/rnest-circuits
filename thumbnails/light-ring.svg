@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <!-- A ring of twelve RGB LEDs and a push button: scratchpi's tile for the circuit, as scratchpi draws it. Only tokens (ADR 0010). -->
+  <rect x="0" y="0" width="160" height="16" rx="3" fill="var(--color-board)"/>
+  <g fill="none" stroke="var(--color-line)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M12 108 H148"/>
+    <path d="M46 16 V32"/>
+    <path d="M38 95 V108"/>
+    <path d="M54 95 V108"/>
+    <path d="M112 16 V54"/>
+    <path d="M103 86 V108"/>
+    <path d="M121 86 V60"/>
+  </g>
+  <g data-light="ring">
+    <rect y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5" x="40"/>
+    <rect width="18" height="7" rx="1.5" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5" y="30" x="37"/>
+    <path fill="var(--color-board-chip)" fill-rule="evenodd" stroke="var(--color-line)" stroke-width="1.5" d="M16 66a30 30 0 1 0 60 0a30 30 0 1 0 -60 0Z M28 66a18 18 0 1 0 36 0a18 18 0 1 0 -36 0Z"/>
+    <rect width="7" height="7" rx="1" stroke="var(--color-line)" stroke-width="1" x="42.5" y="38.5" transform="rotate(0 46 42)" fill="var(--color-led-red)" data-ring-led="0"/>
+    <rect width="7" height="7" rx="1" stroke="var(--color-line)" stroke-width="1" x="54.5" y="41.72" transform="rotate(30 58 45.22)" fill="var(--color-led-orange)" data-ring-led="1"/>
+    <rect width="7" height="7" rx="1" stroke="var(--color-line)" stroke-width="1" x="63.28" y="50.5" transform="rotate(60 66.78 54)" fill="var(--color-led-yellow)" data-ring-led="2"/>
+    <rect width="7" height="7" rx="1" stroke="var(--color-line)" stroke-width="1" x="66.5" y="62.5" transform="rotate(90 70 66)" fill="var(--color-led-green)" data-ring-led="3"/>
+    <rect width="7" height="7" rx="1" stroke="var(--color-line)" stroke-width="1" x="63.28" y="74.5" transform="rotate(120 66.78 78)" fill="var(--color-led-blue)" data-ring-led="4"/>
+    <rect width="7" height="7" rx="1" stroke="var(--color-line)" stroke-width="1" x="54.5" y="83.28" transform="rotate(150 58 86.78)" fill="var(--color-led-purple)" data-ring-led="5"/>
+    <rect width="7" height="7" rx="1" stroke="var(--color-line)" stroke-width="1" x="42.5" y="86.5" transform="rotate(180 46 90)" fill="var(--color-led-red)" data-ring-led="6"/>
+    <rect width="7" height="7" rx="1" stroke="var(--color-line)" stroke-width="1" x="30.5" y="83.28" transform="rotate(210 34 86.78)" fill="var(--color-led-orange)" data-ring-led="7"/>
+    <rect width="7" height="7" rx="1" stroke="var(--color-line)" stroke-width="1" x="21.72" y="74.5" transform="rotate(240 25.22 78)" fill="var(--color-led-yellow)" data-ring-led="8"/>
+    <rect width="7" height="7" rx="1" stroke="var(--color-line)" stroke-width="1" x="18.5" y="62.5" transform="rotate(270 22 66)" fill="var(--color-led-green)" data-ring-led="9"/>
+    <rect width="7" height="7" rx="1" stroke="var(--color-line)" stroke-width="1" x="21.72" y="50.5" transform="rotate(300 25.22 54)" fill="var(--color-led-blue)" data-ring-led="10"/>
+    <rect width="7" height="7" rx="1" stroke="var(--color-line)" stroke-width="1" x="30.5" y="41.72" transform="rotate(330 34 45.22)" fill="var(--color-led-purple)" data-ring-led="11"/>
+  </g>
+  <g data-button="button">
+    <rect y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5" x="106"/>
+    <rect rx="3" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5" y="54" width="34" height="32" x="95"/>
+    <circle stroke="var(--color-line)" stroke-width="1.5" cy="70" r="9" cx="112" fill="var(--color-led-red)" data-cap="red"/>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <!-- A PIR motion sensor beside the board on three jumpers, and a red LED it has the Pico light. Only tokens (ADR 0010). -->
+  <rect x="0" y="0" width="160" height="16" rx="3" fill="var(--color-board)"/>
+  <g fill="none" stroke="var(--color-line)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M12 108 H70"/>
+    <path d="M40 16 V34"/>
+    <path d="M40 52 V64"/>
+    <path d="M34 92 V108"/>
+    <path d="M46 92 V108"/>
+    <path d="M100 16 V44"/>
+    <path d="M116 16 V44"/>
+    <path d="M132 16 V44"/>
+  </g>
+  <g data-pin>
+    <rect x="34" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="94" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="110" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="126" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-resistor="">
+    <rect x="32" y="34" width="16" height="18" rx="4" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <g stroke="var(--color-line)" stroke-width="1.5">
+      <path d="M32 39 h16"/>
+      <path d="M32 43 h16"/>
+      <path d="M32 47 h16"/>
+    </g>
+  </g>
+  <g data-light="red">
+    <path d="M29 86 V75 a11 11 0 0 1 22 0 v11 z" fill="var(--color-led-red)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="27" y="86" width="26" height="6" rx="1.5" fill="var(--color-led-red)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-sensor="motion">
+    <rect x="86" y="44" width="60" height="60" rx="3" fill="var(--color-board)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <circle cx="116" cy="74" r="24" fill="var(--color-led-white)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <g fill="none" stroke="var(--color-board-metal)" stroke-width="1.5">
+      <path d="M116 50 V98"/>
+      <path d="M92 74 H140"/>
+      <circle cx="116" cy="74" r="12"/>
+    </g>
+  </g>
+</svg>

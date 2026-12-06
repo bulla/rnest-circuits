@@ -1,6 +1,6 @@
 ---
 name: circuit
-description: Adds or changes a ratsnest circuit, translates it, makes its wiring page or its drawing alone as an SVG, and publishes a page as an Artifact, keeping every circuit file declarative so that every page looks like every other. Use when asked to add a circuit, change one, add a language to one, make a circuit's page in a given orientation, theme and language, make its drawing as an SVG to embed elsewhere, publish or republish a page, or update a project to a newer ratsnest.
+description: Adds or changes a ratsnest circuit, translates it, makes its wiring page or its drawing alone as an SVG, a PNG or a WebP, and publishes a page as an Artifact, keeping every circuit file declarative so that every page looks like every other. Use when asked to add a circuit, change one, add a language to one, make a circuit's page in a given orientation, theme and language, make its drawing as an SVG, a PNG or a WebP to put elsewhere, publish or republish a page, or update a project to a newer ratsnest.
 argument-hint: [the circuit to add, change or translate, or the page to make]
 triggers:
   - add a circuit
@@ -8,7 +8,7 @@ triggers:
   - change a circuit
   - translate a circuit
   - make a wiring page
-  - make a circuit's drawing as an SVG
+  - make a circuit's drawing as an SVG, a PNG or a WebP
   - publish a circuit as an artifact
   - update ratsnest
 user-invocable: true
@@ -42,7 +42,7 @@ instead: a page, and a drawing alone, is only ever the engine's output.
 | --- | --- | --- |
 | Check every circuit | `rnest check` | `bun run ratsnest check examples` |
 | Make a page | `rnest generate <file> --orientation <0, 90, 180 or 270> --theme <dark or light> --language <en, fr or ru>` | the same, after `bun run` |
-| Make the drawing alone, as an SVG | the same, and `--format svg` | the same, after `bun run` |
+| Make the drawing alone, as an SVG, a PNG or a WebP | the same, and `--format svg`, `--format png` or `--format webp` | the same, after `bun run` |
 | Move to a newer ratsnest | `rnest update` | not needed: it is the newest |
 
 **When the executable says it is older or newer than the project**, run `rnest update` before
@@ -111,6 +111,261 @@ A circuit with a supply:
 - **wires every light from + through one resistor of 220 Ω to 1 kΩ to −**, each button on a light's
   way, with no short when every button is held, red wires on +, black on − and yellow for the rest.
   On the 3 V supply, a blue, white, green, aqua, pink or purple light is refused: take 4.5 V.
+- **may have electrolytic capacitors, each keeping a light lit, two NPN transistors that flash
+  two lights, diodes on lights' ways, and slide switches lighting one light or another** (below).
+
+## Capacitors, transistors, diodes, switches, potentiometers and sensors (ADR 0038 to ADR 0041, ADR 0043 to ADR 0047, ADR 0049 to ADR 0056)
+
+ratsnest knows a new part only in the use its example teaches, and refuses it anywhere else
+(ADR 0038). A part goes in its step as a resistor does, its legs named by what they are, with no
+name of its own and no list at the top of the circuit (ADR 0041). Its value is never written in the
+circuit's own words, as a resistor's is not: point at it by the step that places it.
+
+- **An electrolytic capacitor**, on a supply, keeps a light lit once its button is let go
+  (ADR 0043):
+
+  ```ts
+  { kind: "electrolytic", microfarads: 470, plus: "i5", minus: "i4" },
+  ```
+
+  Its legs are side by side in one row. Its − leg goes straight to −, by a black wire, and its + leg
+  between a button and a light's resistor, so that the button fills it and the light empties it.
+  Its microfarads times that resistor's ohms, over a million, is 0.2 s at least, or the light goes
+  out too fast to see it fade: 470 µF through 1 kΩ is about right. The can is drawn standing over
+  the three rows above its legs, so keep those holes free, and wire its − leg from the row below.
+  On a Pico it has no use yet, and is refused.
+- **A transistor**, on a Pico, lets a pin switch a light (ADR 0044):
+
+  ```ts
+  { kind: "transistor", model: "2N3904", emitter: "e24", base: "e25", collector: "e26" },
+  ```
+
+  Its model is one ratsnest knows: `2N3904`, NPN, or `2N3906`, PNP (ADR 0045). Its legs are side by
+  side in one row, emitter, base and collector from left to right, so that its flat face is towards
+  row j. The light keeps its `pin`, the pin that switches it, and its base goes on that pin through
+  one resistor of 1 kΩ to 10 kΩ. An NPN's emitter goes on ground, and the light between 3V3(OUT) and
+  its collector; a PNP's emitter goes on 3V3(OUT), never VBUS, and the light between its collector and
+  ground, lit while the pin is low. Either way, the light has one resistor of 220 Ω to 1 kΩ. The case
+  stands over the two rows above its legs, so reach each leg from the row below it, or from the row
+  above its case.
+- **Two NPN transistors on a supply flash two lights** (ADR 0046), and are the only use a transistor
+  has there. Each one's emitter goes on −; its light from + to its collector, through one resistor
+  of 220 Ω to 1 kΩ; its base from + through one resistor of 10 kΩ to 100 kΩ; and one electrolytic
+  capacitor from the other transistor's collector to its base, its + leg towards the collector. The
+  base resistor and that capacitor hold the transistor off for about 0.69 times the two, 0.1 s to
+  5 s. A circuit that tests a capacitor places that one in a step of its own and says so in the
+  step's title. Standing everything in row f leaves the rows below for the wiring.
+- **A diode**, on a supply, keeps a light's current one way (ADR 0049):
+
+  ```ts
+  { kind: "diode", model: "1N4148", anode: "h13", cathode: "h18" },
+  ```
+
+  Its model is one ratsnest knows: `1N4148`, a signal diode in orange glass, or `1N4001` or
+  `1N4007`, rectifiers in black; any of them does here. It lies as a resistor does, its legs three
+  holes apart or more, and goes on a light's way with its band, its cathode, towards −: between +
+  and the light's resistor, between the resistor and the light, or between the light and −. Two
+  buttons whose currents meet through a diode each keep apart what the other lights, as
+  `two-buttons-three-lights.ts` shows. Each diode takes about 0.7 V: on the 3 V supply a light with a
+  diode is refused, and on 3.7 V a blue, white, green, aqua, pink or purple one is. Its model goes on
+  a tag beside it, as a resistor's value does, so leave it a row free on one side. On a Pico it has
+  no use yet, and is refused.
+
+- **A ceramic capacitor**, on a Pico, is timed by two pins (ADR 0051):
+
+  ```ts
+  { kind: "ceramic", nanofarads: 100, from: "e26", to: "e27" },
+  ```
+
+  Its value is in nanofarads, two figures at most and 0.01 or more, as the code a real disc prints can
+  say it, `104` for 100 nF: the drawing's disc prints the value, and the page gives the code. It goes
+  in either way round, its legs side by side in one row. One leg goes straight to ground; the other
+  straight to a pin that reads it, and through one resistor of 1 kΩ to 8.2 kΩ to a second pin, which
+  charges it, with nothing else on that leg. Its nanofarads times that resistor's ohms, over a
+  thousand million, is 0.1 ms at least, or the script cannot time it: 100 nF through 4.7 kΩ is about
+  right. Its script sets the charging pin low, waits, sets it high and counts until the reading pin
+  reads high, as `capacitor-timer.ts` does. A step's words may name those two pins, though no
+  component is on them. The disc stands over the two rows above its legs. On a supply it has no use
+  yet, and is refused.
+
+- **A slide switch**, on a supply, lights one light or the other, and stays so when let go
+  (ADR 0052):
+
+  ```ts
+  { kind: "slideSwitch", left: "f14", middle: "f15", right: "f16" },
+  ```
+
+  It has no model: any SPDT slide switch with its legs 2.54 mm apart. Its three legs are side by side
+  in one row, left, middle and right, left to right. Slid one way, it joins its middle leg to its left
+  one; the other way, to its right one. Put its middle leg on +, or anywhere on a light's way, and
+  each outer leg on a light's way of its own, so that each way lights a light the other does not, as
+  `one-light-or-the-other.ts` shows; one resistor on its middle leg may serve both lights. The step's
+  words cannot say which way to slide it, since they name no hole: the test says what one way and the
+  other do. The switch stands over the two rows above its legs, so reach them from the rows below. On
+  a Pico it has no use yet, and is refused.
+
+- **A slide potentiometer**, on a Pico, is read on an analogue pin (ADR 0053):
+
+  ```ts
+  { kind: "slidePotentiometer", ohms: 10000, wiper: "a8", end: "a6", otherEnd: "2:e6" },
+  ```
+
+  Its value is free, from 1 kΩ to 100 kΩ, and 10 kΩ is the usual one. It is too long for one
+  breadboard, so it lies across both: its wiper and the end beside it two holes apart in one row, and
+  its other end in that end's column, 17 rows along, on the other breadboard. Row a of the first
+  board pairs with row e of the second, and row f of the first with row j of the second. Its wiper
+  goes straight to GP26, GP27 or GP28, with nothing else on it, and its ends to 3V3(OUT) and ground,
+  either way round; never its wiper on 3V3(OUT). On the Pico's row c side, `a6` and `a8` are 3V3(OUT)
+  and GP28 already, as `colours-on-a-slider.ts` uses them. Its body lies over the holes between its
+  legs, across their three columns, so put nothing there. Its script reads it with
+  `ADC(Pin(28)).read_u16()`, from 0 to 65535. A step's words may name its wiper's pin. On a supply it
+  has no use yet, and is refused. If the circuit follows a tutorial, say so in its description.
+
+- **A DIP switch**, on a Pico, is read switch by switch (ADR 0054):
+
+  ```ts
+  { kind: "dipSwitch", switches: 5, column: 13, board: 2 },
+  ```
+
+  It has 2 to 8 switches side by side across the channel, their legs in rows e and f, switch 1 in
+  `column` and the rest to its right, its ON side towards row a; `board: 2` puts it on the second
+  breadboard. Each switch goes from ground, on one leg, to a pin of its own, on the other, with
+  nothing else on that pin and never 3V3(OUT): the script pulls each pin up, `Pin(22, Pin.IN,
+  Pin.PULL_UP)`, and a switch on reads 0. A tutorial that wires the switches to 3V3 and its pins to the
+  Pico's own pull-downs is refused, since the Pico 2 W's pull-downs cannot be relied on: wire them to
+  ground instead, and say so in the description. On the second breadboard, the Pico's row c pins are
+  right below it, as `five-switches.ts` uses them. On a supply it has no use yet, and is refused.
+- **A PIR motion sensor**, on a Pico, is read on a pin of its own (ADR 0055):
+
+  ```ts
+  {
+    kind: "pir",
+    name: { en: "motion sensor", fr: "détecteur de mouvement" },
+    power: "a2",
+    output: "a13",
+    ground: "a14",
+  },
+  ```
+
+  Every part outside the breadboard has a `name`, in each of the circuit's languages, written on the
+  part (ADR 0057): its label, its step's sentence and its parts list's line call it by it. It lies
+  beside the board, and its three female-to-male jumpers go in these holes: `power`, from
+  its VCC pin, on VBUS for its 5 V, `a2` or `b2`, never 3V3; `output`, from its OUT pin, straight on
+  one GPIO with nothing else on it, and no resistor; `ground`, from its GND pin, on ground, better a
+  pin the Pico prints `GND` than pin 33, `AGND`. All three go on one side of the channel, rows a to e
+  and the top rails or rows f to j and the bottom rails, since the drawing lays it past that edge
+  (ADR 0056); the top side has VBUS, GND and GP16 to GP22 and GP26 to GP28. With a second breadboard
+  above, the bottom side. The script reads the pin, `Pin(22, Pin.IN)`, high while it sees movement,
+  and the `test` says to wait up to a minute after plugging in for it to settle. On a supply it is
+  refused.
+
+- **An LED bar graph and a resistor array**, on a Pico, light a segment from each pin (ADR 0058,
+  ADR 0059):
+
+  ```ts
+  { kind: "barGraph", segments: 5, colour: "red", column: 15, board: 2 },
+  { kind: "resistorArray", ohms: 330, resistors: 5, common: "2:d14" },
+  ```
+
+  The bar graph has 2 to 10 segments side by side across the channel, in one of a light's colours,
+  segment 1 in `column` and the rest to its right, each with its anode in row f and its cathode in
+  row e, the side a real one marks with its flat corner and its writing, which a step's note can
+  point the reader to; `board: 2` puts it on the second breadboard. Each anode goes straight to a pin of its own,
+  with nothing else on it, and each cathode to ground through one resistor of 220 Ω to 1 kΩ: a plain
+  resistor, or one of a resistor array's. The array stands in one row, its common leg, under its
+  dot, in `common`, and one leg for each resistor to its right, a hole apart: put it in the cathodes'
+  half, its resistors' legs in their strips, and wire its common strip to ground from a hole below
+  it, since its body stands over the two rows above its legs. Its `ohms` is one its code can print,
+  two figures and zeros, `330` for `A331`. Every resistor of an array goes to a segment. On the
+  second breadboard, the Pico's row c pins are right below the anodes, as `level-meter.ts` uses
+  them; the Pico's own bottom row has room for two wires past it, not five. On a supply both are
+  refused.
+
+- **A character LCD**, on a Pico, is written to over I2C through its backpack (ADR 0060):
+
+  ```ts
+  {
+    kind: "lcd",
+    name: { en: "LCD", fr: "écran LCD" },
+    ground: "j19",
+    power: "j23",
+    data: "j20",
+    clock: "j21",
+  },
+  ```
+
+  It lies beside the board, along it, and is named on the part, as the motion sensor is
+  (ADR 0057). Its four female-to-male jumpers go in these holes: `power`, from its VCC pin, on VBUS;
+  `ground`, from its GND pin, on ground; `data`, from its SDA pin, and `clock`, from its SCL pin,
+  each straight on a GPIO of its own, an I2C pair: SDA on an even GPIO and SCL on the odd one of the
+  same bus, GP14 and GP15 on I2C1, GP16 and GP17 or GP0 and GP1 on I2C0, never GP26 to GP28. All four
+  go on one side of the channel (ADR 0056), and the drawing lays it along the board past that edge,
+  its jumpers coming round its left-hand end (ADR 0061). On the bottom side, GND, GP14 and GP15 are
+  side by side, pins 18 to 20, in `j19` to `j21`, and VBUS comes over the Pico on an arching jumper
+  and across the channel, as `counting-screen.ts` does. Its script needs a library: name it in
+  `libraries`, below. On a supply it is refused.
+
+- **A DHT20 temperature and humidity sensor**, on a Pico, is read over I2C (ADR 0063):
+
+  ```ts
+  {
+    kind: "temperatureSensor",
+    model: "DHT20",
+    power: "f24",
+    data: "f25",
+    ground: "f26",
+    clock: "f27",
+  },
+  ```
+
+  It stands in the board by its four legs, side by side in one row: VDD, SDA, GND and SCL, left to
+  right, its grille towards row j. `power`, its VDD, goes on 3V3(OUT); `ground` on ground; `data` and
+  `clock` each straight on a GPIO of its own, an I2C pair, as the LCD's are, the ADC's pins allowed.
+  It needs no resistor: MicroPython turns the Pico's pull-ups on. Its case stands over the six rows
+  above its legs, and over the channel from row f, so keep those holes empty. `thermometer.ts` has
+  its legs in `f24` to `f27`, 3V3 brought along row b and across the channel, GP14 and GP15 along
+  rows j and i, and ground from the bottom − rail. Its script needs a library: name it in
+  `libraries`, below. On a supply it is refused.
+
+- **A light sensor**, on a Pico, is read as a voltage on an analogue pin (ADR 0064, ADR 0065): a
+  light-dependent resistor, either way round, or a phototransistor, its collector the longer leg:
+
+  ```ts
+  { kind: "lightDependentResistor", from: "e24", to: "e25" },
+  { kind: "phototransistor", collector: "e24", emitter: "e25" },
+  ```
+
+  Its legs are in one row, one hole apart. One leg, a phototransistor's collector, goes on 3V3(OUT);
+  the other straight on one analogue pin, GP26, GP27 or GP28, with nothing else on it but one
+  resistor of 1 kΩ to 100 kΩ to ground, 10 kΩ in the examples. A phototransistor turned round is
+  refused. It stands over the two rows above its legs, so reach them from rows a and b in the top
+  half: `light-sensor.ts` has 3V3 along row a to `a24`, GP27 along row b to `b25`, and its resistor
+  from `a25` up to the top − rail, which `a4` joins to ground. Its script reads the pin with
+  `ADC(27).read_u16()`. On a supply it is refused.
+
+A script that imports a library the Pico does not carry names it in `libraries`, after `script`
+(ADR 0062): its name as its author writes it, the address of its page, and the address of each file
+the reader saves on the Pico, the raw text, whose last part is the name it is saved under. The page
+says to save each file before running the script, and links them. Take the addresses from the
+tutorial the person follows, or from the library's own page, never guessed.
+
+  ```ts
+  libraries: [
+    {
+      name: "RPI-PICO-I2C-LCD",
+      url: "https://github.com/T-622/RPI-PICO-I2C-LCD",
+      files: [
+        "https://raw.githubusercontent.com/T-622/RPI-PICO-I2C-LCD/main/lcd_api.py",
+        "https://raw.githubusercontent.com/T-622/RPI-PICO-I2C-LCD/main/pico_i2c_lcd.py",
+      ],
+    },
+  ],
+  ```
+
+A light's leader rises over the lights, buttons, transistors and capacitors between it and its label,
+each to a lane of its own (ADR 0047, ADR 0050), but a button's runs straight along the channel. So
+put the lights that stand in row f or g further from the board's far end than every button, and keep
+the top half above them free; a light in row h or i may stand past the buttons, under their leaders.
 
 ## Its credit (ADR 0035)
 
@@ -183,6 +438,14 @@ own background in its theme. Make one when the request asks for an SVG, an image
 put somewhere else; a page otherwise. A host that wants both themes embeds both files, in a
 `<picture>` with `prefers-color-scheme`.
 
+**The drawing as a picture** (ADR 0042). `--format png` and `--format webp` make a picture of that
+same SVG, at twice its size, its credit and background with it; a WebP is lossless. Make one when the
+request asks for a PNG, a WebP, or a picture for somewhere that takes no SVG, such as a chat, a
+forum or slides; an SVG when the drawing goes into a web page. A browser draws it, so on Linux and
+Windows the executable needs Chrome, Chromium, Edge or Brave installed. When it says none could be
+started, pass on what it says to install, and never make the picture another way, from a screenshot
+of the page or by converting the SVG yourself.
+
 **Check the language before calling the generator.** If the request names a language the circuit
 does not have, say so, name the ones it has, and offer to add the one asked for. Never generate in
 another language instead. The generator refuses one too, but the skill asks first.
@@ -201,7 +464,8 @@ another language instead. The generator refuses one too, but the skill asks firs
    correct, not that it is tidy, and parts that crowd each other send you back to step 2.
 7. **Hand over the file**, and say which four inputs made it. Publish a page only if asked (below).
    Never publish a drawing alone: an Artifact opens only with a claude.ai sign-in, so no other page
-   could load it by `<img>`. Whoever embeds an SVG hosts it, and keeps its credit line in it.
+   could load it by `<img>`. Whoever puts an SVG, a PNG or a WebP somewhere hosts it, and keeps its
+   credit line in it.
 
 ## Publishing it as an Artifact (ADR 0013, ADR 0014, ADR 0019)
 

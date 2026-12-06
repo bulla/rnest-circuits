@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <!-- A phototransistor from 3V3 to an analogue pin and a resistor from that pin to ground, under the sun. Only tokens (ADR 0010). -->
+  <rect x="0" y="0" width="160" height="16" rx="3" fill="var(--color-board)"/>
+  <g fill="none" stroke="var(--color-line)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M12 108 H148"/>
+    <path d="M64 16 V38"/>
+    <path d="M64 62 V76"/>
+    <path d="M64 94 V108"/>
+    <path d="M120 16 V70 H64"/>
+  </g>
+  <g data-pin>
+    <rect x="58" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="114" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-sensor="phototransistor">
+    <path d="M55 60 V47 a9 9 0 0 1 18 0 V60 z" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="53" y="58" width="22" height="5" rx="1.5" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-resistor="">
+    <rect x="56" y="76" width="16" height="18" rx="4" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <g stroke="var(--color-line)" stroke-width="1.5">
+      <path d="M56 81 h16"/>
+      <path d="M56 85 h16"/>
+      <path d="M56 89 h16"/>
+    </g>
+  </g>
+  <g data-light-source="">
+    <g stroke="var(--color-led-yellow)" stroke-width="2" stroke-linecap="round">
+      <path d="M37 46 L41 46"/>
+      <path d="M34.36 52.36 L37.19 55.19"/>
+      <path d="M28 55 L28 59"/>
+      <path d="M21.64 52.36 L18.81 55.19"/>
+      <path d="M19 46 L15 46"/>
+      <path d="M21.64 39.64 L18.81 36.81"/>
+      <path d="M28 37 L28 33"/>
+      <path d="M34.36 39.64 L37.19 36.81"/>
+    </g>
+    <circle cx="28" cy="46" r="6" fill="var(--color-led-yellow)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+</svg>
