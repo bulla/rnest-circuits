@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <!-- A character LCD of two rows of sixteen beside the board, on four jumpers to its I2C backpack. Only tokens (ADR 0010). -->
+  <rect x="0" y="0" width="160" height="16" rx="3" fill="var(--color-board)"/>
+  <g fill="none" stroke="var(--color-line)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M44 16 V40"/>
+    <path d="M56 16 V40"/>
+    <path d="M104 16 V40"/>
+    <path d="M116 16 V40"/>
+  </g>
+  <g data-pin>
+    <rect x="38" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="50" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="98" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="110" y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-screen="lcd">
+    <rect x="10" y="40" width="140" height="64" rx="3" fill="var(--color-board)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="18" y="50" width="124" height="44" rx="2" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="22" y="54" width="116" height="36" rx="1" fill="var(--color-led-blue)"/>
+    <rect x="30.8" y="59" width="5.2" height="10" rx="0.5" fill="var(--color-led-white)"/>
+    <rect x="37.6" y="59" width="5.2" height="10" rx="0.5" fill="var(--color-led-white)"/>
+    <rect x="44.4" y="59" width="5.2" height="10" rx="0.5" fill="var(--color-led-white)"/>
+    <rect x="51.2" y="59" width="5.2" height="10" rx="0.5" fill="var(--color-led-white)"/>
+    <rect x="58" y="59" width="5.2" height="10" rx="0.5" fill="var(--color-led-white)"/>
+    <rect x="64.8" y="59" width="5.2" height="10" rx="0.5" fill="var(--color-led-white)"/>
+    <rect x="71.6" y="59" width="5.2" height="10" rx="0.5" fill="var(--color-led-white)"/>
+    <rect x="78.4" y="59" width="5.2" height="10" rx="0.5" fill="var(--color-led-white)"/>
+    <rect x="85.2" y="59" width="5.2" height="10" rx="0.5" fill="var(--color-led-white)"/>
+    <rect x="92" y="59" width="5.2" height="10" rx="0.5" fill="var(--color-led-white)"/>
+    <rect x="98.8" y="59" width="5.2" height="10" rx="0.5" fill="var(--color-led-white)"/>
+    <rect x="30.8" y="74" width="5.2" height="10" rx="0.5" fill="var(--color-led-white)"/>
+    <rect x="37.6" y="74" width="5.2" height="10" rx="0.5" fill="var(--color-led-white)"/>
+    <rect x="44.4" y="74" width="5.2" height="10" rx="0.5" fill="var(--color-led-white)"/>
+    <rect x="51.2" y="74" width="5.2" height="10" rx="0.5" fill="var(--color-led-white)"/>
+  </g>
+</svg>

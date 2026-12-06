@@ -16,6 +16,190 @@
         "sha1": "e4173e1689b72790b3ec6c5f1a1a3e31a09ad3a7",
         "ratsnest": "0.2.1"
       }
+    },
+    {
+      "circuit": "red-green-leds",
+      "thumbnail": "thumbnails/red-green-leds.svg",
+      "generated": {
+        "sha1": "867cc5c1eac9720b933ed3aa8e84bcbfe5e50f83",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "push-button",
+      "thumbnail": "thumbnails/push-button.svg",
+      "generated": {
+        "sha1": "3fb1eaf874ecc77f582aeebbf938c27a829f4021",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "buzzer",
+      "thumbnail": "thumbnails/buzzer.svg",
+      "generated": {
+        "sha1": "160b2fb3b4601771e09b754e1c78071f17799656",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "two-buttons",
+      "thumbnail": "thumbnails/two-buttons.svg",
+      "generated": {
+        "sha1": "3b1fcb08c148e78e05b8336df381ab3b0638d417",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "four-buttons",
+      "thumbnail": "thumbnails/four-buttons.svg",
+      "generated": {
+        "sha1": "044951ded381956ddc59b9755e95ab95b79f0e94",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "rgb-led",
+      "thumbnail": "thumbnails/rgb-led.svg",
+      "generated": {
+        "sha1": "d8047b37bcfcfe25d184bd0ca9e0bfba2804421c",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "light-ring",
+      "thumbnail": "thumbnails/light-ring.svg",
+      "generated": {
+        "sha1": "137dc0ddbf52e6882868cb61685389421dd004f0",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "battery-button",
+      "thumbnail": "thumbnails/battery-button.svg",
+      "generated": {
+        "sha1": "36d547ff36edd324c16fa2ed6150b8f74ad90123",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "fading-light",
+      "thumbnail": "thumbnails/fading-light.svg",
+      "generated": {
+        "sha1": "ad1e35cb64c169741ac7124767769798ad2dde09",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "transistor-switch",
+      "thumbnail": "thumbnails/transistor-switch.svg",
+      "generated": {
+        "sha1": "104ba594ef41af5f5080cbb2a6a0e7521b51a036",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "high-side-switch",
+      "thumbnail": "thumbnails/high-side-switch.svg",
+      "generated": {
+        "sha1": "657badf585f4bccb4d5377168d2f1e96c63e3796",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "capacitor-tester",
+      "thumbnail": "thumbnails/capacitor-tester.svg",
+      "generated": {
+        "sha1": "76771dd3927bcfad3063dd653f34030045f1bdea",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "two-buttons-three-lights",
+      "thumbnail": "thumbnails/two-buttons-three-lights.svg",
+      "generated": {
+        "sha1": "d750708d3019faf59139a00dbf99c1ae963b1145",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "capacitor-timer",
+      "thumbnail": "thumbnails/capacitor-timer.svg",
+      "generated": {
+        "sha1": "125a0f3352f8eb882f7cc5cdf76a5f11795813e5",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "one-light-or-the-other",
+      "thumbnail": "thumbnails/one-light-or-the-other.svg",
+      "generated": {
+        "sha1": "37256ea84aa53374966c85b3efbe06dd83dbcfdb",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "colours-on-a-slider",
+      "thumbnail": "thumbnails/colours-on-a-slider.svg",
+      "generated": {
+        "sha1": "8cc61cca43f623bd106a5643e2a0b77d369d921f",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "five-switches",
+      "thumbnail": "thumbnails/five-switches.svg",
+      "generated": {
+        "sha1": "9e22b60904615710549638647f94340c32a6d1c7",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "motion-light",
+      "thumbnail": "thumbnails/motion-light.svg",
+      "generated": {
+        "sha1": "50077c08844d570bb278c7fa2e40747825d1d48c",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "level-meter",
+      "thumbnail": "thumbnails/level-meter.svg",
+      "generated": {
+        "sha1": "149516cf28c9576de3633d832f0f65de85274166",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "counting-screen",
+      "thumbnail": "thumbnails/counting-screen.svg",
+      "generated": {
+        "sha1": "e46ee5c780ee5faa2112ed8d21c7a8ec4dbdb92a",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "thermometer",
+      "thumbnail": "thumbnails/thermometer.svg",
+      "generated": {
+        "sha1": "3d24a93f7d7b3223578069459ec79c2bd5f098cf",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "light-sensor",
+      "thumbnail": "thumbnails/light-sensor.svg",
+      "generated": {
+        "sha1": "2f69e9e0829d8187976ade1e9936ae844eed1582",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "phototransistor-sensor",
+      "thumbnail": "thumbnails/phototransistor-sensor.svg",
+      "generated": {
+        "sha1": "919dfa5ac3834870c0ee3598b726a9b37b9d84c3",
+        "ratsnest": "0.2.1"
+      }
     }
   ]
 }

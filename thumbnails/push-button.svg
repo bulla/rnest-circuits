@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <!-- A red LED and a push button with its pull-down: scratchpi's tile for the circuit, as scratchpi draws it. Only tokens (ADR 0010). -->
+  <rect x="0" y="0" width="160" height="16" rx="3" fill="var(--color-board)"/>
+  <g fill="none" stroke="var(--color-line)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M12 108 H148"/>
+    <path d="M46 16 V34"/>
+    <path d="M46 52 V64"/>
+    <path d="M40 92 V108"/>
+    <path d="M52 92 V108"/>
+    <path d="M112 16 V54"/>
+    <path d="M103 86 V108"/>
+    <path d="M121 86 V60"/>
+  </g>
+  <g data-light="red">
+    <rect y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5" x="40"/>
+    <rect y="34" width="16" height="18" rx="4" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5" x="38"/>
+    <g stroke="var(--color-line)" stroke-width="1.5">
+      <path d="M38 39 h16"/>
+      <path d="M38 43 h16"/>
+      <path d="M38 47 h16"/>
+    </g>
+    <path stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round" d="M35 86 V75 a11 11 0 0 1 22 0 v11 z" fill="var(--color-led-red)"/>
+    <rect y="86" width="26" height="6" rx="1.5" stroke="var(--color-line)" stroke-width="1.5" x="33" fill="var(--color-led-red)"/>
+  </g>
+  <g data-button="button">
+    <rect y="9" width="12" height="11" rx="2" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5" x="106"/>
+    <rect rx="3" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5" y="54" width="34" height="32" x="95"/>
+    <circle stroke="var(--color-line)" stroke-width="1.5" cy="70" r="9" cx="112" fill="var(--color-led-red)" data-cap="red"/>
+  </g>
+</svg>

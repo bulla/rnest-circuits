@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <!-- An SPDT slide switch on three AA cells, lighting the red LED or the green one, whichever way it is slid. Only tokens (ADR 0010). -->
+  <g data-supply="battery">
+    <rect x="0" y="0" width="160" height="16" rx="3" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="10" y="3" width="40" height="10" rx="4" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="50" y="5.5" width="4" height="5" rx="1" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1"/>
+    <rect x="58" y="3" width="40" height="10" rx="4" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="98" y="5.5" width="4" height="5" rx="1" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1"/>
+    <rect x="106" y="3" width="40" height="10" rx="4" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="146" y="5.5" width="4" height="5" rx="1" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1"/>
+  </g>
+  <g fill="none" stroke="var(--color-line)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M12 108 H148"/>
+    <path d="M80 16 V30"/>
+    <path d="M68 46 V54 H40 V58"/>
+    <path d="M92 46 V54 H120 V58"/>
+    <path d="M40 76 V78"/>
+    <path d="M34 106 V108"/>
+    <path d="M46 106 V108"/>
+    <path d="M120 76 V78"/>
+    <path d="M114 106 V108"/>
+    <path d="M126 106 V108"/>
+  </g>
+  <g data-resistor="">
+    <rect x="32" y="58" width="16" height="18" rx="4" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <g stroke="var(--color-line)" stroke-width="1.5">
+      <path d="M32 63 h16"/>
+      <path d="M32 67 h16"/>
+      <path d="M32 71 h16"/>
+    </g>
+  </g>
+  <g data-light="red">
+    <path d="M29 100 V89 a11 11 0 0 1 22 0 v11 z" fill="var(--color-led-red)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="27" y="100" width="26" height="6" rx="1.5" fill="var(--color-led-red)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-resistor="">
+    <rect x="112" y="58" width="16" height="18" rx="4" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <g stroke="var(--color-line)" stroke-width="1.5">
+      <path d="M112 63 h16"/>
+      <path d="M112 67 h16"/>
+      <path d="M112 71 h16"/>
+    </g>
+  </g>
+  <g data-light="green">
+    <path d="M109 100 V89 a11 11 0 0 1 22 0 v11 z" fill="var(--color-led-green)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="107" y="100" width="26" height="6" rx="1.5" fill="var(--color-led-green)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-switch="slide">
+    <rect x="60" y="30" width="40" height="16" rx="2" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="64" y="34" width="14" height="8" rx="1.5" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1"/>
+  </g>
+</svg>

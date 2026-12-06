@@ -35,6 +35,9 @@
   --color-led-amber: #b06d00;
   --color-led-blue: #0e6fb8;
   --color-led-yellow: #f5c400;
+  /* Two more an RGB LED is lit in, after scratchpi's, for the light ring's picture. */
+  --color-led-purple: #a259e0;
+  --color-led-orange: #e0560c;
   --color-led-white: #ffffff;
 
   /* The board's edge, its pads, a part's metal and a switch's body, in a picture. */

@@ -53,7 +53,8 @@ describe("the home page (ADR 0016)", () => {
     for (const card of root.querySelectorAll("[data-circuit]")) {
       const picture = card.querySelector("svg");
       expect(picture?.getAttribute("aria-hidden")).toBe("true");
-      expect(picture?.innerHTML).toContain("var(--color-board)");
+      // A board token: the Pico's edge, or a supply's cells where a circuit has no Pico.
+      expect(picture?.innerHTML).toMatch(/var\(--color-board(-[a-z]+)?\)/);
     }
   });
 

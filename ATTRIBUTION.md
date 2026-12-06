@@ -37,7 +37,13 @@ The site is set in Nunito 3.602, by the Nunito Project Authors, from ratsnest's 
 ## The cards' pictures
 
 The pictures in `thumbnails/` are drawn after scratchpi's circuit tiles (`bulla/scratchpi`), the
-same owner's work, and come under this repository's MIT licence (ADR 0010).
+same owner's work, and come under this repository's MIT licence (ADR 0010). Seven are those tiles
+themselves, for scratchpi's seven circuits.
+
+## ratsnest's examples
+
+Twenty-three of the circuits in `circuits/` are copies of ratsnest's examples, under ratsnest's MIT
+licence, held by the same owner; each file's first line names the one it was copied from.
 
 ## Ernest
 
