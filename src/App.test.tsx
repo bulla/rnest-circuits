@@ -84,21 +84,73 @@ describe("the bar", () => {
     expect(hrefs(open("/fr"), "header a")[0]).toBe("/fr");
   });
 
-  it("offers the same page in the other language", () => {
-    expect(hrefs(open("/"), "[data-language]")).toEqual(["/fr"]);
+  it("links to the circuits on every page, current on the home page (ADR 0019)", () => {
+    const home = open("/fr");
+    expect(hrefs(home, "[data-circuits]")).toEqual(["/fr"]);
+    expect(home.querySelector("[data-circuits]")?.getAttribute("aria-current")).toBe("page");
+    expect(home.querySelector("[data-circuits]")?.textContent).toBe(WORDS.fr.bar.circuits);
     dispose?.();
-    expect(hrefs(open("/fr"), "[data-language]")).toEqual(["/"]);
+    const missing = open("/nowhere");
+    expect(hrefs(missing, "[data-circuits]")).toEqual(["/"]);
+    expect(missing.querySelector("[data-circuits]")?.hasAttribute("aria-current")).toBe(false);
+  });
+
+  it("shows the flag of the language in force on its menu's button (ADR 0020)", () => {
+    const menu = (root: HTMLElement) => root.querySelector("[data-language-menu]");
+    const english = menu(open("/"));
+    expect(english?.querySelector("[data-flag]")?.getAttribute("data-flag")).toBe("en");
+    expect(english?.getAttribute("aria-label")).toBe(WORDS.en.bar.language);
+    dispose?.();
+    expect(menu(open("/fr"))?.querySelector("[data-flag]")?.getAttribute("data-flag")).toBe("fr");
+  });
+
+  it("offers the same page in each language, Français then English, each flagged", () => {
+    const root = open("/");
+    expect(hrefs(root, "[data-language]")).toEqual(["/fr", "/"]);
+    const choices = [...root.querySelectorAll("[data-language]")];
+    expect(choices.map((choice) => choice.textContent)).toEqual(["Français", "English"]);
+    expect(
+      choices.map((choice) => choice.querySelector("[data-flag]")?.getAttribute("data-flag")),
+    ).toEqual(["fr", "en"]);
+    expect(choices.map((choice) => choice.getAttribute("aria-current"))).toEqual([null, "true"]);
+  });
+
+  it("opens the language menu on a click, and closes it on Escape and outside", () => {
+    const root = open("/");
+    const button = root.querySelector<HTMLButtonElement>("[data-language-menu]");
+    const list = () => root.querySelector("ul:has([data-language])");
+    expect(button?.getAttribute("aria-expanded")).toBe("false");
+    expect(list()?.hasAttribute("hidden")).toBe(true);
+
+    button?.click();
+    flush();
+    expect(button?.getAttribute("aria-expanded")).toBe("true");
+    expect(list()?.hasAttribute("hidden")).toBe(false);
+    expect(button?.getAttribute("aria-controls")).toBe(list()?.id ?? "");
+
+    button?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    flush();
+    expect(button?.getAttribute("aria-expanded")).toBe("false");
+
+    button?.click();
+    flush();
+    document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    flush();
+    expect(button?.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("draws every Union Jack with a clip of its own", () => {
+    const root = open("/");
+    const clips = [...root.querySelectorAll("clipPath")].map((clip) => clip.id);
+    expect(clips.length).toBe(2);
+    expect(new Set(clips).size).toBe(2);
   });
 
   it("switches the theme on a click", () => {
     const root = open("/");
-    root.querySelector<HTMLButtonElement>("header button")?.click();
+    root.querySelector<HTMLButtonElement>("[data-theme-switch]")?.click();
     flush();
     expect(document.documentElement.dataset.theme).toBe("light");
-  });
-
-  it("has no way back on the home page", () => {
-    expect(open("/").querySelector("[data-back]")).toBeNull();
   });
 });
 
@@ -134,18 +186,21 @@ describe("a circuit's page (ADR 0011)", () => {
 
   it("loads the other theme's page when the theme switches", () => {
     const root = open(`/circuits/${first.circuit}`);
-    root.querySelector<HTMLButtonElement>("header button")?.click();
+    root.querySelector<HTMLButtonElement>("[data-theme-switch]")?.click();
     flush();
     expect(page(root)).toBe(`/pages/${first.circuit}.${SITE.orientation}.light.en.html`);
   });
 
   it("has the way back to the circuits in the bar, in its language", () => {
-    expect(hrefs(open(`/fr/circuits/${first.circuit}`), "[data-back]")).toEqual(["/fr"]);
+    const root = open(`/fr/circuits/${first.circuit}`);
+    expect(hrefs(root, "[data-circuits]")).toEqual(["/fr"]);
+    expect(root.querySelector("[data-circuits]")?.hasAttribute("aria-current")).toBe(false);
   });
 
-  it("offers itself in the other language", () => {
+  it("offers itself in each language", () => {
     expect(hrefs(open(`/circuits/${first.circuit}`), "[data-language]")).toEqual([
       `/fr/circuits/${first.circuit}`,
+      `/circuits/${first.circuit}`,
     ]);
   });
 

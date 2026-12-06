@@ -73,6 +73,17 @@ once the reader leaves them.
 - [x] The scroll kept across a switch of language or theme
 - [x] The README rewritten for the site and the project
 
+### M5: Bar
+
+The bar is the same on every page: the Circuits link always, current on the home page; the
+language chosen from a menu whose button shows the flag of the language in force; and the theme's
+switch showing the theme in force, a moon while dark and a sun while light.
+
+- [x] The Circuits link on every page, `aria-current` on the home page (ADR 0019)
+- [x] The language menu, Français then English, each its flag and its name, the flags drawn with
+      tokens of their own (ADR 0020)
+- [x] The theme's switch showing the theme in force (ADR 0021)
+
 ## Log
 
 - **2026-11-30, M0.** `rnest-circuits` was a circuits project with two circuits. The owner asked
@@ -103,3 +114,9 @@ once the reader leaves them.
   `appearance={createTheme()}`, a getter, and made a theme for each reader of the prop.
 - **2026-11-30, after M4.** The owner created the Netlify site, as `rnest-circuits`, since `rnest`
   was taken. ADR 0018 amends ADR 0014's name, and the redirect and the runbook follow it.
+- **2026-12-06, M5.** The owner asked for a Circuits link on every page, a language menu marked by
+  flags, and a theme switch showing the theme in force; three records, one amending ADR 0008. The
+  flags are drawn rather than taken as emoji, which Windows draws as two letters, and the Union
+  Jack's clip has an id of its own per flag, since the bar and its menu draw it twice. Biome refused
+  key handlers on the menu's `div`, a static element, so Escape, a press outside and focus leaving
+  are listened for on the document, only while the menu is open.

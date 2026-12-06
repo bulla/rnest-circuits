@@ -8,8 +8,8 @@
  * token no utility class names, which only a picture reads through `var()`, is still written.
  *
  * Light is the scale below; dark, the default (ADR 0009), overrides what changes, under
- * `:root[data-theme="dark"]`. The board and the lights keep their colours in both: an object
- * does not repaint itself when the room does.
+ * `:root[data-theme="dark"]`. The board, the lights and the flags keep their colours in both: an
+ * object does not repaint itself when the room does.
  */
 
 @theme static {
@@ -42,6 +42,13 @@
   --color-board-pad: #958763;
   --color-board-metal: #dbddda;
   --color-board-chip: #323230;
+
+  /* The flags that mark the languages (ADR 0020), the same in both scales: a flag is an object. */
+  --color-flag-white: #ffffff;
+  --color-flag-fr-blue: #0055a4;
+  --color-flag-fr-red: #ef4135;
+  --color-flag-uk-blue: #012169;
+  --color-flag-uk-red: #c8102e;
 
   --font-app: "Rnest Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
 

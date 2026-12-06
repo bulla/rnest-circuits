@@ -1,6 +1,6 @@
 # ADR 0008: Offer English and French, the language in the path
 
-**Status:** Accepted · 2026-11-30
+**Status:** Accepted · 2026-11-30 · Amended by ADR-0020 (the language is chosen from a menu)
 
 ## Context
 

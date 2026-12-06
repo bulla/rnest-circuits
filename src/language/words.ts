@@ -10,20 +10,20 @@ import type { Language } from "./language";
 export interface Words {
   /** The site's name, in its bar and its tab. */
   site: string;
+  /** The language's own name for itself, in the language menu (ADR 0020). */
+  name: string;
   bar: {
     /** What the bar's links are, to a screen reader. */
     label: string;
     /** The mark's link home. */
     home: string;
-    /** The way back from a circuit's page. */
-    back: string;
-    /** The switch to the other language, said in that language. */
-    otherLanguage: string;
-    /** Its short form, on the switch. */
-    otherLanguageShort: string;
-    /** The theme switch, by what it switches to. */
-    toLight: string;
-    toDark: string;
+    /** The link to the circuits, on every page (ADR 0019). */
+    circuits: string;
+    /** The language menu's button, by the language in force (ADR 0020). */
+    language: string;
+    /** The theme switch, by the theme in force and what a click gives (ADR 0021). */
+    darkNow: string;
+    lightNow: string;
   };
   home: {
     title: string;
@@ -41,14 +41,14 @@ export interface Words {
 
 const en: Words = {
   site: "Rnest",
+  name: "English",
   bar: {
     label: "Rnest",
     home: "Rnest, all the circuits",
-    back: "Circuits",
-    otherLanguage: "Lire en français",
-    otherLanguageShort: "FR",
-    toLight: "Light theme",
-    toDark: "Dark theme",
+    circuits: "Circuits",
+    language: "Language: English",
+    darkNow: "Dark theme, switch to light",
+    lightNow: "Light theme, switch to dark",
   },
   home: {
     title: "Circuits",
@@ -65,14 +65,14 @@ const en: Words = {
 
 const fr: Words = {
   site: "Rnest",
+  name: "Français",
   bar: {
     label: "Rnest",
     home: "Rnest, tous les circuits",
-    back: "Circuits",
-    otherLanguage: "Read in English",
-    otherLanguageShort: "EN",
-    toLight: "Thème clair",
-    toDark: "Thème sombre",
+    circuits: "Circuits",
+    language: "Langue : français",
+    darkNow: "Thème sombre, passer au clair",
+    lightNow: "Thème clair, passer au sombre",
   },
   home: {
     title: "Circuits",
