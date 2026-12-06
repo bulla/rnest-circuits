@@ -84,6 +84,16 @@ switch showing the theme in force, a moon while dark and a sun while light.
       tokens of their own (ADR 0020)
 - [x] The theme's switch showing the theme in force (ADR 0021)
 
+### M6: About
+
+An About page, at `/about` and `/fr/about`, linked from the bar: Ernest at ratsnest's own size, his
+story from ratsnest's README, in English as written and in French translated, and the credits, a
+card each for the Pico's drawing, Ernest's photo, ratsnest, Nunito, Phosphor's icons and scratchpi's
+pictures, each with its source and licence linked, and Raspberry Pi's trademarks.
+
+- [x] The page, and its link in the bar, icons alone on a phone (ADR 0022)
+- [x] The credits, in both languages, and `ATTRIBUTION.md` crediting Ernest's photo to Maaique
+
 ## Log
 
 - **2026-11-30, M0.** `rnest-circuits` was a circuits project with two circuits. The owner asked
@@ -120,3 +130,7 @@ switch showing the theme in force, a moon while dark and a sun while light.
   Jack's clip has an id of its own per flag, since the bar and its menu draw it twice. Biome refused
   key handlers on the menu's `div`, a static element, so Escape, a press outside and focus leaving
   are listened for on the document, only while the menu is open.
+- **2026-12-06, M6.** The owner asked for an About page; ADR 0016 had ruled one out, so ADR 0022
+  amends it. Writing the credits found `ATTRIBUTION.md` calling Ernest the owner's own work, where
+  ratsnest's credits him to Maaique's photo of Baby, and it now says so. At 360 px the bar cannot
+  hold both links' words, cut to "Cir…" and "À pr…", so below 640 px they show their icons alone.

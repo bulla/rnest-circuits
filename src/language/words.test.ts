@@ -13,8 +13,19 @@ function strings(words: Words): string[] {
   return out;
 }
 
-/** What is meant to read the same in both: the site's name, and a word French borrows. */
-const SAME_IN_BOTH = new Set(["Rnest", "Circuits"]);
+/**
+ * What is meant to read the same in both: the site's name, the words French shares, and the names
+ * of what the About page credits (ADR 0022).
+ */
+const SAME_IN_BOTH = new Set([
+  "Rnest",
+  "Circuits",
+  "Source",
+  "Licence",
+  "ratsnest",
+  "Nunito",
+  "Phosphor Icons",
+]);
 
 describe("the words (ADR 0008)", () => {
   it("are translated, a French word the same as its English only where meant", () => {

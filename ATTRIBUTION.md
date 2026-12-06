@@ -41,4 +41,17 @@ same owner's work, and come under this repository's MIT licence (ADR 0010).
 
 ## Ernest
 
-Ernest, the site's mark, is ratsnest's mascot, from its `doc/ernest.webp`, the same owner's work.
+Ernest, the site's mark in the bar and the picture at the top of the About page, is ratsnest's
+mascot, from its `doc/ernest.webp`: [`src/ui/ernest.webp`](src/ui/ernest.webp), cut small for the bar
+(ADR 0017), and [`src/pages/ernest.webp`](src/pages/ernest.webp), as ratsnest has it (ADR 0022).
+
+He is a photo of **Baby**, a pet rat, taken by Maaique: a still from her video _Baby eating
+spaghetti_ (2015), in which the spaghetti in his paws became, for ratsnest, a bundle of jumper wires.
+
+- **Source:** <https://www.youtube.com/watch?v=bQ1nR-mf-qI>, on her YouTube channel,
+  <https://www.youtube.com/@maaique>
+- **Copyright:** Maaique
+- **Licence:** none published. The photo is not under this repository's MIT licence, and is not
+  this repository's to license.
+
+The About page gives the same credits as this file, the Pico's drawing first (ADR 0022).

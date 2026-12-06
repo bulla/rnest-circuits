@@ -2,6 +2,7 @@ import { createRouter, defineRoutes, type RouterHistory } from "@solidjs/router"
 import type { JSX } from "@solidjs/web";
 import { createEffect } from "solid-js";
 import { type Language, languageOfPath, pathWithoutLanguage } from "./language/language";
+import { About } from "./pages/About";
 import { CircuitPage } from "./pages/CircuitPage";
 import { Home } from "./pages/Home";
 import { Missing } from "./pages/Missing";
@@ -23,6 +24,7 @@ function routes(appearance: Appearance) {
         />
       ),
     },
+    { path: `${prefix}/about`, component: () => <About language={language} /> },
     { path: `${prefix}/*`, component: () => <Missing language={language} /> },
   ];
   return defineRoutes([...pagesIn("en", ""), ...pagesIn("fr", "/fr")]);

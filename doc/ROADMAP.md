@@ -39,3 +39,5 @@ One line per milestone. Its checklist and the paragraph that summed it up are in
 - **M4: Circuit**, 2026-11-30: each circuit's page in its frame, its place kept across a switch
 - **M5: Bar**, 2026-12-06: the Circuits link on every page, the language menu with its flags, the
   theme shown in force
+- **M6: About**, 2026-12-06: Ernest and his story, the credits, the Pico's drawing first, and its
+  link in the bar
