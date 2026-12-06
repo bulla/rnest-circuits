@@ -13,8 +13,8 @@ the `circuit` skill) with a Solid 2 site built by Bun at its root.
 
 The design is settled, in records argued by interview on 2026-11-30 (M0), and built on the same day:
 the frame (M1), `circuits.json` and the tracked pages (M2), the home page (M3) and the circuit page
-(M4). It is not deployed yet: the Netlify site and the domain are the owner's steps in
-[`doc/DEPLOY.md`](doc/DEPLOY.md). What is left is in [`doc/ROADMAP.md`](doc/ROADMAP.md).
+(M4); the bar was reworked on 2026-12-06 (M5). It is not deployed yet: the Netlify site and the
+domain are the owner's steps in [`doc/DEPLOY.md`](doc/DEPLOY.md). What is left is in [`doc/ROADMAP.md`](doc/ROADMAP.md).
 
 This section is a summary and stays one. A piece of work's story goes in the Log in
 [`doc/HISTORY.md`](doc/HISTORY.md), its open items in the roadmap, and its reasons in a record.
@@ -125,7 +125,8 @@ Solid's server build is loaded and the first render fails.
 │   ├── pages/             The home page, a circuit's page and its frame, the place kept across a
 │   │                      switch (ADR 0011), and an address that is no page
 │   ├── styles/            `tokens.css`, the only file with a colour, and its tests (ADR 0004)
-│   └── ui/                The bar, Ernest, the theme and its switch, the icons (ADR 0012)
+│   └── ui/                The bar, Ernest, the language menu and its flags, the theme and its
+│                          switch, the icons (ADR 0012, ADR 0019 to ADR 0021)
 ├── .ratsnest/           ratsnest's `Circuit` type, written by `rnest init` and `rnest update`
 ├── .claude/skills/      The `circuit` skill, ratsnest's, replaced by `rnest update`
 ├── ratsnest.json        The ratsnest the project expects

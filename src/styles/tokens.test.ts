@@ -106,9 +106,9 @@ describe("the dark scale", () => {
     for (const name of colours(tokens.slice(darkStart)).keys()) expect(LIGHT.has(name)).toBe(true);
   });
 
-  it("leaves the board and the lights alone, because an object's colour is not a theme", () => {
+  it("leaves the board, the lights and the flags alone, because an object's colour is not a theme", () => {
     for (const name of colours(tokens.slice(darkStart)).keys()) {
-      expect(name.startsWith("led-") || name.startsWith("board")).toBe(false);
+      expect(/^(led-|board|flag-)/.test(name)).toBe(false);
     }
   });
 });

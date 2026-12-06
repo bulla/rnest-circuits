@@ -87,3 +87,6 @@ What this makes easy, what it makes hard, and what it rules out.
 | [0016](0016-show-a-heading-a-line-and-the-cards-on-the-home-page.md)               | Show a heading, a line and the cards on the home page                |
 | [0017](0017-call-the-site-rnest-with-ernest-as-its-mark.md)                        | Call the site Rnest, with Ernest as its mark                         |
 | [0018](0018-name-the-netlify-site-rnest-circuits.md)                               | Name the Netlify site `rnest-circuits`                               |
+| [0019](0019-keep-the-circuits-link-in-the-bar-on-every-page.md)                    | Keep the Circuits link in the bar on every page                      |
+| [0020](0020-choose-the-language-from-a-menu-each-marked-by-its-flag.md)            | Choose the language from a menu, each marked by its flag             |
+| [0021](0021-show-the-theme-in-force-on-its-switch.md)                              | Show the theme in force on its switch                                |

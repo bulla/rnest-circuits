@@ -37,3 +37,5 @@ One line per milestone. Its checklist and the paragraph that summed it up are in
 - **M2: Pages**, 2026-11-30: `circuits.json`, `bun run pages`, eight pages tracked
 - **M3: Home**, 2026-11-30: the cards, the bar, both languages, the font's test
 - **M4: Circuit**, 2026-11-30: each circuit's page in its frame, its place kept across a switch
+- **M5: Bar**, 2026-12-06: the Circuits link on every page, the language menu with its flags, the
+  theme shown in force

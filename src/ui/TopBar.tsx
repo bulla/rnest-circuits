@@ -1,15 +1,15 @@
-import { Show } from "solid-js";
 import { type Language, pathIn, pathWithoutLanguage } from "../language/language";
 import { wordsOf } from "../language/words";
 import { Ernest } from "./Ernest";
 import { Icon } from "./Icon";
+import { LanguageMenu } from "./LanguageMenu";
 import { ThemeButton } from "./ThemeButton";
 import type { Appearance } from "./theme";
 
 /**
  * The bar over every page: Ernest and the site's name, home in the path's language (ADR 0017);
- * on a circuit's page, the way back to the circuits (ADR 0011); and at the end the other
- * language, at the same page (ADR 0008), and the theme (ADR 0009).
+ * the link to the circuits, on every page, current on the home page (ADR 0019); and at the end the
+ * language menu, at the same page (ADR 0020), and the theme (ADR 0021).
  */
 export function TopBar(props: {
   path: () => string;
@@ -17,8 +17,7 @@ export function TopBar(props: {
   appearance: Appearance;
 }) {
   const words = () => wordsOf(props.language()).bar;
-  const other = (): Language => (props.language() === "en" ? "fr" : "en");
-  const onCircuit = () => pathWithoutLanguage(props.path()).startsWith("/circuits/");
+  const onHome = () => pathWithoutLanguage(props.path()) === "/";
 
   return (
     <header class="flex h-nav shrink-0 items-center gap-1 border-b border-line/25 bg-surface px-2 sm:gap-2 sm:px-3">
@@ -33,33 +32,24 @@ export function TopBar(props: {
         </span>
       </a>
 
-      <Show when={onCircuit()}>
+      <nav aria-label={words().label} class="min-w-0">
         <a
           href={pathIn(props.language(), "/")}
-          data-back=""
-          class="flex h-9 min-w-0 items-center gap-1.5 rounded-control px-2.5 text-label font-bold text-ink-muted hover:bg-canvas hover:text-ink"
+          aria-current={onHome() ? "page" : undefined}
+          data-circuits=""
+          class={`flex h-9 min-w-0 items-center gap-1.5 rounded-control px-2.5 text-label font-bold hover:bg-canvas ${onHome() ? "text-accent" : "text-ink-muted hover:text-ink"}`}
         >
-          <Icon name="back" class="size-4 shrink-0" />
-          <span class="truncate">{words().back}</span>
+          <Icon name="circuits" class="size-4.5 shrink-0" />
+          <span class="truncate">{words().circuits}</span>
         </a>
-      </Show>
+      </nav>
 
       <div class="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
-        <a
-          href={pathIn(other(), pathWithoutLanguage(props.path()))}
-          hreflang={other()}
-          lang={other()}
-          aria-label={words().otherLanguage}
-          data-language={other()}
-          class="flex h-9 items-center gap-1.5 rounded-control px-2.5 text-label font-bold text-ink-muted hover:bg-canvas hover:text-ink"
-        >
-          <Icon name="language" class="size-4.5 shrink-0" />
-          <span>{words().otherLanguageShort}</span>
-        </a>
+        <LanguageMenu path={props.path} language={props.language} />
         <ThemeButton
           appearance={props.appearance}
-          toLight={words().toLight}
-          toDark={words().toDark}
+          darkNow={words().darkNow}
+          lightNow={words().lightNow}
         />
       </div>
     </header>
