@@ -138,7 +138,7 @@ const fr: Words = {
   },
   home: {
     title: "Circuits",
-    lead: "Choisissez un circuit à monter sur une plaque d’essai, étape par étape.",
+    lead: "Choisissez un circuit à monter, étape par étape.",
   },
   circuit: {
     frame: (name) => `Comment monter ${name}`,
