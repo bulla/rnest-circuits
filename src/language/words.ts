@@ -153,7 +153,7 @@ const fr: Words = {
     title: "À propos",
     picture: "Ernest, un rat gris, tenant un faisceau de fils de connexion",
     story:
-      "Après avoir recâblé à peu près tous les fils de sa maison, Ernest a encore de l’énergie à revendre. Pendant que ses voisins reconstruisent leur réseau électrique, qui marchait si bien autrefois, Ernest a vraiment besoin d’un nouveau défi... Aidez-le à se lancer dans son projet, en lui fournissant un beau schéma de circuit, bien net, pour sa prochaine aventure.",
+      "Après avoir recâblé à peu près tous les fils de sa maison, Ernest a encore de l’énergie à revendre. Pendant que ses voisins reconstruisent leur réseau électrique, qui marchait si bien autrefois, Ernest a vraiment besoin d’un nouveau défi... Aidez-le à se lancer, en lui fournissant un beau schéma de circuit, bien net, pour sa prochaine aventure.",
     creditsTitle: "Crédits",
     creditsLead: "Ce avec quoi le site et ses pages de câblage sont faits, et qui en remercier.",
     credits: {
