@@ -13,8 +13,9 @@ the `circuit` skill) with a Solid 2 site built by Bun at its root.
 
 The design is settled, in records argued by interview on 2026-11-30 (M0), and built on the same day:
 the frame (M1), `circuits.json` and the tracked pages (M2), the home page (M3) and the circuit page
-(M4); the bar was reworked on 2026-12-06 (M5). It is not deployed yet: the Netlify site and the
-domain are the owner's steps in [`doc/DEPLOY.md`](doc/DEPLOY.md). What is left is in [`doc/ROADMAP.md`](doc/ROADMAP.md).
+(M4); the bar was reworked, and the About page added, on 2026-12-06 (M5, M6). It is not deployed
+yet: the Netlify site and the domain are the owner's steps in [`doc/DEPLOY.md`](doc/DEPLOY.md). What
+is left is in [`doc/ROADMAP.md`](doc/ROADMAP.md).
 
 This section is a summary and stays one. A piece of work's story goes in the Log in
 [`doc/HISTORY.md`](doc/HISTORY.md), its open items in the roadmap, and its reasons in a record.
@@ -123,7 +124,8 @@ Solid's server build is loaded and the first render fails.
 │   ├── language/          The two languages, their paths and their words (ADR 0008), and the
 │   │                      font's test (ADR 0013)
 │   ├── pages/             The home page, a circuit's page and its frame, the place kept across a
-│   │                      switch (ADR 0011), and an address that is no page
+│   │                      switch (ADR 0011), the About page and its credits (ADR 0022), and an
+│   │                      address that is no page
 │   ├── styles/            `tokens.css`, the only file with a colour, and its tests (ADR 0004)
 │   └── ui/                The bar, Ernest, the language menu and its flags, the theme and its
 │                          switch, the icons (ADR 0012, ADR 0019 to ADR 0021)
