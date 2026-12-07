@@ -2,14 +2,6 @@
   "orientation": 90,
   "circuits": [
     {
-      "circuit": "rgb-buttons-second-board",
-      "thumbnail": "thumbnails/rgb-buttons.svg",
-      "generated": {
-        "sha1": "62c65861dc00327d5a47e82bde31391590285a63",
-        "ratsnest": "0.2.1"
-      }
-    },
-    {
       "circuit": "red-green-leds",
       "thumbnail": "thumbnails/red-green-leds.svg",
       "generated": {
@@ -46,6 +38,14 @@
       "thumbnail": "thumbnails/four-buttons.svg",
       "generated": {
         "sha1": "044951ded381956ddc59b9755e95ab95b79f0e94",
+        "ratsnest": "0.2.1"
+      }
+    },
+    {
+      "circuit": "rgb-buttons-second-board",
+      "thumbnail": "thumbnails/rgb-buttons.svg",
+      "generated": {
+        "sha1": "62c65861dc00327d5a47e82bde31391590285a63",
         "ratsnest": "0.2.1"
       }
     },

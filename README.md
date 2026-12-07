@@ -14,12 +14,12 @@ its documentation and the circuit format live in [bulla/ratsnest](https://github
 
 | File                                                                  | Circuit                                                                                                                                 |
 | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| [`rgb-buttons-second-board.ts`](circuits/rgb-buttons-second-board.ts) | Three buttons in a row on the second board, with red, green and blue caps, and an RGB LED that lights in the colour of the button held. |
 | [`red-green-leds.ts`](circuits/red-green-leds.ts)                     | Two LEDs, a red one and a green one, each from its own pin through a resistor.                                                          |
 | [`push-button.ts`](circuits/push-button.ts)                           | A red LED and a push button with its pull-down resistor.                                                                                |
 | [`buzzer.ts`](circuits/buzzer.ts)                                     | A passive buzzer and a push button.                                                                                                     |
 | [`two-buttons.ts`](circuits/two-buttons.ts)                           | Two push buttons, one on each side of the Pico: a gamepad.                                                                              |
 | [`four-buttons.ts`](circuits/four-buttons.ts)                         | Four push buttons in a cross: a gamepad with a button for every way.                                                                    |
+| [`rgb-buttons-second-board.ts`](circuits/rgb-buttons-second-board.ts) | Three buttons in a row on the second board, with red, green and blue caps, and an RGB LED that lights in the colour of the button held. |
 | [`rgb-led.ts`](circuits/rgb-led.ts)                                   | Four buttons in a cross, and an addressable RGB LED on a second board.                                                                  |
 | [`light-ring.ts`](circuits/light-ring.ts)                             | A ring of twelve addressable RGB LEDs, and a push button.                                                                               |
 | [`battery-button.ts`](circuits/battery-button.ts)                     | A red LED and a push button on three AA batteries, with no Pico.                                                                        |
