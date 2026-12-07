@@ -10,7 +10,23 @@ the owner has to make goes in **Open points**, and comes out once they sign it o
 
 ## Next
 
-There is nothing in flight. The site is built; what it waits on is under Open points.
+The site is built; what it waits on is under Open points.
+
+### M9: the SR latch
+
+The first circuit from the owner's video, "fun with transistors": two 2N3904s, crosswise, on three
+AA batteries, SET lighting a green LED and RESET a red one, each staying lit once its button is let
+go. ratsnest learns the latch in its pull request #67 (its ADR 0066), so the circuit waits here as a
+draft, in `circuits/` but not in `circuits.json`, until a release of ratsnest has it.
+
+- [x] `circuits/sr-latch.ts`, a copy of ratsnest's `examples/sr-latch.ts`, checked by ratsnest from
+      that pull request's source
+- [x] `thumbnails/sr-latch.svg`, the two transistors crosswise between SET and RESET
+- [ ] ratsnest's pull request merged and released, then `rnest update` to that release
+- [ ] The circuit listed in `circuits.json` with its thumbnail, after the flasher, and its four pages
+      made by `bun run pages`
+- [ ] The rest of the video's circuits, one at a time, each in ratsnest first if it needs a part or
+      a use ratsnest does not know
 
 ## Open points
 
@@ -22,7 +38,7 @@ There is nothing in flight. The site is built; what it waits on is under Open po
 
 - **Sections on the home page**, past about thirty circuits (ADR 0016): there are twenty-four
 - **ratsnest's examples kept in step**: the twenty-two in `circuits/` are copies, as 0.2.1 has
-  them, and a change to one in ratsnest, or a new one, reaches the site only when copied again
+  them, and the SR latch as ratsnest's pull request #67 has it, and a change to one in ratsnest, or a new one, reaches the site only when copied again
 - **Russian**, a third language (ADR 0008)
 - **An orientation per circuit**, if one comes to look better turned (ADR 0007)
 - **A router of the site's own**, by a record, if the bundle's weight matters: `@solidjs/router`
