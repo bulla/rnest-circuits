@@ -20,8 +20,8 @@ There is nothing in flight. The site is built; what it waits on is under Open po
 
 ## Backlog
 
-- **Sections on the home page**, past about thirty circuits (ADR 0016): there are twenty-five
-- **ratsnest's examples kept in step**: the twenty-three in `circuits/` are copies, as 0.2.1 has
+- **Sections on the home page**, past about thirty circuits (ADR 0016): there are twenty-four
+- **ratsnest's examples kept in step**: the twenty-two in `circuits/` are copies, as 0.2.1 has
   them, and a change to one in ratsnest, or a new one, reaches the site only when copied again
 - **Russian**, a third language (ADR 0008)
 - **An orientation per circuit**, if one comes to look better turned (ADR 0007)

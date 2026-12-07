@@ -8,7 +8,7 @@ import { solid } from "./solid-plugin";
  * they are, since each is a document of its own.
  *
  * Every asset is under `/assets/`, named by its hash, and linked from the root, so that a page
- * opened at `/fr/circuits/rgb-buttons` finds its script, and Netlify can cache them for a year
+ * opened at `/fr/circuits/push-button` finds its script, and Netlify can cache them for a year
  * (ADR 0014).
  */
 const DIST = "dist";

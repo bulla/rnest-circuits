@@ -1,15 +1,15 @@
 // Three buttons in a row on the second breadboard, with red, green and blue caps, and an RGB LED that
-// lights in the colour of the button held: rgb-buttons, with its buttons moved up to where the whole
-// board is free (ratsnest's ADR 0028).
+// lights in the colour of the button held, its buttons up where the whole board is free (ratsnest's
+// ADR 0028).
 import type { Circuit } from "ratsnest";
 
 export default {
   format: 2,
   setup: { kind: "pico" },
   name: {
-    en: "Three buttons on the second board",
-    fr: "Trois boutons sur la seconde plaque",
-    ru: "Три кнопки на второй плате",
+    en: "Three buttons and an RGB LED",
+    fr: "Trois boutons et une LED RVB",
+    ru: "Три кнопки и RGB-светодиод",
   },
   description: {
     en: "Three buttons in a row on a second breadboard, with red, green and blue caps, and an RGB LED that lights in the colour of the button held. The LED is an addressable one, with a controller of its own: it takes its colour as data on GP28 and its power from VBUS, and needs no resistor.",

@@ -166,6 +166,13 @@ line says when no name holds them.
   scratchpi's running app, as its Solid components draw them. The home page's test looked for the
   board's green in every picture, which a circuit on batteries has no reason to draw, and now looks
   for any of the board's tokens.
+- **2026-12-07, after M7.** The owner removed Three buttons and an RGB LED, `rgb-buttons`: its file,
+  its four pages and its entry in `circuits.json`. Three buttons on the second board keeps the
+  picture the two shared, `thumbnails/rgb-buttons.svg`, and takes the name, in all three languages,
+  its file staying `rgb-buttons-second-board`.
+- **2026-12-07, after M7.** The owner renamed RGB LED, `rgb-led`, to Four buttons and an RGB LED,
+  and Quatre boutons et une LED RVB. Its name now differs from ratsnest's example, so a later copy
+  of the example keeps this one.
 - **2026-12-07, M8.** The owner asked for a search box filtering the circuits by name; ADR 0016 had
   ruled out search, so ADR 0023 amends it. The words go into the address through the router's
   `useSearchParams`, replacing the entry with the scroll left alone, and in Chromium the box kept

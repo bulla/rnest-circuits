@@ -12,33 +12,32 @@ its documentation and the circuit format live in [bulla/ratsnest](https://github
 
 ## The circuits
 
-| File                                                                  | Circuit                                                                                                                                           |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`rgb-buttons.ts`](circuits/rgb-buttons.ts)                           | Three buttons in a row, with red, green and blue caps, and an RGB LED that lights in the colour of the button held. The LED is on a second board. |
-| [`rgb-buttons-second-board.ts`](circuits/rgb-buttons-second-board.ts) | The same circuit, with the three buttons in a row on the second board.                                                                            |
-| [`red-green-leds.ts`](circuits/red-green-leds.ts)                     | Two LEDs, a red one and a green one, each from its own pin through a resistor.                                                                    |
-| [`push-button.ts`](circuits/push-button.ts)                           | A red LED and a push button with its pull-down resistor.                                                                                          |
-| [`buzzer.ts`](circuits/buzzer.ts)                                     | A passive buzzer and a push button.                                                                                                               |
-| [`two-buttons.ts`](circuits/two-buttons.ts)                           | Two push buttons, one on each side of the Pico: a gamepad.                                                                                        |
-| [`four-buttons.ts`](circuits/four-buttons.ts)                         | Four push buttons in a cross: a gamepad with a button for every way.                                                                              |
-| [`rgb-led.ts`](circuits/rgb-led.ts)                                   | Four buttons in a cross, and an addressable RGB LED on a second board.                                                                            |
-| [`light-ring.ts`](circuits/light-ring.ts)                             | A ring of twelve addressable RGB LEDs, and a push button.                                                                                         |
-| [`battery-button.ts`](circuits/battery-button.ts)                     | A red LED and a push button on three AA batteries, with no Pico.                                                                                  |
-| [`fading-light.ts`](circuits/fading-light.ts)                         | A red LED, a push button and a capacitor on batteries: the light fades out when the button is let go.                                             |
-| [`transistor-switch.ts`](circuits/transistor-switch.ts)               | A red LED that a pin switches through an NPN transistor.                                                                                          |
-| [`high-side-switch.ts`](circuits/high-side-switch.ts)                 | A red LED that a pin switches on the high side, through a PNP transistor.                                                                         |
-| [`capacitor-tester.ts`](circuits/capacitor-tester.ts)                 | Two transistors crosswise on two AA batteries, flashing two LEDs in turn, and testing a capacitor.                                                |
-| [`two-buttons-three-lights.ts`](circuits/two-buttons-three-lights.ts) | Two buttons and three LEDs on batteries, two diodes keeping each button from lighting the other's LED.                                            |
-| [`capacitor-timer.ts`](circuits/capacitor-timer.ts)                   | A ceramic capacitor that one pin charges and another times.                                                                                       |
-| [`one-light-or-the-other.ts`](circuits/one-light-or-the-other.ts)     | A slide switch that lights one LED or the other, on batteries.                                                                                    |
-| [`colours-on-a-slider.ts`](circuits/colours-on-a-slider.ts)           | A slide potentiometer read on an analogue pin, and two RGB LEDs that follow it, across two boards.                                                |
-| [`five-switches.ts`](circuits/five-switches.ts)                       | A DIP switch of five switches, read through the Pico's own pull-ups.                                                                              |
-| [`motion-light.ts`](circuits/motion-light.ts)                         | A PIR motion sensor beside the board, and an LED lit when it sees someone move.                                                                   |
-| [`level-meter.ts`](circuits/level-meter.ts)                           | A five-segment LED bar graph, each segment through one resistor of a resistor array.                                                              |
-| [`counting-screen.ts`](circuits/counting-screen.ts)                   | A 16 by 2 character LCD on I2C that greets and counts the seconds.                                                                                |
-| [`thermometer.ts`](circuits/thermometer.ts)                           | A DHT20 temperature and humidity sensor on I2C.                                                                                                   |
-| [`light-sensor.ts`](circuits/light-sensor.ts)                         | A light-dependent resistor read on an analogue pin.                                                                                               |
-| [`phototransistor-sensor.ts`](circuits/phototransistor-sensor.ts)     | A phototransistor read on an analogue pin.                                                                                                        |
+| File                                                                  | Circuit                                                                                                                                 |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| [`red-green-leds.ts`](circuits/red-green-leds.ts)                     | Two LEDs, a red one and a green one, each from its own pin through a resistor.                                                          |
+| [`push-button.ts`](circuits/push-button.ts)                           | A red LED and a push button with its pull-down resistor.                                                                                |
+| [`buzzer.ts`](circuits/buzzer.ts)                                     | A passive buzzer and a push button.                                                                                                     |
+| [`two-buttons.ts`](circuits/two-buttons.ts)                           | Two push buttons, one on each side of the Pico: a gamepad.                                                                              |
+| [`rgb-buttons-second-board.ts`](circuits/rgb-buttons-second-board.ts) | Three buttons in a row on the second board, with red, green and blue caps, and an RGB LED that lights in the colour of the button held. |
+| [`four-buttons.ts`](circuits/four-buttons.ts)                         | Four push buttons in a cross: a gamepad with a button for every way.                                                                    |
+| [`rgb-led.ts`](circuits/rgb-led.ts)                                   | Four buttons in a cross, and an addressable RGB LED on a second board.                                                                  |
+| [`light-ring.ts`](circuits/light-ring.ts)                             | A ring of twelve addressable RGB LEDs, and a push button.                                                                               |
+| [`battery-button.ts`](circuits/battery-button.ts)                     | A red LED and a push button on three AA batteries, with no Pico.                                                                        |
+| [`fading-light.ts`](circuits/fading-light.ts)                         | A red LED, a push button and a capacitor on batteries: the light fades out when the button is let go.                                   |
+| [`transistor-switch.ts`](circuits/transistor-switch.ts)               | A red LED that a pin switches through an NPN transistor.                                                                                |
+| [`high-side-switch.ts`](circuits/high-side-switch.ts)                 | A red LED that a pin switches on the high side, through a PNP transistor.                                                               |
+| [`capacitor-tester.ts`](circuits/capacitor-tester.ts)                 | Two transistors crosswise on two AA batteries, flashing two LEDs in turn, and testing a capacitor.                                      |
+| [`two-buttons-three-lights.ts`](circuits/two-buttons-three-lights.ts) | Two buttons and three LEDs on batteries, two diodes keeping each button from lighting the other's LED.                                  |
+| [`capacitor-timer.ts`](circuits/capacitor-timer.ts)                   | A ceramic capacitor that one pin charges and another times.                                                                             |
+| [`one-light-or-the-other.ts`](circuits/one-light-or-the-other.ts)     | A slide switch that lights one LED or the other, on batteries.                                                                          |
+| [`colours-on-a-slider.ts`](circuits/colours-on-a-slider.ts)           | A slide potentiometer read on an analogue pin, and two RGB LEDs that follow it, across two boards.                                      |
+| [`five-switches.ts`](circuits/five-switches.ts)                       | A DIP switch of five switches, read through the Pico's own pull-ups.                                                                    |
+| [`motion-light.ts`](circuits/motion-light.ts)                         | A PIR motion sensor beside the board, and an LED lit when it sees someone move.                                                         |
+| [`level-meter.ts`](circuits/level-meter.ts)                           | A five-segment LED bar graph, each segment through one resistor of a resistor array.                                                    |
+| [`counting-screen.ts`](circuits/counting-screen.ts)                   | A 16 by 2 character LCD on I2C that greets and counts the seconds.                                                                      |
+| [`thermometer.ts`](circuits/thermometer.ts)                           | A DHT20 temperature and humidity sensor on I2C.                                                                                         |
+| [`light-sensor.ts`](circuits/light-sensor.ts)                         | A light-dependent resistor read on an analogue pin.                                                                                     |
+| [`phototransistor-sensor.ts`](circuits/phototransistor-sensor.ts)     | A phototransistor read on an analogue pin.                                                                                              |
 
 The first two are the owner's own, written in English, French and Russian. The other twenty-three
 are copies of [ratsnest's examples](https://github.com/bulla/ratsnest/tree/develop/examples), each
