@@ -45,3 +45,5 @@ One line per milestone. Its checklist and the paragraph that summed it up are in
   link in the bar
 - **M7: Examples**, 2026-12-06: ratsnest's twenty-three examples as circuits, scratchpi's seven among
   them, each with its picture, on ratsnest 0.2.1
+- **M8: Search**, 2026-12-07: a search box on the home page, filtering the cards by their names, its
+  words kept in the address

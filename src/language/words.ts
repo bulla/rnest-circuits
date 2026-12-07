@@ -39,6 +39,12 @@ export interface Words {
   home: {
     title: string;
     lead: string;
+    /** The search box's name, to a screen reader (ADR 0023). */
+    search: string;
+    /** What the box shows while empty. */
+    searchHint: string;
+    /** The line when no circuit's name holds the words typed. */
+    noMatch: string;
   };
   circuit: {
     /** The frame's name, to a screen reader. */
@@ -77,6 +83,9 @@ const en: Words = {
   home: {
     title: "Circuits",
     lead: "Pick a circuit to build on a breadboard, step by step.",
+    search: "Search the circuits by name",
+    searchHint: "Search by name",
+    noMatch: "No circuit has those words in its name.",
   },
   circuit: {
     frame: (name) => `How to build ${name}`,
@@ -139,6 +148,9 @@ const fr: Words = {
   home: {
     title: "Circuits",
     lead: "Choisissez un circuit à monter, étape par étape.",
+    search: "Chercher un circuit par son nom",
+    searchHint: "Chercher par nom",
+    noMatch: "Aucun circuit n’a ces mots dans son nom.",
   },
   circuit: {
     frame: (name) => `Comment monter ${name}`,

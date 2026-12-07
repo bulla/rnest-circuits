@@ -108,6 +108,17 @@ ratsnest 0.2.0 refused, so ratsnest released 0.2.1 first and the project moved t
 - [x] Two lamp tokens from scratchpi's palette, purple and orange, for the light ring's picture
 - [x] Their pages, a hundred in all with the owner's, made by `bun run pages`
 
+### M8: Search
+
+The home page has a search box between its line and the cards: the cards shown are those whose name,
+in the page's language, holds every word typed, case and accents folded, as the reader types. The
+words are kept in the address as `?q=`, so back from a circuit's page finds the same cards, and a
+line says when no name holds them.
+
+- [x] ADR 0023, amending ADR 0016's "no search, no filter"
+- [x] The search, `src/pages/search.ts`, and its tests
+- [x] The box on the home page, Phosphor's magnifying glass, and its words in both languages
+
 ## Log
 
 - **2026-11-30, M0.** `rnest-circuits` was a circuits project with two circuits. The owner asked
@@ -162,3 +173,7 @@ ratsnest 0.2.0 refused, so ratsnest released 0.2.1 first and the project moved t
 - **2026-12-07, after M7.** The owner renamed RGB LED, `rgb-led`, to Four buttons and an RGB LED,
   and Quatre boutons et une LED RVB. Its name now differs from ratsnest's example, so a later copy
   of the example keeps this one.
+- **2026-12-07, M8.** The owner asked for a search box filtering the circuits by name; ADR 0016 had
+  ruled out search, so ADR 0023 amends it. The words go into the address through the router's
+  `useSearchParams`, replacing the entry with the scroll left alone, and in Chromium the box kept
+  its focus through every keystroke, and back from a circuit's page found the same words and cards.

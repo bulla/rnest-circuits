@@ -1,8 +1,11 @@
-import { createEffect, For } from "solid-js";
+import { useSearchParams } from "@solidjs/router";
+import { createEffect, For, Show } from "solid-js";
 import type { SiteCircuit } from "../../scripts/site";
 import { SITE } from "../circuits";
 import { type Language, pathIn } from "../language/language";
 import { wordsOf } from "../language/words";
+import { Icon } from "../ui/Icon";
+import { nameMatches } from "./search";
 
 /**
  * One circuit, as a card: its picture over its name, a link to its page (ADR 0016). Nothing on
@@ -31,12 +34,46 @@ function CircuitCard(props: { circuit: SiteCircuit; language: Language }) {
 }
 
 /**
- * The home page (ADR 0016): a heading, a line, and a card for each circuit in `circuits.json`,
- * in its order.
+ * The search box (ADR 0023): the words typed, kept in the address as `?q=`, the entry replaced
+ * rather than added, so that back from a circuit's page finds the same cards.
+ */
+function SearchBox(props: {
+  value: string;
+  onInput: (value: string) => void;
+  label: string;
+  hint: string;
+}) {
+  return (
+    <label class="flex w-full items-center gap-2 rounded-field border border-line/40 bg-surface px-3 text-ink-muted transition-[border-color] duration-(--duration-quick) ease-(--ease-swift) focus-within:border-led-amber sm:max-w-sm">
+      <Icon name="search" class="shrink-0 text-body" />
+      <input
+        type="search"
+        value={props.value}
+        onInput={(event) => props.onInput(event.currentTarget.value)}
+        aria-label={props.label}
+        placeholder={props.hint}
+        autocomplete="off"
+        spellcheck={false}
+        data-search
+        class="h-10 min-w-0 flex-1 bg-transparent text-body text-ink placeholder:text-ink-muted focus:outline-none"
+      />
+    </label>
+  );
+}
+
+/**
+ * The home page (ADR 0016): a heading, a line, the search box (ADR 0023), and a card for each
+ * circuit in `circuits.json` whose name, in the page's language, holds the words typed, in its
+ * order.
  */
 export function Home(props: { language: Language; circuits?: readonly SiteCircuit[] }) {
   const words = () => wordsOf(props.language).home;
-  const circuits = () => props.circuits ?? SITE.circuits;
+  const [params, setParams] = useSearchParams<{ q: string }>();
+  const search = () => (typeof params.q === "string" ? params.q : "");
+  const circuits = () =>
+    (props.circuits ?? SITE.circuits).filter((circuit) =>
+      nameMatches(circuit.name[props.language], search()),
+    );
   createEffect(
     () => wordsOf(props.language).site,
     (site) => {
@@ -51,11 +88,26 @@ export function Home(props: { language: Language; circuits?: readonly SiteCircui
         <p class="text-label text-ink-muted">{words().lead}</p>
       </header>
 
+      <div class="px-1">
+        <SearchBox
+          value={search()}
+          onInput={(value) =>
+            setParams({ q: value === "" ? undefined : value }, { replace: true, scroll: false })
+          }
+          label={words().search}
+          hint={words().searchHint}
+        />
+      </div>
+
       <ul class="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] content-start gap-3 p-1">
         <For each={circuits()}>
           {(circuit) => <CircuitCard circuit={circuit} language={props.language} />}
         </For>
       </ul>
+
+      <p role="status" class="px-1 text-label text-ink-muted">
+        <Show when={circuits().length === 0}>{words().noMatch}</Show>
+      </p>
     </div>
   );
 }

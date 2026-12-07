@@ -19,13 +19,13 @@ afterEach(() => {
 });
 
 /** The site at a path, as a reader opening that address would find it. */
-function open(path: string): HTMLElement {
+function open(path: string, history = memoryHistory(path)): HTMLElement {
   const root = document.createElement("div");
   document.body.append(root);
   // Made once, outside the JSX: a prop written `appearance={createTheme()}` is a getter, and
   // every read of it would make another theme.
   const appearance = createTheme();
-  dispose = render(() => <App appearance={appearance} history={memoryHistory(path)} />, root);
+  dispose = render(() => <App appearance={appearance} history={history} />, root);
   flush();
   return root;
 }
@@ -76,6 +76,70 @@ describe("the home page (ADR 0016)", () => {
     expect(hrefs(root, "[data-circuit]").every((href) => href?.startsWith("/fr/circuits/"))).toBe(
       true,
     );
+  });
+});
+
+describe("the home page's search (ADR 0023)", () => {
+  const shown = (root: HTMLElement) =>
+    [...root.querySelectorAll("[data-circuit]")].map((card) => card.getAttribute("data-circuit"));
+  const box = (root: HTMLElement) => root.querySelector<HTMLInputElement>("[data-search]");
+  const type = (root: HTMLElement, words: string) => {
+    const input = box(root);
+    if (!input) throw new Error("no search box");
+    input.value = words;
+    input.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    flush();
+  };
+  // A word the first circuit's English name holds, so the test follows circuits.json.
+  const first = SITE.circuits[0];
+  const word = first?.name.en.split(/\s+/).find((part) => part.length > 2) ?? "";
+
+  it("is named to a screen reader in the page's language, with no tooltip", () => {
+    expect(box(open("/"))?.getAttribute("aria-label")).toBe(WORDS.en.home.search);
+    dispose?.();
+    expect(box(open("/fr"))?.getAttribute("aria-label")).toBe(WORDS.fr.home.search);
+  });
+
+  it("keeps the cards whose name holds every word typed, in circuits.json's order", () => {
+    const root = open("/");
+    type(root, word.toUpperCase());
+    const expected = SITE.circuits
+      .filter((circuit) => circuit.name.en.toLowerCase().includes(word.toLowerCase()))
+      .map((circuit) => circuit.circuit);
+    expect(expected.length).toBeGreaterThan(0);
+    expect(expected.length).toBeLessThan(SITE.circuits.length);
+    expect(shown(root)).toEqual(expected);
+    type(root, "");
+    expect(shown(root)).toEqual(SITE.circuits.map((circuit) => circuit.circuit));
+  });
+
+  it("says so when no name holds the words, and only then", () => {
+    const root = open("/fr");
+    const status = () => root.querySelector("[role=status]")?.textContent;
+    expect(status()).toBe("");
+    type(root, "zzzz");
+    expect(shown(root)).toEqual([]);
+    expect(status()).toBe(WORDS.fr.home.noMatch);
+  });
+
+  it("searches the names in the page's language", () => {
+    const root = open("/fr");
+    const french = first?.name.fr ?? "";
+    type(root, french);
+    expect(shown(root)).toContain(first?.circuit ?? "");
+  });
+
+  it("keeps the words in the address, replacing the entry, and reads them from it", () => {
+    const history = memoryHistory("/");
+    const root = open("/", history);
+    type(root, word);
+    expect(history.get()).toBe(`/?q=${encodeURIComponent(word)}`);
+    type(root, "");
+    expect(history.get()).toBe("/");
+    dispose?.();
+    const again = open(`/?q=${encodeURIComponent(word)}`);
+    expect(box(again)?.value).toBe(word);
+    expect(shown(again).length).toBeLessThan(SITE.circuits.length);
   });
 });
 

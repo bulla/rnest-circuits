@@ -13,9 +13,10 @@ the `circuit` skill) with a Solid 2 site built by Bun at its root.
 
 The design is settled, in records argued by interview on 2026-11-30 (M0), and built on the same day:
 the frame (M1), `circuits.json` and the tracked pages (M2), the home page (M3) and the circuit page
-(M4); the bar was reworked, and the About page added, on 2026-12-06 (M5, M6), and ratsnest's
-twenty-three examples, scratchpi's seven among them, became circuits here on ratsnest 0.2.1 (M7). It
-is not deployed yet: the Netlify site and the domain are the owner's steps in
+(M4); the bar was reworked, and the About page added, on 2026-12-06 (M5, M6), ratsnest's
+twenty-three examples, scratchpi's seven among them, became circuits here on ratsnest 0.2.1 (M7), and
+the home page got a search box, filtering the cards by name, on 2026-12-07 (M8). It is not
+deployed yet: the Netlify site and the domain are the owner's steps in
 [`doc/DEPLOY.md`](doc/DEPLOY.md). What is left is in [`doc/ROADMAP.md`](doc/ROADMAP.md).
 
 This section is a summary and stays one. A piece of work's story goes in the Log in
@@ -47,8 +48,10 @@ ADR 0009). `/` and `/circuits/<file>` are English, `/fr` and `/fr/circuits/<file
 is in a typed table per language in `src/language/`. The theme is `rnest-theme` in `localStorage`,
 set on `<html data-theme>`.
 
-**The home page is a heading, a line and the cards** (ADR 0016): each a picture drawn by hand in
-scratchpi's style (ADR 0010), inlined so the theme colours it, and the circuit's name. No tooltip.
+**The home page is a heading, a line, a search box and the cards** (ADR 0016, ADR 0023): the box
+keeps the cards whose name, in the page's language, holds every word typed, and the words in the
+address as `?q=`. Each card is a picture drawn by hand in scratchpi's style (ADR 0010), inlined so
+the theme colours it, and the circuit's name. No tooltip.
 **A circuit's page is its ratsnest page in an iframe filling the window under the bar**, its scroll
 kept across a switch (ADR 0011).
 
@@ -124,9 +127,9 @@ Solid's server build is loaded and the first render fails.
 │   ├── circuits.ts        The circuits, as the macro hands them to the browser
 │   ├── language/          The two languages, their paths and their words (ADR 0008), and the
 │   │                      font's test (ADR 0013)
-│   ├── pages/             The home page, a circuit's page and its frame, the place kept across a
-│   │                      switch (ADR 0011), the About page and its credits (ADR 0022), and an
-│   │                      address that is no page
+│   ├── pages/             The home page and its search (ADR 0023), a circuit's page and its
+│   │                      frame, the place kept across a switch (ADR 0011), the About page and
+│   │                      its credits (ADR 0022), and an address that is no page
 │   ├── styles/            `tokens.css`, the only file with a colour, and its tests (ADR 0004)
 │   └── ui/                The bar, Ernest, the language menu and its flags, the theme and its
 │                          switch, the icons (ADR 0012, ADR 0019 to ADR 0021)
