@@ -157,4 +157,5 @@ ratsnest 0.2.0 refused, so ratsnest released 0.2.1 first and the project moved t
   for any of the board's tokens.
 - **2026-12-07, after M7.** The owner removed Three buttons and an RGB LED, `rgb-buttons`: its file,
   its four pages and its entry in `circuits.json`. Three buttons on the second board keeps the
-  picture the two shared, `thumbnails/rgb-buttons.svg`.
+  picture the two shared, `thumbnails/rgb-buttons.svg`, and takes the name, in all three languages,
+  its file staying `rgb-buttons-second-board`.

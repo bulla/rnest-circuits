@@ -5,7 +5,7 @@
       "circuit": "rgb-buttons-second-board",
       "thumbnail": "thumbnails/rgb-buttons.svg",
       "generated": {
-        "sha1": "e4173e1689b72790b3ec6c5f1a1a3e31a09ad3a7",
+        "sha1": "62c65861dc00327d5a47e82bde31391590285a63",
         "ratsnest": "0.2.1"
       }
     },
