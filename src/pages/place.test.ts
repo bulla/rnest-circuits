@@ -16,14 +16,14 @@ describe("the place kept in a circuit's page (ADR 0011)", () => {
   });
 
   it("is kept for the circuit it was in, and no other", () => {
-    remember("rgb-buttons", 0.4);
-    expect(recall("rgb-buttons")).toBe(0.4);
+    remember("push-button", 0.4);
+    expect(recall("push-button")).toBe(0.4);
     expect(recall("rgb-buttons-second-board")).toBeUndefined();
   });
 
   it("is forgotten once the reader leaves the circuits' pages", () => {
-    remember("rgb-buttons", 0.4);
+    remember("push-button", 0.4);
     forget();
-    expect(recall("rgb-buttons")).toBeUndefined();
+    expect(recall("push-button")).toBeUndefined();
   });
 });

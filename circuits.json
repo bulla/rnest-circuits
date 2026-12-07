@@ -2,14 +2,6 @@
   "orientation": 90,
   "circuits": [
     {
-      "circuit": "rgb-buttons",
-      "thumbnail": "thumbnails/rgb-buttons.svg",
-      "generated": {
-        "sha1": "ad59c0f5670a352a9ef2fabb4215b954bcc19acd",
-        "ratsnest": "0.2.1"
-      }
-    },
-    {
       "circuit": "rgb-buttons-second-board",
       "thumbnail": "thumbnails/rgb-buttons.svg",
       "generated": {

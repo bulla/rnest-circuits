@@ -155,3 +155,6 @@ ratsnest 0.2.0 refused, so ratsnest released 0.2.1 first and the project moved t
   scratchpi's running app, as its Solid components draw them. The home page's test looked for the
   board's green in every picture, which a circuit on batteries has no reason to draw, and now looks
   for any of the board's tokens.
+- **2026-12-07, after M7.** The owner removed Three buttons and an RGB LED, `rgb-buttons`: its file,
+  its four pages and its entry in `circuits.json`. Three buttons on the second board keeps the
+  picture the two shared, `thumbnails/rgb-buttons.svg`.

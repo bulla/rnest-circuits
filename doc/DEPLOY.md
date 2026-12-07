@@ -90,5 +90,5 @@ curl -sSI https://rnest-circuits.netlify.app/ | head -3
 ```
 
 The first names `rnest-circuits.netlify.app` and then Netlify's addresses, the second says `server: Netlify`,
-and the third is a `301` to `rnest.bulla.io`. Then open `https://rnest.bulla.io/fr/circuits/rgb-buttons`
+and the third is a `301` to `rnest.bulla.io`. Then open `https://rnest.bulla.io/fr/circuits/push-button`
 directly: the circuit in French, in its frame, which says the app's fallback and the pages both work.
