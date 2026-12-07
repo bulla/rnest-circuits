@@ -159,3 +159,6 @@ ratsnest 0.2.0 refused, so ratsnest released 0.2.1 first and the project moved t
   its four pages and its entry in `circuits.json`. Three buttons on the second board keeps the
   picture the two shared, `thumbnails/rgb-buttons.svg`, and takes the name, in all three languages,
   its file staying `rgb-buttons-second-board`.
+- **2026-12-07, after M7.** The owner renamed RGB LED, `rgb-led`, to Four buttons and an RGB LED,
+  and Quatre boutons et une LED RVB. Its name now differs from ratsnest's example, so a later copy
+  of the example keeps this one.

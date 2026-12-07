@@ -53,7 +53,7 @@
       "circuit": "rgb-led",
       "thumbnail": "thumbnails/rgb-led.svg",
       "generated": {
-        "sha1": "d8047b37bcfcfe25d184bd0ca9e0bfba2804421c",
+        "sha1": "d05775e6c54101c3be07c3b16025777db9d163f0",
         "ratsnest": "0.2.1"
       }
     },

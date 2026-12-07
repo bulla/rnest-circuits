@@ -1,11 +1,12 @@
-// Copied from ratsnest's examples/rgb-led.ts, as ratsnest 0.2.1 has it. The records named below are ratsnest's.
+// Copied from ratsnest's examples/rgb-led.ts, as ratsnest 0.2.1 has it, and renamed from RGB LED. The
+// records named below are ratsnest's.
 // scratchpi's RGB LED, ported as one of ratsnest's examples (ADR 0014).
 import type { Circuit } from "ratsnest";
 
 export default {
   format: 2,
   setup: { kind: "pico" },
-  name: { en: "RGB LED", fr: "LED RVB" },
+  name: { en: "Four buttons and an RGB LED", fr: "Quatre boutons et une LED RVB" },
   description: {
     en: "Four buttons in a cross, and an RGB LED that can be lit in any colour. It is an addressable LED, with a controller of its own: it takes its colour as data on GP28 and its power from VBUS, and needs no resistor. It goes on a second breadboard above the first.",
     fr: "Quatre boutons en croix, et une LED RVB qu’on peut allumer dans n’importe quelle couleur. C’est une LED adressable, avec son propre contrôleur : elle reçoit sa couleur en données sur GP28 et son alimentation de VBUS, et n’a besoin d’aucune résistance. Elle se branche sur une seconde plaque, au-dessus de la première.",
