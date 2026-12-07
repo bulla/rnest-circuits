@@ -1,6 +1,6 @@
 # ADR 0016: Show a heading, a line and the cards on the home page
 
-**Status:** Accepted · 2026-11-30 · Amended by ADR-0022 (an About page)
+**Status:** Accepted · 2026-11-30 · Amended by ADR-0022 (an About page) and ADR-0023 (a search box)
 
 ## Context
 
