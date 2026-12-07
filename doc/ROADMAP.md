@@ -20,7 +20,8 @@ go. ratsnest learns the latch in its pull request #67 (its ADR 0066), so the cir
 draft, in `circuits/` but not in `circuits.json`, until a release of ratsnest has it.
 
 - [x] `circuits/sr-latch.ts`, a copy of ratsnest's `examples/sr-latch.ts`, checked by ratsnest from
-      that pull request's source
+      that pull request's source, without its credit at the owner's asking: its pages and drawing have
+      no footer, and the About page credits the drawing for the whole site (ADR 0022)
 - [x] `thumbnails/sr-latch.svg`, the two transistors crosswise between SET and RESET
 - [ ] ratsnest's pull request merged and released, then `rnest update` to that release
 - [ ] The circuit listed in `circuits.json` with its thumbnail, after the flasher, and its four pages

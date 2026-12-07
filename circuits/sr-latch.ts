@@ -1,4 +1,5 @@
-// Copied from ratsnest's examples/sr-latch.ts, which comes with the release after ratsnest 0.2.1. The records named below are ratsnest's.
+// Copied from ratsnest's examples/sr-latch.ts, which comes with the release after ratsnest 0.2.1, without
+// its credit: the site's About page credits the drawing. The records named below are ratsnest's.
 // The SR latch (ADR 0038, ADR 0066), after a video the owner brought: two NPN transistors, crosswise,
 // each holding the other off through a resistor, keep one light or the other lit. SET, on the left,
 // lights the green light beside it, and RESET, on the right, the red one. The video's lights are
@@ -14,10 +15,6 @@ export default {
   description: {
     en: "Two NPN transistors, 2N3904s, wired crosswise on three AA batteries, keep one of two LEDs lit: a memory of one bit. Press SET and the green LED lights, and stays lit once it is let go; press RESET and the red one takes over. Each transistor's base is fed from the other's collector through a resistor, so that whichever is on holds the other off.",
     fr: "Deux transistors NPN, des 2N3904, câblés en croix sur trois piles AA, gardent allumée l’une de deux LED : une mémoire d’un bit. Appuyez sur SET et la LED verte s’allume, et reste allumée une fois le bouton lâché ; appuyez sur RESET et la rouge prend le relais. La base de chaque transistor est alimentée par le collecteur de l’autre à travers une résistance, si bien que celui qui conduit bloque l’autre.",
-  },
-  credit: {
-    en: "This drawing comes from the one ratsnest makes of the Pico 2 W, adapting the Raspberry Pi Pico 2 W pinout, © Raspberry Pi Ltd, under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), and is shared under the same licence. Set in Nunito, under the SIL Open Font License 1.1.",
-    fr: "Ce dessin vient de celui que ratsnest fait du Pico 2 W, en adaptant le brochage du Raspberry Pi Pico 2 W, © Raspberry Pi Ltd, sous licence CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), et il est partagé sous la même licence. Composé en Nunito, sous la licence SIL Open Font 1.1.",
   },
   leds: [
     { id: "green", name: { en: "green LED", fr: "LED verte" }, colour: "green" },
