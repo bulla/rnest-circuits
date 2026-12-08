@@ -17,7 +17,8 @@ the frame (M1), `circuits.json` and the tracked pages (M2), the home page (M3) a
 twenty-three examples, scratchpi's seven among them, became circuits here on ratsnest 0.2.1 (M7), and
 the home page got a search box, filtering the cards by name, on 2026-12-07 (M8), and the owner's
 three circuits from a video, the SR latch, the flasher with a buzzer and the two joined on a
-full-size breadboard, came on 2026-12-08, on ratsnest 0.2.2 (M9 to M11). It is not deployed yet: the
+full-size breadboard, came on 2026-12-08, on ratsnest 0.2.2 (M9 to M11), and ratsnest's two
+circuits on a Raspberry Pi Zero 2 W the same day, on 0.2.3 (M12). It is not deployed yet: the
 Netlify site and the domain are the owner's steps in [`doc/DEPLOY.md`](doc/DEPLOY.md). What is left
 is in [`doc/ROADMAP.md`](doc/ROADMAP.md).
 

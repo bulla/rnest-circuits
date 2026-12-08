@@ -6,9 +6,10 @@ for breadboards, and **Rnest**, the site that shows them at
 English or French, dark or light.
 
 Each circuit is one declarative file in [`circuits/`](circuits/), and ratsnest turns it into one
-self-contained page showing how to build it on a breadboard with a Raspberry Pi Pico 2 W, step by
-step: the drawing, the steps, the parts list and a MicroPython script to test it with. The builder,
-its documentation and the circuit format live in [bulla/ratsnest](https://github.com/bulla/ratsnest).
+self-contained page showing how to build it on a breadboard, step by step: the drawing, the steps,
+the parts list and, for a circuit on a Raspberry Pi Pico 2 W or Zero 2 W, a Python script to test it
+with. The builder, its documentation and the circuit format live in
+[bulla/ratsnest](https://github.com/bulla/ratsnest).
 
 ## The circuits
 
@@ -27,6 +28,9 @@ its documentation and the circuit format live in [bulla/ratsnest](https://github
 | [`transistor-switch.ts`](circuits/transistor-switch.ts)               | A red LED that a pin switches through an NPN transistor.                                                                                |
 | [`high-side-switch.ts`](circuits/high-side-switch.ts)                 | A red LED that a pin switches on the high side, through a PNP transistor.                                                               |
 | [`capacitor-tester.ts`](circuits/capacitor-tester.ts)                 | Two transistors crosswise on two AA batteries, flashing two LEDs in turn, and testing a capacitor.                                      |
+| [`sr-latch.ts`](circuits/sr-latch.ts)                                 | Two NPN transistors on three AA batteries keeping one of two LEDs lit, SET and RESET switching which.                                   |
+| [`flasher-with-a-buzzer.ts`](circuits/flasher-with-a-buzzer.ts)       | Two NPN transistors flashing two blue LEDs in turn, and an active buzzer beeping with the left one.                                     |
+| [`latch-and-flasher.ts`](circuits/latch-and-flasher.ts)               | The two side by side on a full-size breadboard, joined by a Schottky diode, the latch stopping the flasher.                             |
 | [`two-buttons-three-lights.ts`](circuits/two-buttons-three-lights.ts) | Two buttons and three LEDs on batteries, two diodes keeping each button from lighting the other's LED.                                  |
 | [`capacitor-timer.ts`](circuits/capacitor-timer.ts)                   | A ceramic capacitor that one pin charges and another times.                                                                             |
 | [`one-light-or-the-other.ts`](circuits/one-light-or-the-other.ts)     | A slide switch that lights one LED or the other, on batteries.                                                                          |
@@ -38,8 +42,10 @@ its documentation and the circuit format live in [bulla/ratsnest](https://github
 | [`thermometer.ts`](circuits/thermometer.ts)                           | A DHT20 temperature and humidity sensor on I2C.                                                                                         |
 | [`light-sensor.ts`](circuits/light-sensor.ts)                         | A light-dependent resistor read on an analogue pin.                                                                                     |
 | [`phototransistor-sensor.ts`](circuits/phototransistor-sensor.ts)     | A phototransistor read on an analogue pin.                                                                                              |
+| [`zero-push-button.ts`](circuits/zero-push-button.ts)                 | A red LED and a push button with its pull-down resistor, on a Raspberry Pi Zero 2 W below the board.                                    |
+| [`zero-motion-light.ts`](circuits/zero-motion-light.ts)               | A PIR motion sensor above the board and an LED lit when it sees someone move, on a Raspberry Pi Zero 2 W below it.                      |
 
-The first two are the owner's own, written in English, French and Russian. The other twenty-three
+The first two are the owner's own, written in English, French and Russian. The other twenty-seven
 are copies of [ratsnest's examples](https://github.com/bulla/ratsnest/tree/develop/examples), each
 first line saying which, scratchpi's seven circuits among them, in English and French. The site
 shows English and French.

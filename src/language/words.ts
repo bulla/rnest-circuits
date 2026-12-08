@@ -103,7 +103,7 @@ const en: Words = {
     credits: {
       drawing: {
         title: "The drawing of the Pico and the breadboard",
-        text: "Every wiring page draws the Raspberry Pi Pico 2 W and the breadboard as an adaptation of the Pico 2 W pinout, Figure 2 of the Raspberry Pi Pico 2 W Datasheet, © Raspberry Pi Ltd, under CC BY-SA 4.0. The wiring pages are shared under the same licence. Changes were made: the board is redrawn from the datasheet's dimensions, with fewer labels, colours that read well, and no logo.",
+        text: "Every wiring page draws the Raspberry Pi Pico 2 W and the breadboard as an adaptation of the Pico 2 W pinout, Figure 2 of the Raspberry Pi Pico 2 W Datasheet, © Raspberry Pi Ltd, under CC BY-SA 4.0. The wiring pages are shared under the same licence. Changes were made: the board is redrawn from the datasheet's dimensions, with fewer labels, colours that read well, and no logo. A circuit on a Raspberry Pi Zero 2 W has its Zero drawn by ratsnest itself, from the dimensions in Raspberry Pi's mechanical drawing of the board, nothing traced or copied from it, under the same licence.",
       },
       ernest: {
         title: "Ernest's photo",
@@ -129,7 +129,7 @@ const en: Words = {
     source: "Source",
     licence: "Licence",
     trademarks:
-      "Raspberry Pi and Raspberry Pi Pico are trademarks of Raspberry Pi Ltd. Rnest is not affiliated with, endorsed by, or sponsored by Raspberry Pi Ltd.",
+      "Raspberry Pi, Raspberry Pi Pico and Raspberry Pi Zero are trademarks of Raspberry Pi Ltd. Rnest is not affiliated with, endorsed by, or sponsored by Raspberry Pi Ltd.",
   },
 };
 
@@ -168,7 +168,7 @@ const fr: Words = {
     credits: {
       drawing: {
         title: "Le dessin du Pico et de la plaque d’essai",
-        text: "Chaque page de câblage dessine le Raspberry Pi Pico 2 W et la plaque d’essai d’après le brochage du Pico 2 W, figure 2 de la fiche technique du Raspberry Pi Pico 2 W, © Raspberry Pi Ltd, sous licence CC BY-SA 4.0. Les pages de câblage sont partagées sous la même licence. Des modifications ont été faites : la carte est redessinée d’après les cotes de la fiche technique, avec moins d’étiquettes, des couleurs plus lisibles, et sans logo.",
+        text: "Chaque page de câblage dessine le Raspberry Pi Pico 2 W et la plaque d’essai d’après le brochage du Pico 2 W, figure 2 de la fiche technique du Raspberry Pi Pico 2 W, © Raspberry Pi Ltd, sous licence CC BY-SA 4.0. Les pages de câblage sont partagées sous la même licence. Des modifications ont été faites : la carte est redessinée d’après les cotes de la fiche technique, avec moins d’étiquettes, des couleurs plus lisibles, et sans logo. Un circuit sur un Raspberry Pi Zero 2 W a son Zero dessiné par ratsnest lui-même, d’après les cotes du dessin mécanique de la carte publié par Raspberry Pi, sans rien en calquer ni en copier, sous la même licence.",
       },
       ernest: {
         title: "La photo d’Ernest",
@@ -194,7 +194,7 @@ const fr: Words = {
     source: "Source",
     licence: "Licence",
     trademarks:
-      "Raspberry Pi et Raspberry Pi Pico sont des marques de Raspberry Pi Ltd. Rnest n’est ni affilié à Raspberry Pi Ltd, ni approuvé ou parrainé par elle.",
+      "Raspberry Pi, Raspberry Pi Pico et Raspberry Pi Zero sont des marques de Raspberry Pi Ltd. Rnest n’est ni affilié à Raspberry Pi Ltd, ni approuvé ou parrainé par elle.",
   },
 };
 
