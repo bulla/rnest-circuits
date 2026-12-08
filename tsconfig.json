@@ -24,5 +24,6 @@
       "ratsnest": ["./.ratsnest/ratsnest.d.ts"]
     }
   },
-  "include": ["circuits", "src", "scripts"]
+  "include": ["circuits", "src", "scripts"],
+  "exclude": ["circuits/flasher-with-a-buzzer.ts"]
 }

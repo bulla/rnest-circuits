@@ -29,6 +29,24 @@ draft, in `circuits/` but not in `circuits.json`, until a release of ratsnest ha
 - [ ] The rest of the video's circuits, one at a time, each in ratsnest first if it needs a part or
       a use ratsnest does not know
 
+### M10: the flasher with a buzzer
+
+The second circuit from the owner's photograph: two 2N3904s, crosswise, flashing two blue LEDs in
+turn, each held off by a capacitor from the other's collector, and an active buzzer beeping each time
+the left one lights. ratsnest learns a buzzer on a supply in its pull request #68 (its ADR 0068), so
+the circuit waits here as a draft, as the SR latch does.
+
+- [x] `circuits/flasher-with-a-buzzer.ts`, a copy of ratsnest's `examples/flasher-with-a-buzzer.ts`,
+      checked by ratsnest from that pull request's source, without its credit
+- [x] `thumbnails/flasher-with-a-buzzer.svg`, the flasher's two blue LEDs, its two capacitors
+      crosswise, and the buzzer beside the left LED
+- [x] The draft left out of the type check, in `tsconfig.json`'s `exclude`: 0.2.1's `Circuit` type
+      in `.ratsnest/` has no buzzer on a supply, so the build would fail on it
+- [ ] ratsnest's pull request merged and released, then `rnest update` to that release, and the
+      draft taken out of `exclude`
+- [ ] The circuit listed in `circuits.json` with its thumbnail, after the SR latch, and its four
+      pages made by `bun run pages`
+
 ## Open points
 
 - **The domain**: the Netlify site exists, as `rnest-circuits` (ADR 0018); `rnest.bulla.io` in
@@ -39,7 +57,9 @@ draft, in `circuits/` but not in `circuits.json`, until a release of ratsnest ha
 
 - **Sections on the home page**, past about thirty circuits (ADR 0016): there are twenty-four
 - **ratsnest's examples kept in step**: the twenty-two in `circuits/` are copies, as 0.2.1 has
-  them, and the SR latch as ratsnest's pull request #67 has it, and a change to one in ratsnest, or a new one, reaches the site only when copied again
+  them, the SR latch as ratsnest's pull request #67 has it, and the flasher with a buzzer as its pull
+  request #68 has it, and a change to one in ratsnest, or a new one, reaches the site only when
+  copied again
 - **Russian**, a third language (ADR 0008)
 - **An orientation per circuit**, if one comes to look better turned (ADR 0007)
 - **A router of the site's own**, by a record, if the bundle's weight matters: `@solidjs/router`
