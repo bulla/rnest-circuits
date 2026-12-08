@@ -10,7 +10,9 @@ it.
 Every page in [`pages/`](pages/) is made by [ratsnest](https://github.com/bulla/ratsnest) from a
 circuit here, and its drawing of the Pico and the breadboard is an **adaptation of the Raspberry Pi
 Pico 2 W pinout**, Figure 2 of the _Raspberry Pi Pico 2 W Datasheet_, © Raspberry Pi Ltd. ratsnest's
-own `ATTRIBUTION.md` says what was changed.
+own `ATTRIBUTION.md` says what was changed. On a circuit's page with a Raspberry Pi Zero 2 W, the Zero is ratsnest's own drawing,
+from the dimensions in Raspberry Pi's mechanical drawing of the board, nothing traced or copied from
+it, under the same licence.
 
 - **Licence:** [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
   (CC BY-SA 4.0)

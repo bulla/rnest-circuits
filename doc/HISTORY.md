@@ -166,6 +166,21 @@ it again. ratsnest learned the full-size breadboard in its pull request #69 (its
 - [x] The circuit listed in `circuits.json` with its thumbnail, after the flasher with a buzzer, and
       its four pages made by `bun run pages`
 
+### M12: On a Zero
+
+ratsnest's two circuits on a Raspberry Pi Zero 2 W, which ratsnest learned in its pull requests #73
+and #74 (its ADR 0071 to ADR 0077): the Zero below the breadboard, joined to it by jumpers, and each
+page's script run over SSH with `gpiozero`.
+
+- [x] `circuits/zero-push-button.ts` and `circuits/zero-motion-light.ts`, copies of ratsnest's
+      examples, keeping their credit, which says what the Zero is drawn from
+- [x] `thumbnails/zero-push-button.svg` and `thumbnails/zero-motion-light.svg`, each with the Zero
+      below its breadboard
+- [x] Both listed last in `circuits.json`, the button first, and their pages made by `bun run pages`
+- [x] The Zero named in the About page's drawing credit and its trademark line, and in
+      `ATTRIBUTION.md`
+- [x] The README's table brought up to the twenty-nine circuits, M9 to M11's three included
+
 ## Log
 
 - **2026-11-30, M0.** `rnest-circuits` was a circuits project with two circuits. The owner asked
@@ -235,3 +250,8 @@ it again. ratsnest learned the full-size breadboard in its pull request #69 (its
   ADR 0067), and the rest unchanged. The tag waited for the owner, since a session cannot push one,
   so the pages were made by a 0.2.2 executable built from the release commit, the commit the
   released executables are built from.
+- **2026-12-08, M12.** The owner asked for both of ratsnest's Zero circuits, the button first. They
+  needed ratsnest 0.2.3, released as additions, but its tag waited for the owner as 0.2.2's had, so
+  the pages were made by a 0.2.3 executable built from the release commit, which
+  `rnest update --from` also put in place of the installed one. Every page 0.2.2 had made came out the same, byte
+  for byte. The README's table had not followed M9 to M11, and now lists all twenty-nine.

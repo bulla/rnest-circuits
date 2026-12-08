@@ -20,9 +20,9 @@ The site is built; what it waits on is under Open points.
 
 ## Backlog
 
-- **Sections on the home page**, past about thirty circuits (ADR 0016): there are twenty-seven
-- **ratsnest's examples kept in step**: the twenty-five in `circuits/` are copies, as 0.2.2 has
-  them, and a change to one in ratsnest, or a new one, reaches the site only when copied again
+- **Sections on the home page**, past about thirty circuits (ADR 0016): there are twenty-nine
+- **ratsnest's examples kept in step**: the twenty-seven in `circuits/` are copies, as 0.2.2 or
+  0.2.3 has them, and a change to one in ratsnest, or a new one, reaches the site only when copied again
 - **The rest of the owner's video**, "fun with transistors", if it has more circuits: one at a time,
   each in ratsnest first if it needs a part or a use ratsnest does not know
 - **Russian**, a third language (ADR 0008)
@@ -55,3 +55,5 @@ One line per milestone. Its checklist and the paragraph that summed it up are in
   active buzzer beeping with the left one
 - **M11: Latch and flasher**, 2026-12-08: the two joined by a Schottky diode on a full-size
   breadboard, RESET stopping the flasher and SET starting it again
+- **M12: On a Zero**, 2026-12-08: the push button and the motion light on a Raspberry Pi Zero 2 W
+  below the board, tested over SSH, on ratsnest 0.2.3
