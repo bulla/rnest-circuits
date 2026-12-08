@@ -47,6 +47,26 @@ the circuit waits here as a draft, as the SR latch does.
 - [ ] The circuit listed in `circuits.json` with its thumbnail, after the SR latch, and its four
       pages made by `bun run pages`
 
+### M11: the SR latch and the flasher, joined
+
+The photograph's whole circuit: the SR latch on the left half of a full-size breadboard and the
+flasher with a buzzer on the right, joined by a Schottky diode from the flasher's left base to the
+collector under the latch's red LED. RESET stops the flasher and silences its buzzer, and SET starts
+it again. ratsnest learns the full-size breadboard in its pull request #69 (its ADR 0069), and the
+diode between the two, a 1N5819, in its pull request #70 (its ADR 0070), so the circuit waits here as
+a draft, after the flasher's.
+
+- [x] `circuits/latch-and-flasher.ts`, a copy of ratsnest's `examples/latch-and-flasher.ts`, checked
+      by ratsnest from that pull request's source, without its credit
+- [x] `thumbnails/latch-and-flasher.svg`, the latch on the left, the flasher and its buzzer on the
+      right, and the diode between them, its band towards the latch
+- [x] The draft left out of the type check, in `tsconfig.json`'s `exclude`: 0.2.1's `Circuit` type
+      has no full-size breadboard and no 1N5819
+- [ ] ratsnest's pull requests merged and released, then `rnest update` to that release, and the
+      draft taken out of `exclude`
+- [ ] The circuit listed in `circuits.json` with its thumbnail, after the flasher with a buzzer, and
+      its four pages made by `bun run pages`
+
 ## Open points
 
 - **The domain**: the Netlify site exists, as `rnest-circuits` (ADR 0018); `rnest.bulla.io` in
@@ -57,9 +77,9 @@ the circuit waits here as a draft, as the SR latch does.
 
 - **Sections on the home page**, past about thirty circuits (ADR 0016): there are twenty-four
 - **ratsnest's examples kept in step**: the twenty-two in `circuits/` are copies, as 0.2.1 has
-  them, the SR latch as ratsnest's pull request #67 has it, and the flasher with a buzzer as its pull
-  request #68 has it, and a change to one in ratsnest, or a new one, reaches the site only when
-  copied again
+  them, the SR latch as ratsnest's pull request #67 has it, the flasher with a buzzer as its pull
+  request #68 has it, and the latch and the flasher joined as its pull request #70 has them, and a
+  change to one in ratsnest, or a new one, reaches the site only when copied again
 - **Russian**, a third language (ADR 0008)
 - **An orientation per circuit**, if one comes to look better turned (ADR 0007)
 - **A router of the site's own**, by a record, if the bundle's weight matters: `@solidjs/router`
