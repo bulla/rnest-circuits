@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <!-- The SR latch and the flasher with a buzzer, joined, on three AA cells: on the left, two NPN transistors crosswise through resistors keep the green or the red LED lit; on the right, two crosswise through capacitors flash two blue LEDs, the buzzer beside the left one; between them, the Schottky diode from the flasher's left base to the collector under the red LED, its band towards the latch. Only tokens (ADR 0010). -->
+  <g data-supply="battery">
+    <rect x="0" y="0" width="160" height="16" rx="3" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="10" y="3" width="40" height="10" rx="4" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="50" y="5.5" width="4" height="5" rx="1" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1"/>
+    <rect x="58" y="3" width="40" height="10" rx="4" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="98" y="5.5" width="4" height="5" rx="1" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1"/>
+    <rect x="106" y="3" width="40" height="10" rx="4" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="146" y="5.5" width="4" height="5" rx="1" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1"/>
+  </g>
+  <g fill="none" stroke="var(--color-line)" stroke-width="2.5" stroke-linecap="round">
+    <path d="M6 108 H154"/>
+    <path d="M14 16 V22"/>
+    <path d="M14 40 V79"/>
+    <path d="M14 91 V108"/>
+    <path d="M60 16 V22"/>
+    <path d="M60 40 V79"/>
+    <path d="M60 91 V108"/>
+    <path d="M14 48 H28"/>
+    <path d="M40 48 H44 V86 H51"/>
+    <path d="M60 60 H58"/>
+    <path d="M46 60 H30 V86 H23"/>
+    <path d="M60 72 H63"/>
+    <path d="M73 72 H76"/>
+    <path d="M76 16 V24"/>
+    <path d="M76 38 V86 H99"/>
+    <path d="M130 16 V24"/>
+    <path d="M130 38 V86 H141"/>
+    <path d="M108 16 V22"/>
+    <path d="M108 40 V79"/>
+    <path d="M108 91 V108"/>
+    <path d="M150 16 V22"/>
+    <path d="M150 40 V79"/>
+    <path d="M150 91 V108"/>
+    <path d="M108 52 H112"/>
+    <path d="M124 52 H130"/>
+    <path d="M150 66 H128"/>
+    <path d="M112 66 H76"/>
+    <path d="M90 16 V25.5"/>
+    <path d="M90 38.5 V44 H108"/>
+  </g>
+  <g data-light="green">
+    <path d="M7 36 V29 a7 7 0 0 1 14 0 v7 z" fill="var(--color-led-green)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="5.5" y="36" width="17" height="4" rx="1.5" fill="var(--color-led-green)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-transistor="">
+    <path d="M5 88 a9 9 0 0 1 18 0 v3 h-18 z" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M8.5 87 h11" stroke="var(--color-board-metal)" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g data-light="red">
+    <path d="M53 36 V29 a7 7 0 0 1 14 0 v7 z" fill="var(--color-led-red)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="51.5" y="36" width="17" height="4" rx="1.5" fill="var(--color-led-red)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-transistor="">
+    <path d="M51 88 a9 9 0 0 1 18 0 v3 h-18 z" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M54.5 87 h11" stroke="var(--color-board-metal)" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g data-resistor="">
+    <rect x="28" y="44.5" width="12" height="7" rx="2.5" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <g stroke="var(--color-line)" stroke-width="1.5">
+      <path d="M32 44.5 v7"/>
+      <path d="M36 44.5 v7"/>
+    </g>
+  </g>
+  <g data-resistor="">
+    <rect x="46" y="56.5" width="12" height="7" rx="2.5" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <g stroke="var(--color-line)" stroke-width="1.5">
+      <path d="M50 56.5 v7"/>
+      <path d="M54 56.5 v7"/>
+    </g>
+  </g>
+  <g data-diode="schottky">
+    <rect x="63" y="68.5" width="10" height="7" rx="2" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="64.5" y="70" width="2.5" height="4" fill="var(--color-board-metal)"/>
+  </g>
+  <g data-buzzer="buzzer">
+    <circle cx="90" cy="32" r="6.5" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <circle cx="90" cy="32" r="2.5" fill="var(--color-board-metal)" stroke="var(--color-line)" stroke-width="1"/>
+  </g>
+  <g data-resistor="">
+    <rect x="71" y="24" width="10" height="14" rx="3" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <g stroke="var(--color-line)" stroke-width="1.5">
+      <path d="M71 28 h10"/>
+      <path d="M71 31 h10"/>
+      <path d="M71 34 h10"/>
+    </g>
+  </g>
+  <g data-resistor="">
+    <rect x="125" y="24" width="10" height="14" rx="3" fill="var(--color-board-pad)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <g stroke="var(--color-line)" stroke-width="1.5">
+      <path d="M125 28 h10"/>
+      <path d="M125 31 h10"/>
+      <path d="M125 34 h10"/>
+    </g>
+  </g>
+  <g data-light="blue">
+    <path d="M101 36 V29 a7 7 0 0 1 14 0 v7 z" fill="var(--color-led-blue)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="99.5" y="36" width="17" height="4" rx="1.5" fill="var(--color-led-blue)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-transistor="">
+    <path d="M99 88 a9 9 0 0 1 18 0 v3 h-18 z" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M102.5 87 h11" stroke="var(--color-board-metal)" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g data-light="blue">
+    <path d="M143 36 V29 a7 7 0 0 1 14 0 v7 z" fill="var(--color-led-blue)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="141.5" y="36" width="17" height="4" rx="1.5" fill="var(--color-led-blue)" stroke="var(--color-line)" stroke-width="1.5"/>
+  </g>
+  <g data-transistor="">
+    <path d="M141 88 a9 9 0 0 1 18 0 v3 h-18 z" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M144.5 87 h11" stroke="var(--color-board-metal)" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g data-capacitor="electrolytic">
+    <rect x="112" y="48" width="12" height="8" rx="2.5" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="118" y="49.5" width="3.5" height="5" fill="var(--color-board-metal)"/>
+  </g>
+  <g data-capacitor="electrolytic">
+    <rect x="112" y="60" width="16" height="12" rx="2.5" fill="var(--color-board-chip)" stroke="var(--color-line)" stroke-width="1.5"/>
+    <rect x="114.5" y="61.5" width="3.5" height="9" fill="var(--color-board-metal)"/>
+  </g>
+</svg>

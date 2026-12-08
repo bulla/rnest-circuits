@@ -25,5 +25,5 @@
     }
   },
   "include": ["circuits", "src", "scripts"],
-  "exclude": ["circuits/flasher-with-a-buzzer.ts"]
+  "exclude": ["circuits/flasher-with-a-buzzer.ts", "circuits/latch-and-flasher.ts"]
 }
