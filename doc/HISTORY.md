@@ -119,6 +119,53 @@ line says when no name holds them.
 - [x] The search, `src/pages/search.ts`, and its tests
 - [x] The box on the home page, Phosphor's magnifying glass, and its words in both languages
 
+### M9: SR latch
+
+The first circuit from the owner's video, "fun with transistors": two 2N3904s, crosswise, on three
+AA batteries, SET lighting a green LED and RESET a red one, each staying lit once its button is let
+go. ratsnest learned the latch in its pull request #67 (its ADR 0066), so the circuit waited as a
+draft, in `circuits/` but not in `circuits.json`, until ratsnest 0.2.2 had it.
+
+- [x] `circuits/sr-latch.ts`, a copy of ratsnest's `examples/sr-latch.ts`, without its credit at the
+      owner's asking: its pages and drawing have no footer, and the About page credits the drawing for
+      the whole site (ADR 0022)
+- [x] `thumbnails/sr-latch.svg`, the two transistors crosswise between SET and RESET
+- [x] ratsnest 0.2.2, with the latch, and `rnest update` to it
+- [x] The circuit listed in `circuits.json` with its thumbnail, after the capacitor tester, ratsnest's
+      flasher, and its four pages made by `bun run pages`
+
+### M10: Flasher with a buzzer
+
+The second circuit from the owner's photograph: two 2N3904s, crosswise, flashing two blue LEDs in
+turn, each held off by a capacitor from the other's collector, and an active buzzer beeping each time
+the left one lights. ratsnest learned a buzzer on a supply in its pull request #68 (its ADR 0068).
+
+- [x] `circuits/flasher-with-a-buzzer.ts`, a copy of ratsnest's `examples/flasher-with-a-buzzer.ts`,
+      without its credit
+- [x] `thumbnails/flasher-with-a-buzzer.svg`, the flasher's two blue LEDs, its two capacitors
+      crosswise, and the buzzer beside the left LED
+- [x] The draft left out of the type check while 0.2.1's `Circuit` type had no buzzer on a supply,
+      and taken back in with 0.2.2
+- [x] The circuit listed in `circuits.json` with its thumbnail, after the SR latch, and its four pages
+      made by `bun run pages`
+
+### M11: Latch and flasher
+
+The photograph's whole circuit: the SR latch on the left half of a full-size breadboard and the
+flasher with a buzzer on the right, joined by a Schottky diode from the flasher's left base to the
+collector under the latch's red LED. RESET stops the flasher and silences its buzzer, and SET starts
+it again. ratsnest learned the full-size breadboard in its pull request #69 (its ADR 0069), and the
+1N5819 between the two halves in its pull request #70 (its ADR 0070).
+
+- [x] `circuits/latch-and-flasher.ts`, a copy of ratsnest's `examples/latch-and-flasher.ts`, without
+      its credit
+- [x] `thumbnails/latch-and-flasher.svg`, the latch on the left, the flasher and its buzzer on the
+      right, and the diode between them, its band towards the latch
+- [x] The draft left out of the type check while 0.2.1's `Circuit` type had no full-size breadboard
+      and no 1N5819, and taken back in with 0.2.2
+- [x] The circuit listed in `circuits.json` with its thumbnail, after the flasher with a buzzer, and
+      its four pages made by `bun run pages`
+
 ## Log
 
 - **2026-11-30, M0.** `rnest-circuits` was a circuits project with two circuits. The owner asked
@@ -177,3 +224,14 @@ line says when no name holds them.
   ruled out search, so ADR 0023 amends it. The words go into the address through the router's
   `useSearchParams`, replacing the entry with the scroll left alone, and in Chromium the box kept
   its focus through every keystroke, and back from a circuit's page found the same words and cards.
+- **2026-12-08, M9 to M11.** The owner brought a video of transistor circuits, then a photograph of
+  its follow-up: the latch stopping a flasher that beeps. Each needed ratsnest first, in four pull
+  requests (#67 to #70), so the three circuits waited here as drafts, the last two left out of the
+  type check, since Netlify's build type-checks them and 0.2.1's `Circuit` type had neither a buzzer
+  on a supply nor a full-size breadboard. ratsnest released them in 0.2.2, which the release rule
+  computed as additions. `rnest update` moved the project, and `bun run pages` made every page again,
+  a page being only as fresh as the ratsnest that made it: the five circuits on batteries came out
+  with their labels running to the nearer end of the board, as 0.2.2 draws them (ratsnest's
+  ADR 0067), and the rest unchanged. The tag waited for the owner, since a session cannot push one,
+  so the pages were made by a 0.2.2 executable built from the release commit, the commit the
+  released executables are built from.
