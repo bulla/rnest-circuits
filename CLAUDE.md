@@ -18,9 +18,10 @@ twenty-three examples, scratchpi's seven among them, became circuits here on rat
 the home page got a search box, filtering the cards by name, on 2026-12-07 (M8), and the owner's
 three circuits from a video, the SR latch, the flasher with a buzzer and the two joined on a
 full-size breadboard, came on 2026-12-08, on ratsnest 0.2.2 (M9 to M11), and ratsnest's two
-circuits on a Raspberry Pi Zero 2 W the same day, on 0.2.3 (M12). It is not deployed yet: the
-Netlify site and the domain are the owner's steps in [`doc/DEPLOY.md`](doc/DEPLOY.md). What is left
-is in [`doc/ROADMAP.md`](doc/ROADMAP.md).
+circuits on a Raspberry Pi Zero 2 W the same day, on 0.2.3 (M12), and each card named the board
+its circuit starts from on 2026-12-09 (M13). It is not deployed yet: the Netlify site and the domain
+are the owner's steps in [`doc/DEPLOY.md`](doc/DEPLOY.md). What is left is in
+[`doc/ROADMAP.md`](doc/ROADMAP.md).
 
 This section is a summary and stays one. A piece of work's story goes in the Log in
 [`doc/HISTORY.md`](doc/HISTORY.md), its open items in the roadmap, and its reasons in a record.
@@ -54,7 +55,8 @@ set on `<html data-theme>`.
 **The home page is a heading, a line, a search box and the cards** (ADR 0016, ADR 0023): the box
 keeps the cards whose name, in the page's language, holds every word typed, and the words in the
 address as `?q=`. Each card is a picture drawn by hand in scratchpi's style (ADR 0010), inlined so
-the theme colours it, and the circuit's name. No tooltip.
+the theme colours it, the circuit's name, and under it the board it starts from (ADR 0024). No
+tooltip.
 **A circuit's page is its ratsnest page in an iframe filling the window under the bar**, its scroll
 kept across a switch (ADR 0011).
 

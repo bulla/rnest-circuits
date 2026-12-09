@@ -1,3 +1,4 @@
+import type { Board } from "../../scripts/site";
 import type { Language } from "./language";
 
 /** The credits the About page gives, in its order (ADR 0022). */
@@ -45,6 +46,15 @@ export interface Words {
     searchHint: string;
     /** The line when no circuit's name holds the words typed. */
     noMatch: string;
+    /** The board a circuit starts from, under its name on its card (ADR 0024). */
+    board: {
+      pico: string;
+      zero: string;
+      /** Batteries, or a Li-Po cell: every supply but 5 V, by its voltage. */
+      battery: (volts: number) => string;
+      /** A USB charger into a breakout board, at 5 V. */
+      usb: (volts: number) => string;
+    };
   };
   circuit: {
     /** The frame's name, to a screen reader. */
@@ -86,6 +96,12 @@ const en: Words = {
     search: "Search the circuits by name",
     searchHint: "Search by name",
     noMatch: "No circuit has those words in its name.",
+    board: {
+      pico: "Pico 2 W",
+      zero: "Zero 2 W",
+      battery: (volts) => `Battery supply, ${volts}\u00a0V`,
+      usb: (volts) => `USB supply, ${volts}\u00a0V`,
+    },
   },
   circuit: {
     frame: (name) => `How to build ${name}`,
@@ -151,6 +167,12 @@ const fr: Words = {
     search: "Chercher un circuit par son nom",
     searchHint: "Chercher par nom",
     noMatch: "Aucun circuit n’a ces mots dans son nom.",
+    board: {
+      pico: "Pico 2 W",
+      zero: "Zero 2 W",
+      battery: (volts) => `Batterie, ${String(volts).replace(".", ",")}\u00a0V`,
+      usb: (volts) => `Alimentation USB, ${String(volts).replace(".", ",")}\u00a0V`,
+    },
   },
   circuit: {
     frame: (name) => `Comment monter ${name}`,
@@ -202,4 +224,11 @@ export const WORDS: Record<Language, Words> = { en, fr };
 
 export function wordsOf(language: Language): Words {
   return WORDS[language];
+}
+
+/** The board a circuit starts from, as its card says it in a language (ADR 0024). */
+export function sayBoard(language: Language, board: Board): string {
+  const words = WORDS[language].home.board;
+  if (board.kind !== "supply") return words[board.kind];
+  return board.volts === 5 ? words.usb(board.volts) : words.battery(board.volts);
 }

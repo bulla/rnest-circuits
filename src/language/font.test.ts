@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { create } from "fontkit";
 import { SITE } from "../circuits";
-import { WORDS } from "./words";
+import { sayBoard, WORDS } from "./words";
 
 /**
  * Every character the site writes is in the Nunito it carries (ADR 0013). A browser draws one the
@@ -19,7 +19,10 @@ function written(): string {
     else if (value && typeof value === "object") Object.values(value).forEach(walk);
   };
   walk(WORDS);
-  for (const circuit of SITE.circuits) out.push(circuit.name.en, circuit.name.fr);
+  for (const circuit of SITE.circuits) {
+    out.push(circuit.name.en, circuit.name.fr);
+    out.push(sayBoard("en", circuit.board), sayBoard("fr", circuit.board));
+  }
   return out.join("");
 }
 

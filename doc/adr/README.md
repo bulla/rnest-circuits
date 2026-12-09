@@ -92,3 +92,4 @@ What this makes easy, what it makes hard, and what it rules out.
 | [0021](0021-show-the-theme-in-force-on-its-switch.md)                              | Show the theme in force on its switch                                |
 | [0022](0022-add-an-about-page-with-ernests-story-and-the-credits.md)               | Add an About page, with Ernest's story and the credits               |
 | [0023](0023-filter-the-cards-by-name-from-a-search-box.md)                         | Filter the cards by name from a search box                           |
+| [0024](0024-name-the-board-a-circuit-starts-from-under-its-name.md)                | Name the board a circuit starts from under its name                  |

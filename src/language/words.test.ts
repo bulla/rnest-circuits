@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { WORDS, type Words } from "./words";
+import { sayBoard, WORDS, type Words } from "./words";
 
 /** Every string a table holds, a function called with a sample name. */
 function strings(words: Words): string[] {
@@ -25,6 +25,8 @@ const SAME_IN_BOTH = new Set([
   "ratsnest",
   "Nunito",
   "Phosphor Icons",
+  "Pico 2 W",
+  "Zero 2 W",
 ]);
 
 describe("the words (ADR 0008)", () => {
@@ -46,5 +48,19 @@ describe("the words (ADR 0008)", () => {
     for (const word of strings(WORDS.fr)) {
       expect(word).not.toMatch(/[   ][:;?!]/);
     }
+  });
+});
+
+describe("the board on a card (ADR 0024)", () => {
+  it("names a Pico and a Zero the same in both languages", () => {
+    expect(sayBoard("en", { kind: "pico" })).toBe("Pico 2 W");
+    expect(sayBoard("fr", { kind: "zero" })).toBe("Zero 2 W");
+  });
+
+  it("says a supply by what it is and its voltage, as each language writes a number", () => {
+    expect(sayBoard("en", { kind: "supply", volts: 4.5 })).toBe("Battery supply, 4.5\u00a0V");
+    expect(sayBoard("fr", { kind: "supply", volts: 4.5 })).toBe("Batterie, 4,5\u00a0V");
+    expect(sayBoard("en", { kind: "supply", volts: 5 })).toBe("USB supply, 5\u00a0V");
+    expect(sayBoard("fr", { kind: "supply", volts: 3.7 })).toBe("Batterie, 3,7\u00a0V");
   });
 });
