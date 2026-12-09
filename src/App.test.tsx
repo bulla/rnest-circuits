@@ -4,7 +4,7 @@ import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 import { App } from "./App";
 import { SITE } from "./circuits";
-import { CREDIT_IDS, type CreditId, WORDS } from "./language/words";
+import { CREDIT_IDS, type CreditId, sayBoard, WORDS } from "./language/words";
 import { CREDIT_LINKS } from "./pages/About";
 import { createTheme } from "./ui/theme";
 
@@ -45,6 +45,24 @@ describe("the home page (ADR 0016)", () => {
     );
     expect(hrefs(root, "[data-circuit]")).toEqual(
       SITE.circuits.map((circuit) => `/circuits/${circuit.circuit}`),
+    );
+  });
+
+  it("names under each card's name the board its circuit starts from (ADR 0024)", () => {
+    const boards = (root: HTMLElement) =>
+      [...root.querySelectorAll("[data-circuit]")].map(
+        (card) => card.querySelector("[data-board]")?.textContent,
+      );
+    expect(boards(open("/"))).toEqual(
+      SITE.circuits.map((circuit) => sayBoard("en", circuit.board)),
+    );
+    dispose?.();
+    expect(boards(open("/fr"))).toEqual(
+      SITE.circuits.map((circuit) => sayBoard("fr", circuit.board)),
+    );
+    // Every kind of start the circuits have, so the test fails if one stops being read.
+    expect(new Set(SITE.circuits.map((circuit) => circuit.board.kind))).toEqual(
+      new Set(["pico", "supply", "zero"]),
     );
   });
 

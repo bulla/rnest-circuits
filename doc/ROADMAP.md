@@ -57,3 +57,5 @@ One line per milestone. Its checklist and the paragraph that summed it up are in
   breadboard, RESET stopping the flasher and SET starting it again
 - **M12: On a Zero**, 2026-12-08: the push button and the motion light on a Raspberry Pi Zero 2 W
   below the board, tested over SSH, on ratsnest 0.2.3
+- **M13: Boards on the cards**, 2026-12-09: each card names the board its circuit starts from, or
+  its supply, under its name

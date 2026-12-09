@@ -181,6 +181,17 @@ page's script run over SSH with `gpiozero`.
       `ATTRIBUTION.md`
 - [x] The README's table brought up to the twenty-nine circuits, M9 to M11's three included
 
+### M13: Boards on the cards
+
+Each card says, in small type under the circuit's name, what the circuit starts from: a Pico 2 W, a
+Zero 2 W, or a supply by its voltage (ADR 0024), read from its `setup` by the macro that bundles the
+site.
+
+- [x] ADR 0024, amending ADR 0016
+- [x] `board` on each circuit the macro hands the browser, and `sayBoard` in both languages
+- [x] The line under the name on every card, and the tests that it is there, in both languages, and
+      in Nunito
+
 ## Log
 
 - **2026-11-30, M0.** `rnest-circuits` was a circuits project with two circuits. The owner asked
@@ -255,3 +266,8 @@ page's script run over SSH with `gpiozero`.
   the pages were made by a 0.2.3 executable built from the release commit, which
   `rnest update --from` also put in place of the installed one. Every page 0.2.2 had made came out the same, byte
   for byte. The README's table had not followed M9 to M11, and now lists all twenty-nine.
+- **2026-12-09, M13.** The owner asked for the board each circuit starts from under its name, "Pico,
+  RPi5, battery supply". There is no Raspberry Pi 5 among the circuits, so the three starts are a
+  Pico, a Zero and a supply; the boards keep their short names in French, which the words' test
+  allows by name. In Chromium the line sits under a two-line name as under a one-line one, at
+  1200 px and 390 px.

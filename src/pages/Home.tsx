@@ -3,12 +3,13 @@ import { createEffect, For, Show } from "solid-js";
 import type { SiteCircuit } from "../../scripts/site";
 import { SITE } from "../circuits";
 import { type Language, pathIn } from "../language/language";
-import { wordsOf } from "../language/words";
+import { sayBoard, wordsOf } from "../language/words";
 import { Icon } from "../ui/Icon";
 import { nameMatches } from "./search";
 
 /**
- * One circuit, as a card: its picture over its name, a link to its page (ADR 0016). Nothing on
+ * One circuit, as a card: its picture over its name, and the board it starts from in small type
+ * under the name (ADR 0024), a link to its page (ADR 0016). Nothing on
  * hover: a touch screen has none, so the description is on the circuit's page.
  */
 function CircuitCard(props: { circuit: SiteCircuit; language: Language }) {
@@ -25,9 +26,14 @@ function CircuitCard(props: { circuit: SiteCircuit; language: Language }) {
           // reader typed (ADR 0010).
           innerHTML={props.circuit.picture}
         />
-        <p class="line-clamp-2 px-1 text-sm font-bold text-ink">
-          {props.circuit.name[props.language]}
-        </p>
+        <div class="flex flex-col gap-0.5 px-1">
+          <p class="line-clamp-2 text-sm font-bold text-ink">
+            {props.circuit.name[props.language]}
+          </p>
+          <p data-board class="truncate text-caption text-ink-muted">
+            {sayBoard(props.language, props.circuit.board)}
+          </p>
+        </div>
       </a>
     </li>
   );
