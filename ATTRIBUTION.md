@@ -29,6 +29,17 @@ in the _fill_ weight, by Phosphor Icons and contributors (ADR 0012).
 
 The paths are copied rather than taken as a dependency, so this notice travels with the copy.
 
+## The theme switch
+
+The theme switch in the bar, [`src/ui/ThemeSwitch.tsx`](src/ui/ThemeSwitch.tsx) and
+[`src/ui/theme-switch.css`](src/ui/theme-switch.css), is adapted from
+[_jolly-chicken-91_](https://uiverse.io/RiccardoRapelli/jolly-chicken-91) on Uiverse.io, by
+RiccardoRapelli (Riccardo Rapelli) (ADR 0025).
+
+- **Licence:** MIT, Copyright (c) RiccardoRapelli (Riccardo Rapelli)
+
+Both files carry the credit at their top.
+
 ## Nunito, in `fonts/`
 
 The site is set in Nunito 3.602, by the Nunito Project Authors, from ratsnest's own file

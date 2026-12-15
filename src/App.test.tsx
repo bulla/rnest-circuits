@@ -232,7 +232,7 @@ describe("the bar", () => {
 
   it("switches the theme on a click", () => {
     const root = open("/");
-    root.querySelector<HTMLButtonElement>("[data-theme-switch]")?.click();
+    root.querySelector<HTMLInputElement>("[data-theme-switch]")?.click();
     flush();
     expect(document.documentElement.dataset.theme).toBe("light");
   });
@@ -310,7 +310,7 @@ describe("a circuit's page (ADR 0011)", () => {
 
   it("loads the other theme's page when the theme switches", () => {
     const root = open(`/circuits/${first.circuit}`);
-    root.querySelector<HTMLButtonElement>("[data-theme-switch]")?.click();
+    root.querySelector<HTMLInputElement>("[data-theme-switch]")?.click();
     flush();
     expect(page(root)).toBe(`/pages/${first.circuit}.${SITE.orientation}.light.en.html`);
   });

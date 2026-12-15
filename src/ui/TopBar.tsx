@@ -4,14 +4,14 @@ import { Ernest } from "./Ernest";
 import { Icon } from "./Icon";
 import type { IconName } from "./icons";
 import { LanguageMenu } from "./LanguageMenu";
-import { ThemeButton } from "./ThemeButton";
+import { ThemeSwitch } from "./ThemeSwitch";
 import type { Appearance } from "./theme";
 
 /**
  * The bar over every page: Ernest and the site's name, home in the path's language (ADR 0017);
  * the links to the circuits (ADR 0019) and the About page (ADR 0022), on every page, each marked
  * where it is the page shown; and at the end the language menu, at the same page (ADR 0020), and
- * the theme (ADR 0021).
+ * the theme's switch (ADR 0021, ADR 0025).
  */
 export function TopBar(props: {
   path: () => string;
@@ -54,7 +54,7 @@ export function TopBar(props: {
 
       <div class="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
         <LanguageMenu path={props.path} language={props.language} />
-        <ThemeButton
+        <ThemeSwitch
           appearance={props.appearance}
           darkNow={words().darkNow}
           lightNow={words().lightNow}

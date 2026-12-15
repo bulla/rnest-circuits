@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "../ui/theme-switch.css";
 
 /*
  * Nunito, ratsnest's own Latin file (ADR 0013), under a family name of the site's so that a

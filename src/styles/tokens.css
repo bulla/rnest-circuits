@@ -8,7 +8,7 @@
  * token no utility class names, which only a picture reads through `var()`, is still written.
  *
  * Light is the scale below; dark, the default (ADR 0009), overrides what changes, under
- * `:root[data-theme="dark"]`. The board, the lights and the flags keep their colours in both: an
+ * `:root[data-theme="dark"]`. The board, the lights, the flags and the theme switch keep their colours in both: an
  * object does not repaint itself when the room does.
  */
 
@@ -52,6 +52,20 @@
   --color-flag-fr-red: #ef4135;
   --color-flag-uk-blue: #012169;
   --color-flag-uk-red: #c8102e;
+
+  /*
+   * The theme switch's sky, sun, moon, clouds and stars (ADR 0025), after Uiverse's, the same in
+   * both scales: the switch is a picture of the sky, which does not follow the room either.
+   */
+  --color-switch-day: #2196f3;
+  --color-switch-night: #000000;
+  --color-switch-sun: #ffff00;
+  --color-switch-moon: #ffffff;
+  --color-switch-crater: #808080;
+  --color-switch-glow: #ffffff;
+  --color-switch-cloud: #eeeeee;
+  --color-switch-cloud-shade: #cccccc;
+  --color-switch-star: #ffffff;
 
   --font-app: "Rnest Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
 

@@ -49,18 +49,6 @@ export const ICONS = {
     viewBox: PHOSPHOR_VIEW_BOX,
     source: "ph:caret-down-fill",
   },
-  /** The light theme, shown while the site is light (ADR 0021). */
-  themeLight: {
-    body: '<path fill="currentColor" d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm8,24a64,64,0,1,0,64,64A64.07,64.07,0,0,0,128,64ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/>',
-    viewBox: PHOSPHOR_VIEW_BOX,
-    source: "ph:sun-fill",
-  },
-  /** The dark theme, shown while the site is dark (ADR 0021). */
-  themeDark: {
-    body: '<path fill="currentColor" d="M235.54,150.21a104.84,104.84,0,0,1-37,52.91A104,104,0,0,1,32,120,103.09,103.09,0,0,1,52.88,57.48a104.84,104.84,0,0,1,52.91-37,8,8,0,0,1,10,10,88.08,88.08,0,0,0,109.8,109.8,8,8,0,0,1,10,10Z"/>',
-    viewBox: PHOSPHOR_VIEW_BOX,
-    source: "ph:moon-fill",
-  },
 } as const satisfies Record<string, IconArt>;
 
 export type IconName = keyof typeof ICONS;

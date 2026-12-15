@@ -59,3 +59,4 @@ One line per milestone. Its checklist and the paragraph that summed it up are in
   below the board, tested over SSH, on ratsnest 0.2.3
 - **M13: Boards on the cards**, 2026-12-09: each card names the board its circuit starts from, or
   its supply, under its name
+- **M14: Theme switch**, 2026-12-15: the theme's switch drawn as Uiverse's day and night sky

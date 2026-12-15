@@ -1,9 +1,8 @@
 import { afterEach, describe, expect, it } from "bun:test";
 import { render } from "@solidjs/web";
 import { flush } from "solid-js";
-import { ICONS } from "./icons";
-import { ThemeButton } from "./ThemeButton";
-import { createTheme, THEME_KEY } from "./theme";
+import { ThemeSwitch } from "./ThemeSwitch";
+import { type Appearance, createTheme, THEME_KEY } from "./theme";
 
 afterEach(() => {
   localStorage.clear();
@@ -30,39 +29,58 @@ describe("the theme (ADR 0009)", () => {
 
   it("switches on a click, and keeps the choice on the device", () => {
     const appearance = createTheme();
-    const root = document.createElement("div");
-    document.body.append(root);
-    const dispose = render(
-      () => <ThemeButton appearance={appearance} darkNow="Dark now" lightNow="Light now" />,
-      root,
-    );
-    const button = root.querySelector("button");
-    expect(button?.getAttribute("aria-label")).toBe("Dark now");
+    const root = mount(appearance);
+    const input = root.querySelector("input");
+    expect(input?.getAttribute("aria-label")).toBe("Dark now");
 
-    button?.click();
+    input?.click();
     flush();
 
     expect(document.documentElement.dataset.theme).toBe("light");
     expect(localStorage.getItem(THEME_KEY)).toBe("light");
-    expect(button?.getAttribute("aria-label")).toBe("Light now");
-    dispose();
+    expect(input?.getAttribute("aria-label")).toBe("Light now");
   });
 
-  it("shows the theme in force, a moon while dark and a sun while light (ADR 0021)", () => {
+  it("shows the theme in force, checked while dark and not while light (ADR 0021)", () => {
     const appearance = createTheme();
-    const root = document.createElement("div");
-    document.body.append(root);
-    const dispose = render(
-      () => <ThemeButton appearance={appearance} darkNow="Dark now" lightNow="Light now" />,
-      root,
-    );
-    const drawn = () => root.querySelector("svg path")?.getAttribute("d") ?? "";
-    expect(ICONS.themeDark.body).toContain(drawn());
+    const root = mount(appearance);
+    const input = root.querySelector("input");
+    expect(input?.type).toBe("checkbox");
+    expect(input?.checked).toBe(true);
 
-    root.querySelector("button")?.click();
+    input?.click();
     flush();
+    expect(input?.checked).toBe(false);
 
-    expect(ICONS.themeLight.body).toContain(drawn());
-    dispose();
+    appearance.set("dark");
+    flush();
+    expect(input?.checked).toBe(true);
+  });
+
+  it("is reached through its label, so a click anywhere on the sky switches it (ADR 0025)", () => {
+    const appearance = createTheme();
+    const root = mount(appearance);
+    root.querySelector<HTMLElement>(".theme-switch__slider")?.click();
+    flush();
+    expect(appearance.theme()).toBe("light");
   });
 });
+
+let disposers: (() => void)[] = [];
+
+afterEach(() => {
+  for (const dispose of disposers) dispose();
+  disposers = [];
+});
+
+function mount(appearance: Appearance): HTMLElement {
+  const root = document.createElement("div");
+  document.body.append(root);
+  disposers.push(
+    render(
+      () => <ThemeSwitch appearance={appearance} darkNow="Dark now" lightNow="Light now" />,
+      root,
+    ),
+  );
+  return root;
+}

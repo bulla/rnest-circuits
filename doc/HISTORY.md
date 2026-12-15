@@ -192,6 +192,17 @@ site.
 - [x] The line under the name on every card, and the tests that it is there, in both languages, and
       in Nunito
 
+### M14: Theme switch
+
+The theme's switch in the bar is Uiverse's day and night sky, a sun and clouds by day and a moon and
+stars by night, in place of the button with the moon or the sun on it (ADR 0025).
+
+- [x] ADR 0025, keeping ADR 0021
+- [x] `ThemeSwitch`, a checkbox in a label, checked while dark, its styles scoped under
+      `theme-switch` and its colours `--color-switch-*` tokens, the same in both scales
+- [x] A focus ring, and the clouds and stars still under reduced motion
+- [x] The credit in both files and in `ATTRIBUTION.md`, and the sun and moon out of `icons.ts`
+
 ## Log
 
 - **2026-11-30, M0.** `rnest-circuits` was a circuits project with two circuits. The owner asked
@@ -271,3 +282,8 @@ site.
   Pico, a Zero and a supply; the boards keep their short names in French, which the words' test
   allows by name. In Chromium the line sits under a two-line name as under a one-line one, at
   1200 px and 390 px.
+- **2026-12-15, M14.** The owner asked for Uiverse's switch, by RiccardoRapelli, in place of the
+  theme's button, its look and motion kept. Its colours became tokens, since `tokens.css` is the only
+  file allowed one, and its ids classes; its `rotate-center` animation was dropped, having no
+  keyframes in the original to run. In Chromium it switches on a click and on Space, and fits the bar
+  at 1200 px and 360 px.
