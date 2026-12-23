@@ -5,7 +5,7 @@
   "license": "MIT",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/bulla/rnest-circuits.git"
@@ -27,7 +27,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
     "@solidjs/compiler": "2.0.3",
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "@types/jsdom": "30.0.0",
     "bun-plugin-tailwind": "0.1.2",
     "fontkit": "3.0.0",

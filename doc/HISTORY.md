@@ -271,3 +271,9 @@ site.
   Pico, a Zero and a supply; the boards keep their short names in French, which the words' test
   allows by name. In Chromium the line sits under a two-line name as under a one-line one, at
   1200 px and 390 px.
+- **2026-12-23, after M13.** Bun 1.5.0, from 1.4.5, at the owner's asking, beside the same move in
+  ratsnest: both repositories' tests ask for their exact Bun, and a machine has one. No code changed.
+  The built site was set beside 1.4.5's in Chromium, four pages in both themes at 390 px and 1280 px,
+  and every screenshot was the same. Bun now writes its CSS for Safari 16.4 and Chrome 111 onwards,
+  which Tailwind 4 asked for already, and a source map beside it. ratsnest stays at 0.2.3, so no page
+  was made again.

@@ -9,7 +9,7 @@
 # Netlify reads this rather than `packageManager` in package.json, so the version is said twice.
 # scripts/repository.test.ts fails when the two differ.
 [build.environment]
-  BUN_VERSION = "1.4.5"
+  BUN_VERSION = "1.5.0"
 
 # Every bundled asset is named by its hash, so it can be kept for a year.
 [[headers]]
