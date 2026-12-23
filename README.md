@@ -54,7 +54,7 @@ shows English and French.
 ## Add a circuit to the site
 
 With [ratsnest installed](https://github.com/bulla/ratsnest#get-started) at the version
-`ratsnest.json` names, and [Bun](https://bun.sh) 1.4.5, from this folder:
+`ratsnest.json` names, and [Bun](https://bun.sh) 1.5.0, from this folder:
 
 1. Write or change the circuit in `circuits/`, and check it. In Claude Code, the `circuit` skill in
    [`.claude/skills/`](.claude/skills/) does this with you. `rnest` is a shorter name for

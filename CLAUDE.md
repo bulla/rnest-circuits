@@ -80,7 +80,7 @@ Ask before adding anything not in this table. Every version is pinned exactly, w
 
 | Layer           | Choice                                                                                         |
 | --------------- | ---------------------------------------------------------------------------------------------- |
-| Runtime         | Bun `1.4.5`, and nothing else: install, development server, build, tests (ADR 0002)            |
+| Runtime         | Bun `1.5.0`, and nothing else: install, development server, build, tests (ADR 0002)            |
 | UI              | `solid-js` `2.0.4`, `@solidjs/web` `2.0.4`, compiled by `@solidjs/compiler` `2.0.3` (ADR 0003) |
 | Routing         | `@solidjs/router` `2.0.1`                                                                      |
 | Styling         | Tailwind `4.3.5` through `bun-plugin-tailwind` `0.1.2`, tokens in `tokens.css` (ADR 0004)      |
